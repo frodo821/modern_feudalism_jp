@@ -129,6 +129,7 @@ sources:
 
 # 関連項目
 
+* [宗教法制（戸籍・信教の自由・神社・キリスト教）](../institutions/religion-law.md) - 一部の領国に残ったキリスト教禁制が改正交渉の障害となった
 * [法体系（詔・勅・例・式）と司法制度](../institutions/legal-system.md) - 「翻訳可能な」法体系の中身
 * [全国標準化政策](../institutions/national-standardization.md) - 商事法統一と帝国裁判所への上訴
 * [岩倉使節団と欧米視察](../events/iwakura-mission.md) - 改正準備としての欧米視察

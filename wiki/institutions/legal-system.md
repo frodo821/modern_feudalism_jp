@@ -260,6 +260,7 @@ sources:
 
 # 関連項目
 
+* [土地制度と民例（地券・地租・入会）](property-law.md) - 民例の成立の遅れ
 * [大日本帝国憲法（本世界線）](imperial-constitution.md) - 詔で公布される最高法規
 * [元老院](genroin.md) - 例の制定機関
 * [衆議院と民撰議院設立建白書](house-of-representatives.md) - 例の制定手続を二院制へ
