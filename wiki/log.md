@@ -1,6 +1,7 @@
 # 更新履歴
 
 ## 2026-12-02
+* **Update**: 作者決定を反映：米国は史実どおり国際連盟に加盟しない（[パリ講和会議と国際連盟](diplomacy/paris-peace-league.md)、[年表](chronology.md)、[索引](term-index.md)）。
 * **Update**: 作者決定を反映：朝鮮は日清戦争後の冊封関係の解消を受けて、高宗が皇帝を名乗り国号を大韓帝国と改める（1897年は検討案）。皇帝の大権は立憲的な国制のもとに置かれる。高宗は1919年の崩御まで在位し、皇太子の純宗が継ぐ（[独立後の朝鮮](diplomacy/korea-1889-1926.md)、[高宗](people/gojong.md)、[年表](chronology.md)、[索引](term-index.md)（1,038語））。
 * **Update**: ダイス判定（4件）を反映：純宗の存命中に皇室と内閣の合意で継承者が定まる（出目56、成功）。義親王の系統（出目76、成功）のうち本人ではなく子が選ばれる（出目58、成功）。日本は継承問題に介入し、内政干渉と批判される（出目17、失敗）。1926年の純宗の崩御後、義親王の子が帝位を継ぐ。
 * **Creation**: [シベリア共同出兵（1918〜1920）](events/siberian-intervention.md)、[パリ講和会議と国際連盟（1919〜1920）](diplomacy/paris-peace-league.md)、[独立後の朝鮮（1889〜1926）](diplomacy/korea-1889-1926.md)、[帝国大学と領国大学](institutions/higher-education.md)、[ダイス判定一覧（大正期〜第一次世界大戦後）](editorial/dice-rolls-taisho.md) を新設。
