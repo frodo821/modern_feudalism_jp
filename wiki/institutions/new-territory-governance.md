@@ -121,6 +121,7 @@ sources:
 
 # 関連項目
 
+* [パリ講和会議と国際連盟（1919〜1920）](../diplomacy/paris-peace-league.md) - 帝国が直接統治する南洋委任統治地域
 * [領主権](lordship-rights.md) - 新領土統治の前提となる世襲的統治権
 * [廃藩置国と国郡制](kokugun-system.md) - 「国」と「領主権」を分ける地方制度
 * [大日本帝国憲法（本世界線）](imperial-constitution.md) - 新領土条項の置き場所が問題となる憲法

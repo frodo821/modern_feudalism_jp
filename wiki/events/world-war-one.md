@@ -206,6 +206,8 @@ sources:
 
 # 関連項目
 
+* [シベリア共同出兵（1918〜1920）](siberian-intervention.md) - ロシア崩壊後の限定的な共同出兵
+* [パリ講和会議と国際連盟（1919〜1920）](../diplomacy/paris-peace-league.md) - 講和会議・国際連盟・南洋諸島
 * [通史：第一次世界大戦（1914〜1918）](../history/1914-1918-world-war-one.md) - 時代全体の通史
 * [第一次世界大戦期の日本の軍需・海運・海軍協力](../military/wwi-japan-war-effort.md) - 日本の貢献の数値と任務
 * [対独賠償と産業賠償](../economy/german-reparations.md) - 講和会議での日本の要求

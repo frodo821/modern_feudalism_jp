@@ -136,6 +136,7 @@ sources:
 
 # 関連項目
 
+* [独立後の朝鮮（1889〜1926）](korea-1889-1926.md) - 1890年代の立憲改革と日本軍の撤兵
 * [高宗](../people/gojong.md) - 1880年代の朝鮮国王
 * [朝鮮国独立保障（1884年）](korea-independence-guarantee-1884.md) - 李氏王統を保障した日本の方針
 * [清の対朝鮮政策と李鴻章](qing-korea-policy.md) - 宮廷への清の干渉
