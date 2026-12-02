@@ -90,6 +90,7 @@ sources:
 
 # 関連項目
 
+* [都市の近代化（上下水道・都市交通・都市計画）](../regions/urban-modernization.md) - 市の事業の展開
 * [廃藩置国と国郡制](kokugun-system.md) - 基礎自治制度の土台となる国郡の登録
 * [首都京都と江戸](../regions/kyoto-edo.md) - 都市施政例の例外としての江戸と京
 * [土地制度と民例（地券・地租・入会）](property-law.md) - 町村が担った地券と地租の事務
