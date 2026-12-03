@@ -267,7 +267,7 @@ sources:
 |---|---|---|---|
 | 華族共済会 | 名称は仮称 | [国民資産と富の所有構造（1937）](../economy/national-wealth-1937.md) | [^p083][^p094] |
 | 格式編纂局 | 検討案（設定全体が未確定） | [法体系（詔・勅・例・式）と司法制度](../institutions/legal-system.md) | [^u031] |
-| 欽差大臣 | 検討案（設定全体が未確定） | [清の対朝鮮政策と李鴻章](../diplomacy/qing-korea-policy.md) | [^u063] |
+| 欽差大臣 | 検討案（派遣の案は採られず、李鴻章は開戦前に北洋大臣を解かれた。[ダイス判定一覧（未決の論点の残り）](dice-rolls-remaining.md) #12） | [清の対朝鮮政策と李鴻章](../diplomacy/qing-korea-policy.md) | [^u063] |
 | 興業会 | 倶楽部名は暫定 | [元老院の倶楽部政治と1936年元老院選挙](../politics/genroin-clubs.md) | [^p009][^p079] |
 | 交友倶楽部 | 倶楽部名は暫定 | [元老院の倶楽部政治と1936年元老院選挙](../politics/genroin-clubs.md) | [^p079] |
 | 国司 | 検討案（設定全体が未確定） | [廃藩置国と国郡制](../institutions/kokugun-system.md) | [^u021] |
