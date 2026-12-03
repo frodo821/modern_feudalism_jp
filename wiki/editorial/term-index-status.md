@@ -316,7 +316,7 @@ sources:
 | 水戸宮領統治制度 | 検討案（設定全体が未確定） | [旧水戸領と禁裏御料預地](../regions/former-mito-domain.md) | [^u007] |
 | 領主権奉還令 | 検討案（設定全体が未確定） | [領主権奉還](../institutions/lordship-surrender.md) | [^u027] |
 | 領主権令 | 検討案（設定全体が未確定） | [領主権](../institutions/lordship-rights.md) | [^u024] |
-| 累進所得税 | 領主家門所得税10.5億円は暫定値 | [家門会計・法定拠出金と公私財政分離](../economy/household-accounts.md) | [^p074][^p093] |
+| 累進所得税 | 領主家門所得税約7.4億円は二重課税の調整後の概算（調整前10.5億円） | [家門会計・法定拠出金と公私財政分離](../economy/household-accounts.md) | [^p074][^p093] |
 | 労働時間短縮・休日制度 | 制度の内容は案の段階 | [1937年の就業構造と社会（労働・教育・住宅・人口）](../economy/labor-society-1937.md) | [^e096] |
 | 1937年海軍拡張法 | 名称は仮称 | [1937年の建艦競争と海軍財政](../military/naval-buildup-1937.md) | [^e067][^e102] |
 
