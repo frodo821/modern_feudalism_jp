@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近代封建制日本 地図</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root {
+    --bg: #f7f5f0; --panel: #ffffffee; --text: #222; --muted: #666; --border: #ccc;
+    --sea: #dfe9f0; --accent: #8a3b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1d20; --panel: #26292ded; --text: #e6e6e6; --muted: #a0a0a0; --border: #444; --sea: #1f2a33; --accent: #e8a173; }
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+  #map { position: absolute; inset: 0; }
+  #panel { position: absolute; top: 12px; left: 12px; z-index: 2; width: min(360px, calc(100vw - 32px));
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+    box-shadow: 0 2px 10px #0002; font-size: 14px; max-height: calc(100vh - 48px); overflow: auto; }
+  #panel h1 { font-size: 16px; margin: 0 0 8px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+  #year { flex: 1; min-width: 160px; }
+  #yearLabel { font-size: 22px; font-weight: 700; min-width: 4.5em; color: var(--accent); }
+  select, input[type=number] { font: inherit; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; }
+  #note { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  #legend { margin-top: 8px; font-size: 12px; }
+  #legend div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0003; flex: none; }
+  #info { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; font-size: 13px; }
+  #info h2 { font-size: 15px; margin: 0 0 4px; }
+  #info table { border-collapse: collapse; width: 100%; }
+  #info td { padding: 2px 4px; vertical-align: top; }
+  #info a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  #attrib { margin-top: 10px; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>近代封建制日本 地図</h1>
+  <div class="row">
+    <span id="yearLabel">1868</span>
+    <input id="year" type="range" min="1853" max="1940" step="1" value="1868" aria-label="年">
+  </div>
+  <div class="row">
+    <label>表示 <select id="mode">
+      <option value="lordship">領主権</option>
+      <option value="administration">行政</option>
+      <option value="province">国</option>
+      <option value="status">確定度</option>
+    </select></label>
+    <label><input type="checkbox" id="showProv" checked> 国界</label>
+    <label><input type="checkbox" id="showDist" checked> 郡界</label>
+    <label><input type="checkbox" id="showCity" checked> 都市</label>
+    <label><input type="checkbox" id="showInd" checked> 産業</label>
+    <label><input type="checkbox" id="showRail" checked> 鉄道</label>
+    <label><input type="checkbox" id="showRoad"> 道路</label>
+  </div>
+  <div id="note"></div>
+  <div id="legend"></div>
+  <div id="info"><span class="muted">郡をクリックすると帰属と典拠を表示します。</span></div>
+  <div id="attrib"></div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

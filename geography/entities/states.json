@@ -1,0 +1,18 @@
+{
+ "description": "主権を表す国家（RFC 0001 5.5 の sovereignty）。scripts/derive_sovereignty.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "empire",
+   "kind": "state",
+   "name": "日本帝国",
+   "color": "#7d8fa8"
+  },
+  {
+   "id": "foreign_china",
+   "kind": "state",
+   "name": "中国（清・中華民国）",
+   "color": "#c7a252"
+  }
+ ]
+}

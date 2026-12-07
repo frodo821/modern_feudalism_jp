@@ -1,0 +1,15 @@
+{
+  "id": "aws_terrain_tiles",
+  "name": "Terrain Tiles（terrarium 形式、ズームレベル9）",
+  "publisher": "Mapzen / Amazon Web Services（Registry of Open Data）",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "version": "terrarium ズーム9（台湾の範囲。SRTM 等の合成）",
+  "license": "オープンデータ（素材ごとの帰属表示が必要。SRTM はパブリックドメイン）",
+  "license_url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "attribution": "Terrain Tiles（Mapzen、AWS Open Data）を加工して作成",
+  "content": "台湾の鉄道の経路を地形から推定するための標高（国土地理院の標高タイルは台湾を含まない）。形状そのものは公開データに含めない。",
+  "files": [],
+  "redistribute": true,
+  "status": "reference",
+  "checked": "2026-12-07"
+}

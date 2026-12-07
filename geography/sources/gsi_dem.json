@@ -1,0 +1,15 @@
+{
+  "id": "gsi_dem",
+  "name": "地理院タイル 標高タイル（DEM PNG、ズームレベル9）",
+  "publisher": "国土地理院",
+  "url": "https://maps.gsi.go.jp/development/demtile.html",
+  "version": "dem_png ズーム9（基盤地図情報数値標高モデルから作成）",
+  "license": "国土地理院コンテンツ利用規約（CC BY 4.0 と互換。出典の明示）",
+  "license_url": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+  "attribution": "国土地理院 標高タイル（地理院タイル）を加工して作成",
+  "content": "鉄道・道路の経路を地形から推定するための標高（約300m格子）。形状そのものは公開データに含めない。",
+  "files": [],
+  "redistribute": true,
+  "status": "reference",
+  "checked": "2026-12-04"
+}

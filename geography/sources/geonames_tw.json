@@ -1,0 +1,15 @@
+{
+  "id": "geonames_tw",
+  "name": "GeoNames 台湾の地名（TW.zip）",
+  "publisher": "GeoNames",
+  "url": "https://www.geonames.org/",
+  "version": "2026-12-07 取得",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "GeoNames（geonames.org）、CC BY 4.0",
+  "content": "台湾の鉄道の拠点（町の位置と現代の人口）。拠点の選定と重みに使い、地名は日本統治期の表記に置き換えない。",
+  "files": ["https://download.geonames.org/export/dump/TW.zip"],
+  "redistribute": true,
+  "status": "reference",
+  "checked": "2026-12-07"
+}

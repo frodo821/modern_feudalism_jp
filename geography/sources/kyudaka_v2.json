@@ -1,0 +1,22 @@
+{
+  "id": "kyudaka_v2",
+  "name": "幕末期近世村領域データ（02_kyudaka_v2.01）",
+  "publisher": "本田謙一",
+  "url": "https://github.com/yaoyue00085856/Kyudaka_agrivillage",
+  "version": "commit 2994dfeb0424d90bfda84c0da2a766070041f39c",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.ja",
+  "attribution": "「幕末期近世村領域データ」（本田謙一）を加工。本田謙一・夏目宗幸・根元裕樹「幕末期近世村領域データの作成―旧高旧領取調帳および農業集落境界データを活用して―」『GIS-理論と応用』34巻1号, pp.1-10.",
+  "content": "幕末期（慶応3年1月1日時点の領分）の近世村の点データ・領域の属性データ。村の形状は農業集落境界（maff_shuraku_2015）を KEY_AID で結合して復元する。文字コードは CP932。",
+  "notes": "v2 の README は領分の基準日を慶応3年1月1日、リポジトリ全体の README は慶応4年1月1日としており食い違う。石高は含まれない（旧高旧領取調帳データベースから復元する手順のみ 03_src にある）。一部の藩は意図的に第二次長州征伐・天狗党の乱以前の領分としている。",
+  "files": [
+    "https://raw.githubusercontent.com/yaoyue00085856/Kyudaka_agrivillage/2994dfeb0424d90bfda84c0da2a766070041f39c/02_kyudaka_v2.01/01_Data/01_Village_point_data_v2.csv",
+    "https://raw.githubusercontent.com/yaoyue00085856/Kyudaka_agrivillage/2994dfeb0424d90bfda84c0da2a766070041f39c/02_kyudaka_v2.01/01_Data/02_Village_polygon_field_v2.csv",
+    "https://raw.githubusercontent.com/yaoyue00085856/Kyudaka_agrivillage/2994dfeb0424d90bfda84c0da2a766070041f39c/02_kyudaka_v2.01/01_Data/03_KEY_AID.csv",
+    "https://raw.githubusercontent.com/yaoyue00085856/Kyudaka_agrivillage/2994dfeb0424d90bfda84c0da2a766070041f39c/02_kyudaka_v2.01/02_Appendix/04_RekihakuRecord_VID_AID.csv",
+    "https://raw.githubusercontent.com/yaoyue00085856/Kyudaka_agrivillage/2994dfeb0424d90bfda84c0da2a766070041f39c/02_kyudaka_v2.01/データ説明_v1v2共通_20240413.pdf"
+  ],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-03"
+}

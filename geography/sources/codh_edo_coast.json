@@ -1,0 +1,18 @@
+{
+  "id": "codh_edo_coast",
+  "name": "江戸末期海岸線／水域データセット",
+  "publisher": "ROIS-DS人文学オープンデータ共同利用センター（CODH）、作成作業：平凡社地図出版",
+  "url": "https://codh.rois.ac.jp/historical-gis/edo-coast/",
+  "version": "2026-05-14 更新版",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "『江戸末期海岸線／水域データセット』（ROIS-DS人文学オープンデータ共同利用センター作成） doi:10.20676/00000453",
+  "content": "江戸末期〜明治初期の海岸線（ライン・ポリゴン）。輯製二十万分一図と伊能大図に基づく。20万分の1程度の縮尺を想定。",
+  "files": [
+    "https://codh.rois.ac.jp/historical-gis/edo-coast/coast.zip",
+    "https://codh.rois.ac.jp/historical-gis/edo-coast/coast-polygon.zip"
+  ],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-03"
+}

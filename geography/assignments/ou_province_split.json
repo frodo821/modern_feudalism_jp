@@ -1,0 +1,1645 @@
+{
+ "attribute": "province",
+ "description": "陸奥・出羽の郡の所属国の時系列。1868年の廃藩置国では分割せず、1870年代後半に帝国議会の議決で陸奥を5国・出羽を2国に分割（wiki: 廃藩置国と国郡制 n15・n16）。分割の年は1878年（作者確定、2026年12月。郡区町村編制例と同じ機会）。ほかの郡の所属国は geometry/districts.geojson の province_1868 のまま変わらない。",
+ "license": "CC BY-SA 4.0",
+ "records": [
+  {
+   "territory_id": "dist_k01g01",
+   "district_name": "津軽郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_mutsu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g10",
+   "district_name": "鹿角郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k01g04",
+   "district_name": "北郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k01g03",
+   "district_name": "三戸郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k01g02",
+   "district_name": "二戸郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g06",
+   "district_name": "九戸郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g05",
+   "district_name": "閉伊郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g01",
+   "district_name": "巌手郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g02",
+   "district_name": "紫波郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g03",
+   "district_name": "稗貫郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g04",
+   "district_name": "和賀郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuchu",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g02",
+   "district_name": "宮城郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g01",
+   "district_name": "名取郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g05",
+   "district_name": "柴田郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g03",
+   "district_name": "黒川郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g04",
+   "district_name": "加美郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g12",
+   "district_name": "玉造郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g07",
+   "district_name": "志田郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g06",
+   "district_name": "遠田郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g10",
+   "district_name": "栗原郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g11",
+   "district_name": "登米郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g09",
+   "district_name": "桃生郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g08",
+   "district_name": "牡鹿郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g13",
+   "district_name": "本吉郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k70g14",
+   "district_name": "気仙郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g08",
+   "district_name": "胆沢郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g09",
+   "district_name": "江刺郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k69g07",
+   "district_name": "磐井郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g12",
+   "district_name": "刈田郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g13",
+   "district_name": "伊具郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g14",
+   "district_name": "亘理郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_rikuzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g07",
+   "district_name": "会津郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g08",
+   "district_name": "大沼郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g06",
+   "district_name": "河沼郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g09",
+   "district_name": "耶麻郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g02",
+   "district_name": "伊達郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g03",
+   "district_name": "信夫郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g01",
+   "district_name": "安達郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g04",
+   "district_name": "安積郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k71g05",
+   "district_name": "岩瀬郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g04",
+   "district_name": "田村郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g01",
+   "district_name": "白河郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g02",
+   "district_name": "白川郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g03",
+   "district_name": "石川郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwashiro",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g10",
+   "district_name": "宇多郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g11",
+   "district_name": "行方郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g07",
+   "district_name": "標葉郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g06",
+   "district_name": "楢葉郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g09",
+   "district_name": "磐城郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g08",
+   "district_name": "磐前郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k72g05",
+   "district_name": "菊多郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_mutsu_undivided",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_iwaki",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k73g03",
+   "district_name": "置賜郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_uzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k73g01",
+   "district_name": "村山郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_uzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k73g02",
+   "district_name": "最上郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_uzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k73g04",
+   "district_name": "田川郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_uzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g01",
+   "district_name": "飽海郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_uzen",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g02",
+   "district_name": "秋田郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g08",
+   "district_name": "山本郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g03",
+   "district_name": "河辺郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g05",
+   "district_name": "仙北郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g07",
+   "district_name": "平鹿郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g06",
+   "district_name": "雄勝郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  },
+  {
+   "territory_id": "dist_k74g04",
+   "district_name": "由利郡",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1878",
+     "province": "prov_dewa",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    },
+    {
+     "from": "1878",
+     "to": null,
+     "province": "prov_ugo",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/kokugun-system.md"
+     ]
+    }
+   ]
+  }
+ ]
+}

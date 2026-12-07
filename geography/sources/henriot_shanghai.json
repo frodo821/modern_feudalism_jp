@@ -1,0 +1,25 @@
+{
+  "id": "henriot_shanghai",
+  "name": "Shanghai International Settlement / French Concession（拡張の段階ごとの形状）",
+  "publisher": "Christian Henriot（Virtual Shanghai）、Stanford Digital Repository",
+  "url": "https://purl.stanford.edu/yp257hp8403",
+  "version": "Stanford Digital Repository の各レイヤー（FlatGeobuf）",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+  "attribution": "Christian Henriot, Shanghai International Settlement and French Concession layers (Stanford Digital Repository), CC BY 3.0 を加工",
+  "content": "上海の共同租界（1846・1848・1863・1899年）と仏租界（1849・1861・1900・1914年）の拡張部分の形状。",
+  "files": [
+    "https://stacks.stanford.edu/file/hg271jy4530/FrenchConcession_1849_1861.fgb",
+    "https://stacks.stanford.edu/file/dd431bc0012/FrenchConcession_1861_1900.fgb",
+    "https://stacks.stanford.edu/file/rc288nn2534/FrenchConcession_1900_1914.fgb",
+    "https://stacks.stanford.edu/file/xy962fw6528/FrenchConcession_UnderControlSince1849.fgb",
+    "https://stacks.stanford.edu/file/tm120yc5978/FrenchConcession_1914_1943.fgb",
+    "https://stacks.stanford.edu/file/xf355fd0495/InternationalSettlement_1846_1848.fgb",
+    "https://stacks.stanford.edu/file/vx021mh6661/InternationalSettlement_1848_1863.fgb",
+    "https://stacks.stanford.edu/file/kc273nh3472/InternationalSettlement_1863_1899.fgb",
+    "https://stacks.stanford.edu/file/yp257hp8403/InternationalSettlement_1899_1943.fgb"
+  ],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-04"
+}

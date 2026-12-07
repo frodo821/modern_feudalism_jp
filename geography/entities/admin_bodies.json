@@ -1,0 +1,1566 @@
+{
+ "description": "行政・第一審の担い手として使う機関と、郡の行政組合。scripts/derive_administration.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "admin_kokushi",
+   "kind": "authority",
+   "name": "国司（その国の国司）",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#7d8fa8"
+  },
+  {
+   "id": "admin_kyoshiki",
+   "kind": "authority",
+   "name": "京職",
+   "wiki": "regions/kyoto-edo.md",
+   "color": "#a08fb0"
+  },
+  {
+   "id": "admin_taiwan_sotokufu",
+   "kind": "authority",
+   "name": "台湾総督府",
+   "wiki": "regions/taiwan.md",
+   "color": "#5f7f9e"
+  },
+  {
+   "id": "admin_mandate",
+   "kind": "authority",
+   "name": "委任統治の民政機関（名称未定）",
+   "wiki": "diplomacy/paris-peace-league.md",
+   "color": "#8aa6b8"
+  },
+  {
+   "id": "admin_occupation",
+   "kind": "authority",
+   "name": "帝国軍の占領行政",
+   "color": "#a3a3c2"
+  },
+  {
+   "id": "admin_ryukyu_ofu",
+   "kind": "authority",
+   "name": "琉球王府",
+   "wiki": "regions/ryukyu.md",
+   "color": "#c97b63"
+  },
+  {
+   "id": "admin_mixed",
+   "kind": "authority",
+   "name": "各領主の施政（未整理）",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#d0d0d0"
+  },
+  {
+   "id": "admin_union_k01g03",
+   "kind": "joint_body",
+   "name": "三戸郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k03g01",
+   "kind": "joint_body",
+   "name": "茨城郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k03g06",
+   "kind": "joint_body",
+   "name": "行方郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k03g09",
+   "kind": "joint_body",
+   "name": "信太郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k04g01",
+   "kind": "joint_body",
+   "name": "天羽郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k04g03",
+   "kind": "joint_body",
+   "name": "望陀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k05g02",
+   "kind": "joint_body",
+   "name": "猿島郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k05g06",
+   "kind": "joint_body",
+   "name": "千葉郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k05g07",
+   "kind": "joint_body",
+   "name": "印旛郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k05g08",
+   "kind": "joint_body",
+   "name": "埴生郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k06g03",
+   "kind": "joint_body",
+   "name": "平郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g02",
+   "kind": "joint_body",
+   "name": "勢多郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g04",
+   "kind": "joint_body",
+   "name": "碓氷郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g07",
+   "kind": "joint_body",
+   "name": "佐位郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g08",
+   "kind": "joint_body",
+   "name": "多胡郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g11",
+   "kind": "joint_body",
+   "name": "那波郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k07g14",
+   "kind": "joint_body",
+   "name": "邑楽郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k08g03",
+   "kind": "joint_body",
+   "name": "安蘇郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k08g06",
+   "kind": "joint_body",
+   "name": "河内郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k08g08",
+   "kind": "joint_body",
+   "name": "那須郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k08g09",
+   "kind": "joint_body",
+   "name": "塩谷郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k09g19",
+   "kind": "joint_body",
+   "name": "大里郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k10g09",
+   "kind": "joint_body",
+   "name": "津久井郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k11g01",
+   "kind": "joint_body",
+   "name": "君沢郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k11g02",
+   "kind": "joint_body",
+   "name": "田方郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k13g01",
+   "kind": "joint_body",
+   "name": "頸城郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k13g04",
+   "kind": "joint_body",
+   "name": "刈羽郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k13g05",
+   "kind": "joint_body",
+   "name": "三島郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k13g06",
+   "kind": "joint_body",
+   "name": "蒲原郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k13g07",
+   "kind": "joint_body",
+   "name": "岩船郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g01",
+   "kind": "joint_body",
+   "name": "南条郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g02",
+   "kind": "joint_body",
+   "name": "今立郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g03",
+   "kind": "joint_body",
+   "name": "丹生郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g04",
+   "kind": "joint_body",
+   "name": "大野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g07",
+   "kind": "joint_body",
+   "name": "坂井郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k17g08",
+   "kind": "joint_body",
+   "name": "敦賀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k18g02",
+   "kind": "joint_body",
+   "name": "八代郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k18g03",
+   "kind": "joint_body",
+   "name": "巨摩郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k19g01",
+   "kind": "joint_body",
+   "name": "水内郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k19g03",
+   "kind": "joint_body",
+   "name": "埴科郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k19g05",
+   "kind": "joint_body",
+   "name": "小県郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k19g07",
+   "kind": "joint_body",
+   "name": "筑摩郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k21g01",
+   "kind": "joint_body",
+   "name": "駿東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k21g07",
+   "kind": "joint_body",
+   "name": "益津郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k22g02",
+   "kind": "joint_body",
+   "name": "城東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k22g03",
+   "kind": "joint_body",
+   "name": "佐野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k22g08",
+   "kind": "joint_body",
+   "name": "長上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k22g09",
+   "kind": "joint_body",
+   "name": "敷知郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k22g10",
+   "kind": "joint_body",
+   "name": "麁玉郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k23g01",
+   "kind": "joint_body",
+   "name": "碧海郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k23g02",
+   "kind": "joint_body",
+   "name": "幡豆郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k23g03",
+   "kind": "joint_body",
+   "name": "額田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k23g07",
+   "kind": "joint_body",
+   "name": "渥美郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k24g03",
+   "kind": "joint_body",
+   "name": "丹羽郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g04",
+   "kind": "joint_body",
+   "name": "中島郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g05",
+   "kind": "joint_body",
+   "name": "海西郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g07",
+   "kind": "joint_body",
+   "name": "多芸郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g09",
+   "kind": "joint_body",
+   "name": "安八郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g10",
+   "kind": "joint_body",
+   "name": "池田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g17",
+   "kind": "joint_body",
+   "name": "郡上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g18",
+   "kind": "joint_body",
+   "name": "加茂郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g19",
+   "kind": "joint_body",
+   "name": "可児郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k25g21",
+   "kind": "joint_body",
+   "name": "恵那郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g01",
+   "kind": "joint_body",
+   "name": "桑名郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g02",
+   "kind": "joint_body",
+   "name": "員弁郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g03",
+   "kind": "joint_body",
+   "name": "朝明郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g04",
+   "kind": "joint_body",
+   "name": "三重郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g05",
+   "kind": "joint_body",
+   "name": "河曲郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g06",
+   "kind": "joint_body",
+   "name": "奄藝郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g07",
+   "kind": "joint_body",
+   "name": "鈴鹿郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g09",
+   "kind": "joint_body",
+   "name": "一志郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k26g11",
+   "kind": "joint_body",
+   "name": "飯野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k30g01",
+   "kind": "joint_body",
+   "name": "滋賀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k30g02",
+   "kind": "joint_body",
+   "name": "栗太郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k30g05",
+   "kind": "joint_body",
+   "name": "蒲生郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k30g07",
+   "kind": "joint_body",
+   "name": "愛知郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k30g09",
+   "kind": "joint_body",
+   "name": "坂田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g01",
+   "kind": "joint_body",
+   "name": "添上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g06",
+   "kind": "joint_body",
+   "name": "葛下郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g07",
+   "kind": "joint_body",
+   "name": "式上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g08",
+   "kind": "joint_body",
+   "name": "式下郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g09",
+   "kind": "joint_body",
+   "name": "忍海郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g12",
+   "kind": "joint_body",
+   "name": "高市郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g13",
+   "kind": "joint_body",
+   "name": "十市郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k32g14",
+   "kind": "joint_body",
+   "name": "山辺郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k33g07",
+   "kind": "joint_body",
+   "name": "牟婁郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g01",
+   "kind": "joint_body",
+   "name": "錦部郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g02",
+   "kind": "joint_body",
+   "name": "石川郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g03",
+   "kind": "joint_body",
+   "name": "古市郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g05",
+   "kind": "joint_body",
+   "name": "大県郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g06",
+   "kind": "joint_body",
+   "name": "高安郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g12",
+   "kind": "joint_body",
+   "name": "渋川郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g13",
+   "kind": "joint_body",
+   "name": "志紀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k34g15",
+   "kind": "joint_body",
+   "name": "丹北郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k35g04",
+   "kind": "joint_body",
+   "name": "島下郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k35g05",
+   "kind": "joint_body",
+   "name": "島上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k35g10",
+   "kind": "joint_body",
+   "name": "武庫郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k35g12",
+   "kind": "joint_body",
+   "name": "有馬郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k36g01",
+   "kind": "joint_body",
+   "name": "大鳥郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k36g02",
+   "kind": "joint_body",
+   "name": "和泉郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k36g03",
+   "kind": "joint_body",
+   "name": "南郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k36g04",
+   "kind": "joint_body",
+   "name": "日根郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g01",
+   "kind": "joint_body",
+   "name": "美嚢郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g05",
+   "kind": "joint_body",
+   "name": "加東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g07",
+   "kind": "joint_body",
+   "name": "加西郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g08",
+   "kind": "joint_body",
+   "name": "神東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g12",
+   "kind": "joint_body",
+   "name": "揖東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g13",
+   "kind": "joint_body",
+   "name": "揖西郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g14",
+   "kind": "joint_body",
+   "name": "赤穂郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k37g15",
+   "kind": "joint_body",
+   "name": "佐用郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g02",
+   "kind": "joint_body",
+   "name": "窪屋郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g03",
+   "kind": "joint_body",
+   "name": "小田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g04",
+   "kind": "joint_body",
+   "name": "阿賀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g05",
+   "kind": "joint_body",
+   "name": "後月郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g06",
+   "kind": "joint_body",
+   "name": "浅口郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g07",
+   "kind": "joint_body",
+   "name": "賀陽郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g08",
+   "kind": "joint_body",
+   "name": "下道郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g09",
+   "kind": "joint_body",
+   "name": "上房郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k39g10",
+   "kind": "joint_body",
+   "name": "哲多郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k40g02",
+   "kind": "joint_body",
+   "name": "甲奴郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k40g14",
+   "kind": "joint_body",
+   "name": "神石郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k41g03",
+   "kind": "joint_body",
+   "name": "吉野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k41g08",
+   "kind": "joint_body",
+   "name": "勝南郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k41g09",
+   "kind": "joint_body",
+   "name": "久米北条郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k41g11",
+   "kind": "joint_body",
+   "name": "久米南条郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k43g01",
+   "kind": "joint_body",
+   "name": "桑田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k43g02",
+   "kind": "joint_body",
+   "name": "船井郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k43g03",
+   "kind": "joint_body",
+   "name": "何鹿郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k43g04",
+   "kind": "joint_body",
+   "name": "天田郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k43g05",
+   "kind": "joint_body",
+   "name": "氷上郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k44g02",
+   "kind": "joint_body",
+   "name": "中郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k48g06",
+   "kind": "joint_body",
+   "name": "飯石郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k48g09",
+   "kind": "joint_body",
+   "name": "能義郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k50g03",
+   "kind": "joint_body",
+   "name": "邑智郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k50g04",
+   "kind": "joint_body",
+   "name": "那賀郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k50g05",
+   "kind": "joint_body",
+   "name": "美濃郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k51g02",
+   "kind": "joint_body",
+   "name": "玖珂郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k51g04",
+   "kind": "joint_body",
+   "name": "都濃郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k52g06",
+   "kind": "joint_body",
+   "name": "豊浦郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k55g02",
+   "kind": "joint_body",
+   "name": "三野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k55g04",
+   "kind": "joint_body",
+   "name": "小豆郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k55g06",
+   "kind": "joint_body",
+   "name": "那珂郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k55g12",
+   "kind": "joint_body",
+   "name": "多度郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g02",
+   "kind": "joint_body",
+   "name": "新居郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g03",
+   "kind": "joint_body",
+   "name": "周布郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g05",
+   "kind": "joint_body",
+   "name": "越智郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g11",
+   "kind": "joint_body",
+   "name": "浮穴郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g12",
+   "kind": "joint_body",
+   "name": "伊予郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k56g14",
+   "kind": "joint_body",
+   "name": "宇和郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k58g01",
+   "kind": "joint_body",
+   "name": "宇佐郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k58g02",
+   "kind": "joint_body",
+   "name": "下毛郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g01",
+   "kind": "joint_body",
+   "name": "国東郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g02",
+   "kind": "joint_body",
+   "name": "速見郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g03",
+   "kind": "joint_body",
+   "name": "大分郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g04",
+   "kind": "joint_body",
+   "name": "海部郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g05",
+   "kind": "joint_body",
+   "name": "大野郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k59g06",
+   "kind": "joint_body",
+   "name": "直入郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k62g06",
+   "kind": "joint_body",
+   "name": "嘉麻郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k62g08",
+   "kind": "joint_body",
+   "name": "下座郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k62g09",
+   "kind": "joint_body",
+   "name": "夜須郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k62g15",
+   "kind": "joint_body",
+   "name": "怡土郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k63g03",
+   "kind": "joint_body",
+   "name": "三池郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k63g04",
+   "kind": "joint_body",
+   "name": "下妻郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k63g05",
+   "kind": "joint_body",
+   "name": "上妻郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g04",
+   "kind": "joint_body",
+   "name": "養父郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g06",
+   "kind": "joint_body",
+   "name": "小城郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g08",
+   "kind": "joint_body",
+   "name": "藤津郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g09",
+   "kind": "joint_body",
+   "name": "松浦郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g10",
+   "kind": "joint_body",
+   "name": "彼杵郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k64g11",
+   "kind": "joint_body",
+   "name": "高来郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k65g05",
+   "kind": "joint_body",
+   "name": "宇土郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k65g06",
+   "kind": "joint_body",
+   "name": "八代郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k65g14",
+   "kind": "joint_body",
+   "name": "球磨郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k66g01",
+   "kind": "joint_body",
+   "name": "臼杵郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k66g02",
+   "kind": "joint_body",
+   "name": "那珂郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k66g03",
+   "kind": "joint_body",
+   "name": "児湯郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k66g04",
+   "kind": "joint_body",
+   "name": "宮崎郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k69g07",
+   "kind": "joint_body",
+   "name": "磐井郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k71g04",
+   "kind": "joint_body",
+   "name": "安積郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k71g05",
+   "kind": "joint_body",
+   "name": "岩瀬郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g01",
+   "kind": "joint_body",
+   "name": "白河郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g02",
+   "kind": "joint_body",
+   "name": "白川郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g04",
+   "kind": "joint_body",
+   "name": "田村郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g05",
+   "kind": "joint_body",
+   "name": "菊多郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g06",
+   "kind": "joint_body",
+   "name": "楢葉郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g08",
+   "kind": "joint_body",
+   "name": "磐前郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k72g10",
+   "kind": "joint_body",
+   "name": "宇多郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k73g01",
+   "kind": "joint_body",
+   "name": "村山郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  },
+  {
+   "id": "admin_union_k74g04",
+   "kind": "joint_body",
+   "name": "由利郡行政組合",
+   "wiki": "institutions/kokugun-system.md",
+   "color": "#b7a77a",
+   "note": "郡の共同保有の領主（帝国直轄地の持分は国司）が構成する行政組合。構成は領主権の持分に従う。"
+  }
+ ]
+}

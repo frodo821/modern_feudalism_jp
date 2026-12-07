@@ -1,0 +1,268 @@
+{
+ "description": "北海道の新規授封で成立した領主家（独立分家24・非華族10）。scripts/roll_branches.py・roll_hokkaido.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "house_branch_nanbu_hachinohe_1",
+   "kind": "house",
+   "name": "南部家（八戸）の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_nanbu_hachinohe",
+   "note": "1869年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_date_sendai_1",
+   "kind": "house",
+   "name": "仙台伊達家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_date_sendai",
+   "note": "1869年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_kakuda_ishikawa",
+   "kind": "house",
+   "name": "角田石川家（石川邦光の家）",
+   "rank": "子爵",
+   "note": "1870年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_branch_tsugaru_hirosaki_1",
+   "kind": "house",
+   "name": "津軽家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_tsugaru_hirosaki",
+   "note": "1872年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_iwadeyama_date",
+   "kind": "house",
+   "name": "岩出山伊達家（伊達邦直の家）",
+   "rank": "男爵",
+   "note": "1873年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_branch_shimazu_1",
+   "kind": "house",
+   "name": "島津家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_shimazu",
+   "note": "1875年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_sakai_shonai_1",
+   "kind": "house",
+   "name": "庄内酒井家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_sakai_shonai",
+   "note": "1875年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_kuroda_fukuoka_1",
+   "kind": "house",
+   "name": "福岡黒田家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_kuroda_fukuoka",
+   "note": "1875年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_tokugawa_1",
+   "kind": "house",
+   "name": "徳川宗家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_tokugawa",
+   "note": "1875年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_matsudaira_akashi_1",
+   "kind": "house",
+   "name": "明石松平家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_matsudaira_akashi",
+   "note": "1876年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_ikeda_okayama_1",
+   "kind": "house",
+   "name": "岡山池田家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_ikeda_okayama",
+   "note": "1876年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_matsudaira_kawagoe_1",
+   "kind": "house",
+   "name": "川越松平家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_matsudaira_kawagoe",
+   "note": "1876年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_tachibana_yanagawa_1",
+   "kind": "house",
+   "name": "柳川立花家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_tachibana_yanagawa",
+   "note": "1879年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_date_sendai_2",
+   "kind": "house",
+   "name": "仙台伊達家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_date_sendai",
+   "note": "1880年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_mizoguchi_1",
+   "kind": "house",
+   "name": "溝口家（新発田）の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_mizoguchi",
+   "note": "1880年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_katakura",
+   "kind": "house",
+   "name": "片倉家（片倉邦憲の家）",
+   "rank": "男爵",
+   "note": "1880年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_new_bakushin",
+   "kind": "house",
+   "name": "旧幕臣の移住団の指導者の家（家名未定）",
+   "rank": "子爵",
+   "note": "1880年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_branch_maeda_kaga_1",
+   "kind": "house",
+   "name": "加賀前田家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_maeda_kaga",
+   "note": "1882年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_hosokawa_kumamoto_1",
+   "kind": "house",
+   "name": "熊本細川家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_hosokawa_kumamoto",
+   "note": "1883年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_matsudaira_fukui_1",
+   "kind": "house",
+   "name": "福井松平家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_matsudaira_fukui",
+   "note": "1883年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_ogasawara_karatsu_1",
+   "kind": "house",
+   "name": "唐津小笠原家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_ogasawara_karatsu",
+   "note": "1884年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_tsugaru_hirosaki_2",
+   "kind": "house",
+   "name": "津軽家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_tsugaru_hirosaki",
+   "note": "1884年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_watari_date",
+   "kind": "house",
+   "name": "亘理伊達家（伊達邦成の家）",
+   "rank": "男爵",
+   "note": "1887年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_branch_yamauchi_kochi_1",
+   "kind": "house",
+   "name": "土佐山内家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_yamauchi_kochi",
+   "note": "1889年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_coal_rail",
+   "kind": "house",
+   "name": "炭鉱・鉄道の実業家の家（家名未定）",
+   "rank": "子爵",
+   "note": "1890年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_new_tondenhei",
+   "kind": "house",
+   "name": "屯田兵の指揮官の家（家名未定）",
+   "rank": "男爵",
+   "note": "1892年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_branch_sakakibara_1",
+   "kind": "house",
+   "name": "榊原家（高田）の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_sakakibara",
+   "note": "1893年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_mori_choshu_1",
+   "kind": "house",
+   "name": "長州毛利家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_mori_choshu",
+   "note": "1895年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_sakakibara_2",
+   "kind": "house",
+   "name": "榊原家（高田）の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_sakakibara",
+   "note": "1895年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_ikeda_tottori_1",
+   "kind": "house",
+   "name": "鳥取池田家の北海道分家（家名未定）",
+   "rank": "子爵",
+   "parent": "house_ikeda_tottori",
+   "note": "1896年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_branch_ii_hikone_1",
+   "kind": "house",
+   "name": "彦根井伊家の北海道分家（家名未定）",
+   "rank": "男爵",
+   "parent": "house_ii_hikone",
+   "note": "1919年に北海道で独立分家として授封。"
+  },
+  {
+   "id": "house_new_navy",
+   "kind": "house",
+   "name": "海軍軍人の家（家名未定）",
+   "rank": "伯爵",
+   "note": "1919年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_new_finance",
+   "kind": "house",
+   "name": "対外金融家の家（家名未定）",
+   "rank": "男爵",
+   "note": "1920年に非華族の開拓功労者として叙爵・授封。"
+  },
+  {
+   "id": "house_new_shipping",
+   "kind": "house",
+   "name": "海運業者の家（家名未定）",
+   "rank": "伯爵",
+   "note": "1920年に非華族の開拓功労者として叙爵・授封。"
+  }
+ ]
+}

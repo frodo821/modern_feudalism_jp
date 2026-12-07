@@ -1,0 +1,31 @@
+{
+ "description": "帝国用地と、その所管の官庁。scripts/build_imperial_land.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "imperial_land",
+   "kind": "imperial_land",
+   "name": "帝国用地",
+   "wiki": "regions/kyoto-edo.md",
+   "color": "#4d5d73"
+  },
+  {
+   "id": "admin_navy",
+   "kind": "authority",
+   "name": "帝国海軍（用地の所管）",
+   "color": "#2f4f6f"
+  },
+  {
+   "id": "admin_army",
+   "kind": "authority",
+   "name": "帝国陸軍（用地の所管）",
+   "color": "#5a6b3a"
+  },
+  {
+   "id": "admin_ministry",
+   "kind": "authority",
+   "name": "帝国の所管官庁（事業用地）",
+   "color": "#6d5a7a"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ohm_concessions",
+  "name": "OpenHistoricalMap（中国の租界の形状）",
+  "publisher": "OpenHistoricalMap contributors",
+  "url": "https://www.openhistoricalmap.org/",
+  "version": "Overpass API で取得（2026-12-04）",
+  "license": "CC0 1.0",
+  "license_url": "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Reuse",
+  "attribution": "OpenHistoricalMap contributors（CC0）",
+  "content": "天津英租界（4版）・仏租界・伊租界・墺租界、漢口英租界、威海衛の租借地の形状。",
+  "files": [
+    {
+      "url": "https://overpass-api.openhistoricalmap.org/api/interpreter?data=%5Bout%3Ajson%5D%3B%28relation%28id%3A2901234%2C2901233%2C2901232%2C2901231%2C2901238%2C2848211%29%3Bway%28id%3A200816596%2C199889935%2C200817338%29%3B%29%3Bout%20geom%3B",
+      "name": "concessions.json"
+    }
+  ],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-04"
+}

@@ -1,0 +1,46 @@
+{
+ "description": "帝国の直轄・機関と、帰属を表すための特別な主体。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "imperial_direct",
+   "kind": "imperial_direct",
+   "name": "帝国直轄地",
+   "wiki": "institutions/kogi-tokugawa-separation.md",
+   "color": "#7d8fa8"
+  },
+  {
+   "id": "imperial_special",
+   "kind": "imperial_direct",
+   "name": "帝国特別領",
+   "wiki": "institutions/new-territory-governance.md",
+   "color": "#5f7f9e"
+  },
+  {
+   "id": "imperial_mandate",
+   "kind": "imperial_direct",
+   "name": "委任統治地域（帝国が統治）",
+   "wiki": "diplomacy/paris-peace-league.md",
+   "color": "#8aa6b8"
+  },
+  {
+   "id": "imperial_occupation",
+   "kind": "imperial_direct",
+   "name": "帝国軍の占領地",
+   "color": "#a3a3c2"
+  },
+  {
+   "id": "condominium_karafuto",
+   "kind": "unknown",
+   "name": "日露雑居地（国境未画定）",
+   "wiki": "regions/karafuto.md",
+   "color": "#d8cfa8"
+  },
+  {
+   "id": "unknown",
+   "kind": "unknown",
+   "name": "未定・不明",
+   "color": "#bdbdbd"
+  }
+ ]
+}

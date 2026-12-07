@@ -1,0 +1,15 @@
+{
+  "id": "posttowns",
+  "name": "五街道・主要脇往還の宿場（位置と順序）",
+  "publisher": "Claude Code が編集（Wikidata、日本語版 Wikipedia、国土地理院の地名検索から）",
+  "url": "https://www.wikidata.org/",
+  "version": "2026-12-04 作成、2026-12-07 五街道の未解決の宿場を地名検索で補う",
+  "license": "Wikidata の座標は CC0。宿場の順序と名前は日本語版 Wikipedia の記事（CC BY-SA 4.0）による事実情報で、本文は複製しない。地名検索の座標は国土地理院コンテンツ利用規約（CC BY 4.0 と互換）",
+  "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "attribution": "Wikidata（CC0）、日本語版 Wikipedia、国土地理院 地名・住所検索",
+  "content": "26街道・761宿の名前・順序・位置（geography/raw/posttowns/roads_posttowns.json）。五街道の道路の経由地と、ほかの道路の経路推定の参照に使う。地名検索による位置は宿場の正確な位置ではない（estimated）。",
+  "files": [],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-07"
+}

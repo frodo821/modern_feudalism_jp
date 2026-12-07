@@ -1,0 +1,392 @@
+{
+ "attribute": "sovereignty",
+ "description": "新領土・海外の区域の主権（RFC 0001 5.5）。本土は記録しない。scripts/derive_sovereignty.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "records": [
+  {
+   "territory_id": "terr_amami",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/ryukyu.md"
+     ],
+     "note": "島津家の領主権のもとの帝国の領土。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_ezochi",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1869",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/hokkaido.md"
+     ],
+     "note": "1869年に北海道11国を置くまでの蝦夷地。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_karafuto",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1875",
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/karafuto.md"
+     ],
+     "note": "日露雑居地（国境未画定）。1875年の樺太・千島交換で手放す。",
+     "sovereignty": "condominium_karafuto"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_nanyo",
+   "history": [
+    {
+     "from": "1914",
+     "to": "1920",
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:diplomacy/paris-peace-league.md"
+     ],
+     "note": "大戦中の帝国軍の占領地。講和までドイツの主権が法的には残る。",
+     "sovereignty": "foreign_de"
+    },
+    {
+     "from": "1920",
+     "to": null,
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:diplomacy/paris-peace-league.md"
+     ],
+     "note": "国際連盟の委任統治地域として帝国が統治する。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_ogasawara",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1876",
+     "status": "unknown",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/new-territory-governance.md"
+     ],
+     "note": "旧幕府が開拓した島々。帝国の領有の確定は1876年。",
+     "sovereignty": "unknown"
+    },
+    {
+     "from": "1876",
+     "to": null,
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:institutions/new-territory-governance.md"
+     ],
+     "note": "帝国直轄。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_ryukyu",
+   "history": [
+    {
+     "from": "1868",
+     "to": "1889",
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/ryukyu.md"
+     ],
+     "note": "島津家の領主権のもとにあるが、清への朝貢（宗属関係）が1889年の下関条約の付随協定まで続く。",
+     "sovereignty": "empire"
+    },
+    {
+     "from": "1889",
+     "to": null,
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/ryukyu.md"
+     ],
+     "note": "下関条約の付随協定で清が帰属を認める。1890年から尚家の領主権。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "terr_taiwan",
+   "history": [
+    {
+     "from": "1889",
+     "to": null,
+     "status": "confirmed",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/taiwan.md"
+     ],
+     "note": "帝国特別領（台湾統治例）。",
+     "sovereignty": "empire"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_beijing_legation",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清の主権のもとで公使団が管理する公使館区域。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_gulangyu",
+   "history": [
+    {
+     "from": "1902",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_de",
+   "history": [
+    {
+     "from": "1890",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_fr",
+   "history": [
+    {
+     "from": "1890",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_qingdao",
+   "history": [
+    {
+     "from": "1912",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "青島行政委員会が施政する特別行政区域（市街地）。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shamian_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shamian_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shanghai_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shanghai_intl",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_at",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_it",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "清（1912年から中華民国）の主権のもとの租界。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_weihaiwei",
+   "history": [
+    {
+     "from": "1889",
+     "to": null,
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "英国の港湾権益の区域（劉公島と港）。租借地ではない。",
+     "sovereignty": "foreign_china"
+    }
+   ]
+  }
+ ]
+}

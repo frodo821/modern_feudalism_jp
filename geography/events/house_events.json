@@ -1,0 +1,1961 @@
+{
+ "description": "領主家の出来事（奉還・断絶・加増・授封）。scripts/apply_house_events.py が lordship.json に当てる。",
+ "license": "CC BY-SA 4.0",
+ "events": [
+  {
+   "id": "surrender_1868_aoki",
+   "type": "surrender",
+   "house": "house_aoki",
+   "date": "1868",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "青木家（麻田）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1868_date_iyoyoshida",
+   "type": "surrender",
+   "house": "house_date_iyoyoshida",
+   "date": "1868",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "伊達家（伊予吉田）（表高3.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1868_okubo_oginoyamanaka",
+   "type": "surrender",
+   "house": "house_okubo_oginoyamanaka",
+   "date": "1868",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "大久保家（荻野山中）（表高1.3万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1868_tsugaru_kuroishi",
+   "type": "surrender",
+   "house": "house_tsugaru_kuroishi",
+   "date": "1868",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "津軽家（黒石）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1869_yamauchi_shinden",
+   "type": "surrender",
+   "house": "house_yamauchi_shinden",
+   "date": "1869",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "山内家（高知新田・麻布）（表高1.3万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1870_kyogoku_tadotsu",
+   "type": "surrender",
+   "house": "house_kyogoku_tadotsu",
+   "date": "1870",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "京極家（多度津）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1871_kurushima",
+   "type": "surrender",
+   "house": "house_kurushima",
+   "date": "1871",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "久留島家（森）（表高1.2万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1872_hitotsuyanagi_ono",
+   "type": "surrender",
+   "house": "house_hitotsuyanagi_ono",
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "一柳家（小野）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1872_hori_shiiya",
+   "type": "surrender",
+   "house": "house_hori_shiiya",
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "堀家（椎谷）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1872_matsudaira_shishido",
+   "type": "surrender",
+   "house": "house_matsudaira_shishido",
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（宍戸・水戸系）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1872_mizuno_yuki",
+   "type": "surrender",
+   "house": "house_mizuno_yuki",
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "水野家（結城）（表高1.8万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1872_nagai_kano",
+   "type": "surrender",
+   "house": "house_nagai_kano",
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "永井家（加納）（表高3.2万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1873_katagiri",
+   "type": "surrender",
+   "house": "house_katagiri",
+   "date": "1873",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "片桐家（小泉）（表高1.1万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1873_naito_takato",
+   "type": "surrender",
+   "house": "house_naito_takato",
+   "date": "1873",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "内藤家（高遠）（表高3.3万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1874_abe_sanuki",
+   "type": "surrender",
+   "house": "house_abe_sanuki",
+   "date": "1874",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "阿部家（佐貫）（表高1.6万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1874_yanagisawa_mikkaichi",
+   "type": "surrender",
+   "house": "house_yanagisawa_mikkaichi",
+   "date": "1874",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "柳沢家（三日市）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1875_mori_kiyosue",
+   "type": "surrender",
+   "house": "house_mori_kiyosue",
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "毛利家（清末）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1875_oda_kaibara",
+   "type": "surrender",
+   "house": "house_oda_kaibara",
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "織田家（柏原）（表高2.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1876_akimoto",
+   "type": "surrender",
+   "house": "house_akimoto",
+   "date": "1876",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "秋元家（館林）（表高6.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1876_matsudaira_yoshii",
+   "type": "surrender",
+   "house": "house_matsudaira_yoshii",
+   "date": "1876",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（吉井・鷹司松平）（表高1.0万石）が領主権を奉還（1867-1876）。"
+  },
+  {
+   "id": "surrender_1878_kinoshita_ashimori",
+   "type": "surrender",
+   "house": "house_kinoshita_ashimori",
+   "date": "1878",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "木下家（足守）（表高2.5万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1878_morikawa",
+   "type": "surrender",
+   "house": "house_morikawa",
+   "date": "1878",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "森川家（生実）（表高1.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1879_inagaki_toba",
+   "type": "surrender",
+   "house": "house_inagaki_toba",
+   "date": "1879",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "稲垣家（鳥羽）（表高3.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1880_oda_yanagimoto",
+   "type": "surrender",
+   "house": "house_oda_yanagimoto",
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "織田家（柳本）（表高1.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1884_takebe",
+   "type": "surrender",
+   "house": "house_takebe",
+   "date": "1884",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "建部家（林田）（表高1.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1886_kuroda_kururi",
+   "type": "surrender",
+   "house": "house_kuroda_kururi",
+   "date": "1886",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "黒田家（久留里）（表高3.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1887_endo",
+   "type": "surrender",
+   "house": "house_endo",
+   "date": "1887",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "遠藤家（三上）（表高1.2万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1887_naito_yunagaya",
+   "type": "surrender",
+   "house": "house_naito_yunagaya",
+   "date": "1887",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "内藤家（湯長谷）（表高1.5万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1889_ogasawara_anji",
+   "type": "surrender",
+   "house": "house_ogasawara_anji",
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "小笠原家（安志）（表高1.0万石）が領主権を奉還（1877-1889）。"
+  },
+  {
+   "id": "surrender_1893_maeda_daishoji",
+   "type": "surrender",
+   "house": "house_maeda_daishoji",
+   "date": "1893",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "前田家（大聖寺）（表高10.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1893_matsudaira_hitachifuchu",
+   "type": "surrender",
+   "house": "house_matsudaira_hitachifuchu",
+   "date": "1893",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（常陸府中・水戸系）（表高2.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1898_ishikawa_shimodate",
+   "type": "surrender",
+   "house": "house_ishikawa_shimodate",
+   "date": "1898",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "石川家（下館）（表高2.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1900_aoyama_gujo",
+   "type": "surrender",
+   "house": "house_aoyama_gujo",
+   "date": "1900",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "青山家（郡上）（表高4.8万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1900_yagyu",
+   "type": "surrender",
+   "house": "house_yagyu",
+   "date": "1900",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "柳生家（柳生）（表高1.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1901_oda_shibamura",
+   "type": "surrender",
+   "house": "house_oda_shibamura",
+   "date": "1901",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "織田家（芝村）（表高1.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1903_kyogoku_mineyama",
+   "type": "surrender",
+   "house": "house_kyogoku_mineyama",
+   "date": "1903",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "京極家（峰山）（表高1.1万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1906_honda_tanaka",
+   "type": "surrender",
+   "house": "house_honda_tanaka",
+   "date": "1906",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "本多家（田中）（表高4.0万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1910_okabe",
+   "type": "surrender",
+   "house": "house_okabe",
+   "date": "1910",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "岡部家（岸和田）（表高5.3万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1911_seki",
+   "type": "surrender",
+   "house": "house_seki",
+   "date": "1911",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "関家（新見）（表高1.8万石）が領主権を奉還（1890-1913）。"
+  },
+  {
+   "id": "surrender_1922_itakura_niwase",
+   "type": "surrender",
+   "house": "house_itakura_niwase",
+   "date": "1922",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "板倉家（庭瀬）（表高2.0万石）が領主権を奉還（1914-1926）。"
+  },
+  {
+   "id": "surrender_1927_abe_tanagura",
+   "type": "surrender",
+   "house": "house_abe_tanagura",
+   "date": "1927",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "阿部家（白河→棚倉）（表高10.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1927_nabeshima_kashima",
+   "type": "surrender",
+   "house": "house_nabeshima_kashima",
+   "date": "1927",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "鍋島家（鹿島）（表高2.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1929_matsudaira_itoigawa",
+   "type": "surrender",
+   "house": "house_matsudaira_itoigawa",
+   "date": "1929",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（糸魚川・越前系）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1929_mori_saiki",
+   "type": "surrender",
+   "house": "house_mori_saiki",
+   "date": "1929",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "毛利家（佐伯）（表高2.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1929_tanuma",
+   "type": "surrender",
+   "house": "house_tanuma",
+   "date": "1929",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "田沼家（相良）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1930_akizuki",
+   "type": "surrender",
+   "house": "house_akizuki",
+   "date": "1930",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "秋月家（高鍋）（表高2.7万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1930_honda_yamasaki",
+   "type": "surrender",
+   "house": "house_honda_yamasaki",
+   "date": "1930",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "本多家（山崎）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1930_takagi",
+   "type": "surrender",
+   "house": "house_takagi",
+   "date": "1930",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "高木家（丹南）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1930_toda_takatoku",
+   "type": "surrender",
+   "house": "house_toda_takatoku",
+   "date": "1930",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "戸田家（高徳）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1931_hijikata",
+   "type": "surrender",
+   "house": "house_hijikata",
+   "date": "1931",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "土方家（菰野）（表高1.2万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1931_ito_okada",
+   "type": "surrender",
+   "house": "house_ito_okada",
+   "date": "1931",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "伊東家（岡田）（表高1.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1931_makino_komoro",
+   "type": "surrender",
+   "house": "house_makino_komoro",
+   "date": "1931",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "牧野家（小諸）（表高1.5万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1932_naruse",
+   "type": "surrender",
+   "house": "house_naruse",
+   "date": "1932",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "成瀬家（犬山）（表高3.5万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1933_matsudaira_kitsuki",
+   "type": "surrender",
+   "house": "house_matsudaira_kitsuki",
+   "date": "1933",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（杵築・能見）（表高3.2万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1933_mizuno_shingu",
+   "type": "surrender",
+   "house": "house_mizuno_shingu",
+   "date": "1933",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "水野家（新宮）（表高3.5万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1933_naito_nobeoka",
+   "type": "surrender",
+   "house": "house_naito_nobeoka",
+   "date": "1933",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "内藤家（延岡）（表高7.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1936_ando_iwakitaira",
+   "type": "surrender",
+   "house": "house_ando_iwakitaira",
+   "date": "1936",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "安藤家（磐城平）（表高3.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1936_inaba_usuki",
+   "type": "surrender",
+   "house": "house_inaba_usuki",
+   "date": "1936",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "稲葉家（臼杵）（表高5.0万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1937_matsudaira_funai",
+   "type": "surrender",
+   "house": "house_matsudaira_funai",
+   "date": "1937",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松平家（府内・大給）（表高2.1万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "surrender_1937_shimazu_sadowara",
+   "type": "surrender",
+   "house": "house_shimazu_sadowara",
+   "date": "1937",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/lordship-surrender.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "島津家（佐土原）（表高2.7万石）が領主権を奉還（1927-1937）。"
+  },
+  {
+   "id": "grant_1869_branch_date_sendai_1_kudo",
+   "type": "grant",
+   "to": "house_branch_date_sendai_1",
+   "territories": [
+    "dist_hk_kudo",
+    "dist_hk_futoro"
+   ],
+   "date": "1869",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1869_branch_nanbu_hachinohe_1_tokoro",
+   "type": "grant",
+   "to": "house_branch_nanbu_hachinohe_1",
+   "territories": [
+    "dist_hk_tokoro",
+    "dist_hk_monbetsu"
+   ],
+   "date": "1869",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1870_new_kakuda_ishikawa_yufutsu",
+   "type": "grant",
+   "to": "house_new_kakuda_ishikawa",
+   "territories": [
+    "dist_hk_yufutsu"
+   ],
+   "date": "1870",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1872_tokugawa_yamakoshi",
+   "type": "grant",
+   "to": "house_tokugawa",
+   "territories": [
+    "dist_hk_yamakoshi",
+    "dist_hk_suttsu"
+   ],
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "本土領主家の北海道領。wiki: 北海道で直接領国を広げる（旧幕臣の移住対策）"
+  },
+  {
+   "id": "grant_1872_branch_tsugaru_hirosaki_1_toberi",
+   "type": "grant",
+   "to": "house_branch_tsugaru_hirosaki_1",
+   "territories": [
+    "dist_hk_toberi",
+    "dist_hk_tokachi"
+   ],
+   "date": "1872",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1873_new_iwadeyama_date_ishikari",
+   "type": "grant",
+   "to": "house_new_iwadeyama_date",
+   "territories": [
+    "dist_hk_ishikari"
+   ],
+   "date": "1873",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1875_branch_kuroda_fukuoka_1_isoya",
+   "type": "grant",
+   "to": "house_branch_kuroda_fukuoka_1",
+   "territories": [
+    "dist_hk_isoya"
+   ],
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1875_branch_sakai_shonai_1_notsuke",
+   "type": "grant",
+   "to": "house_branch_sakai_shonai_1",
+   "territories": [
+    "dist_hk_notsuke",
+    "dist_hk_akkeshi"
+   ],
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1875_branch_shimazu_1_okushiri",
+   "type": "grant",
+   "to": "house_branch_shimazu_1",
+   "territories": [
+    "dist_hk_okushiri"
+   ],
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1875_branch_tokugawa_1_shibetsu",
+   "type": "grant",
+   "to": "house_branch_tokugawa_1",
+   "territories": [
+    "dist_hk_shibetsu"
+   ],
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1876_branch_ikeda_okayama_1_oshoro",
+   "type": "grant",
+   "to": "house_branch_ikeda_okayama_1",
+   "territories": [
+    "dist_hk_oshoro"
+   ],
+   "date": "1876",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1876_branch_matsudaira_akashi_1_utasutsu",
+   "type": "grant",
+   "to": "house_branch_matsudaira_akashi_1",
+   "territories": [
+    "dist_hk_utasutsu"
+   ],
+   "date": "1876",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1876_branch_matsudaira_kawagoe_1_shari",
+   "type": "grant",
+   "to": "house_branch_matsudaira_kawagoe_1",
+   "territories": [
+    "dist_hk_shari"
+   ],
+   "date": "1876",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1879_branch_tachibana_yanagawa_1_teshio",
+   "type": "grant",
+   "to": "house_branch_tachibana_yanagawa_1",
+   "territories": [
+    "dist_hk_teshio",
+    "dist_hk_soya"
+   ],
+   "date": "1879",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1880_branch_date_sendai_2_abashiri",
+   "type": "grant",
+   "to": "house_branch_date_sendai_2",
+   "territories": [
+    "dist_hk_abashiri",
+    "dist_hk_kawakami"
+   ],
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1880_branch_mizoguchi_1_sorachi",
+   "type": "grant",
+   "to": "house_branch_mizoguchi_1",
+   "territories": [
+    "dist_hk_sorachi"
+   ],
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1880_new_bakushin_uryu",
+   "type": "grant",
+   "to": "house_new_bakushin",
+   "territories": [
+    "dist_hk_uryu"
+   ],
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1880_new_katakura_saru",
+   "type": "grant",
+   "to": "house_new_katakura",
+   "territories": [
+    "dist_hk_saru"
+   ],
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1882_matsudaira_fukui_muroran",
+   "type": "grant",
+   "to": "house_matsudaira_fukui",
+   "territories": [
+    "dist_hk_muroran",
+    "dist_hk_horobetsu"
+   ],
+   "date": "1882",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "本土領主家の北海道領。wiki: 胆振国の室蘭周辺（1900年代に本拠を移す）"
+  },
+  {
+   "id": "grant_1882_branch_maeda_kaga_1_kushiro",
+   "type": "grant",
+   "to": "house_branch_maeda_kaga_1",
+   "territories": [
+    "dist_hk_kushiro"
+   ],
+   "date": "1882",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1883_branch_hosokawa_kumamoto_1_urakawa",
+   "type": "grant",
+   "to": "house_branch_hosokawa_kumamoto_1",
+   "territories": [
+    "dist_hk_urakawa"
+   ],
+   "date": "1883",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1883_branch_matsudaira_fukui_1_shakotan",
+   "type": "grant",
+   "to": "house_branch_matsudaira_fukui_1",
+   "territories": [
+    "dist_hk_shakotan"
+   ],
+   "date": "1883",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1884_branch_ogasawara_karatsu_1_hiroo",
+   "type": "grant",
+   "to": "house_branch_ogasawara_karatsu_1",
+   "territories": [
+    "dist_hk_hiroo"
+   ],
+   "date": "1884",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1884_branch_tsugaru_hirosaki_2_kayabe",
+   "type": "grant",
+   "to": "house_branch_tsugaru_hirosaki_2",
+   "territories": [
+    "dist_hk_kayabe"
+   ],
+   "date": "1884",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1887_new_watari_date_usu",
+   "type": "grant",
+   "to": "house_new_watari_date",
+   "territories": [
+    "dist_hk_usu"
+   ],
+   "date": "1887",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1888_mori_choshu_samani",
+   "type": "grant",
+   "to": "house_mori_choshu",
+   "territories": [
+    "dist_hk_samani",
+    "dist_hk_horoizumi"
+   ],
+   "date": "1888",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "本土領主家の北海道領。wiki: 土地取得の規模が大きい（山林・農場・炭鉱・港湾・鉄道）"
+  },
+  {
+   "id": "grant_1889_branch_yamauchi_kochi_1_bikuni",
+   "type": "grant",
+   "to": "house_branch_yamauchi_kochi_1",
+   "territories": [
+    "dist_hk_bikuni",
+    "dist_hk_furuu"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1889_date_sendai_shizunai",
+   "type": "grant",
+   "to": "house_date_sendai",
+   "territories": [
+    "dist_hk_shizunai"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "日清戦争後の加増。日清戦争後の論功行賞による北海道での加増"
+  },
+  {
+   "id": "grant_1889_kuroda_fukuoka_shiraoi",
+   "type": "grant",
+   "to": "house_kuroda_fukuoka",
+   "territories": [
+    "dist_hk_shiraoi"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "日清戦争後の加増。日清戦争後の論功行賞による北海道での加増"
+  },
+  {
+   "id": "grant_1889_matsudaira_matsue_mashike",
+   "type": "grant",
+   "to": "house_matsudaira_matsue",
+   "territories": [
+    "dist_hk_mashike"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "日清戦争後の加増。日清戦争後の論功行賞による北海道での加増"
+  },
+  {
+   "id": "grant_1890_new_coal_rail_yubari",
+   "type": "grant",
+   "to": "house_new_coal_rail",
+   "territories": [
+    "dist_hk_yubari"
+   ],
+   "date": "1890",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1890_shimazu_furubira",
+   "type": "grant",
+   "to": "house_shimazu",
+   "territories": [
+    "dist_hk_furubira"
+   ],
+   "date": "1890",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "琉球分離の補償の加増。琉球分離の補償（加増地の人口約3万）"
+  },
+  {
+   "id": "grant_1892_new_tondenhei_kamikawa_ishikari",
+   "type": "grant",
+   "to": "house_new_tondenhei",
+   "territories": [
+    "dist_hk_kamikawa_ishikari"
+   ],
+   "date": "1892",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1893_branch_sakakibara_1_tomamae",
+   "type": "grant",
+   "to": "house_branch_sakakibara_1",
+   "territories": [
+    "dist_hk_tomamae",
+    "dist_hk_rumoi"
+   ],
+   "date": "1893",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1895_satake_nakagawa_tokachi",
+   "type": "grant",
+   "to": "house_satake",
+   "territories": [
+    "dist_hk_nakagawa_tokachi"
+   ],
+   "date": "1895",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "本土領主家の北海道領。"
+  },
+  {
+   "id": "grant_1895_branch_mori_choshu_1_rebun",
+   "type": "grant",
+   "to": "house_branch_mori_choshu_1",
+   "territories": [
+    "dist_hk_rebun"
+   ],
+   "date": "1895",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1895_branch_sakakibara_2_abuta",
+   "type": "grant",
+   "to": "house_branch_sakakibara_2",
+   "territories": [
+    "dist_hk_abuta"
+   ],
+   "date": "1895",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1896_branch_ikeda_tottori_1_kasai",
+   "type": "grant",
+   "to": "house_branch_ikeda_tottori_1",
+   "territories": [
+    "dist_hk_kasai",
+    "dist_hk_niikappu"
+   ],
+   "date": "1896",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1919_branch_ii_hikone_1_rishiri",
+   "type": "grant",
+   "to": "house_branch_ii_hikone_1",
+   "territories": [
+    "dist_hk_rishiri"
+   ],
+   "date": "1919",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "独立分家への授封。"
+  },
+  {
+   "id": "grant_1919_new_navy_nemuro",
+   "type": "grant",
+   "to": "house_new_navy",
+   "territories": [
+    "dist_hk_nemuro"
+   ],
+   "date": "1919",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1920_new_finance_kamiiso",
+   "type": "grant",
+   "to": "house_new_finance",
+   "territories": [
+    "dist_hk_kamiiso"
+   ],
+   "date": "1920",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1920_new_shipping_amishiri",
+   "type": "grant",
+   "to": "house_new_shipping",
+   "territories": [
+    "dist_hk_amishiri"
+   ],
+   "date": "1920",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "非華族の開拓功労者への授封。"
+  },
+  {
+   "id": "grant_1874_branch_tsugaru_hirosaki_1_shiranuka",
+   "type": "grant",
+   "to": "house_branch_tsugaru_hirosaki_1",
+   "territories": [
+    "dist_hk_shiranuka"
+   ],
+   "date": "1874",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1875_branch_date_sendai_1_shimamaki",
+   "type": "grant",
+   "to": "house_branch_date_sendai_1",
+   "territories": [
+    "dist_hk_shimamaki"
+   ],
+   "date": "1875",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1877_branch_ikeda_okayama_1_takashima",
+   "type": "grant",
+   "to": "house_branch_ikeda_okayama_1",
+   "territories": [
+    "dist_hk_takashima"
+   ],
+   "date": "1877",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1879_branch_tokugawa_1_menashi",
+   "type": "grant",
+   "to": "house_branch_tokugawa_1",
+   "territories": [
+    "dist_hk_menashi"
+   ],
+   "date": "1879",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1881_new_kakuda_ishikawa_chitose",
+   "type": "grant",
+   "to": "house_new_kakuda_ishikawa",
+   "territories": [
+    "dist_hk_chitose"
+   ],
+   "date": "1881",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1883_new_iwadeyama_date_kabato",
+   "type": "grant",
+   "to": "house_new_iwadeyama_date",
+   "territories": [
+    "dist_hk_kabato"
+   ],
+   "date": "1883",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1888_new_iwadeyama_date_otaru",
+   "type": "grant",
+   "to": "house_new_iwadeyama_date",
+   "territories": [
+    "dist_hk_otaru"
+   ],
+   "date": "1888",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1889_branch_date_sendai_1_setana",
+   "type": "grant",
+   "to": "house_branch_date_sendai_1",
+   "territories": [
+    "dist_hk_setana"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1889_new_iwadeyama_date_atsuta",
+   "type": "grant",
+   "to": "house_new_iwadeyama_date",
+   "territories": [
+    "dist_hk_atsuta"
+   ],
+   "date": "1889",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1894_branch_tsugaru_hirosaki_1_akan",
+   "type": "grant",
+   "to": "house_branch_tsugaru_hirosaki_1",
+   "territories": [
+    "dist_hk_akan"
+   ],
+   "date": "1894",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1895_branch_hosokawa_kumamoto_1_mitsuishi",
+   "type": "grant",
+   "to": "house_branch_hosokawa_kumamoto_1",
+   "territories": [
+    "dist_hk_mitsuishi"
+   ],
+   "date": "1895",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1897_branch_ikeda_tottori_1_kato",
+   "type": "grant",
+   "to": "house_branch_ikeda_tottori_1",
+   "territories": [
+    "dist_hk_kato"
+   ],
+   "date": "1897",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1898_branch_sakakibara_2_iwanai",
+   "type": "grant",
+   "to": "house_branch_sakakibara_2",
+   "territories": [
+    "dist_hk_iwanai"
+   ],
+   "date": "1898",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1899_branch_tachibana_yanagawa_1_esashi_kitami",
+   "type": "grant",
+   "to": "house_branch_tachibana_yanagawa_1",
+   "territories": [
+    "dist_hk_esashi_kitami"
+   ],
+   "date": "1899",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1902_new_iwadeyama_date_hamamasu",
+   "type": "grant",
+   "to": "house_new_iwadeyama_date",
+   "territories": [
+    "dist_hk_hamamasu"
+   ],
+   "date": "1902",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1904_branch_tsugaru_hirosaki_2_kameda",
+   "type": "grant",
+   "to": "house_branch_tsugaru_hirosaki_2",
+   "territories": [
+    "dist_hk_kameda"
+   ],
+   "date": "1904",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1905_branch_sakakibara_2_yoichi",
+   "type": "grant",
+   "to": "house_branch_sakakibara_2",
+   "territories": [
+    "dist_hk_yoichi"
+   ],
+   "date": "1905",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1905_branch_tachibana_yanagawa_1_nakagawa_teshio",
+   "type": "grant",
+   "to": "house_branch_tachibana_yanagawa_1",
+   "territories": [
+    "dist_hk_nakagawa_teshio"
+   ],
+   "date": "1905",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1909_branch_ikeda_tottori_1_kamikawa_tokachi",
+   "type": "grant",
+   "to": "house_branch_ikeda_tottori_1",
+   "territories": [
+    "dist_hk_kamikawa_tokachi"
+   ],
+   "date": "1909",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1910_new_bakushin_kamikawa_teshio",
+   "type": "grant",
+   "to": "house_new_bakushin",
+   "territories": [
+    "dist_hk_kamikawa_teshio"
+   ],
+   "date": "1910",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1919_new_navy_hanasaki",
+   "type": "grant",
+   "to": "house_new_navy",
+   "territories": [
+    "dist_hk_hanasaki"
+   ],
+   "date": "1919",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "grant_1920_new_shipping_ashoro",
+   "type": "grant",
+   "to": "house_new_shipping",
+   "territories": [
+    "dist_hk_ashoro"
+   ],
+   "date": "1920",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:regions/hokkaido.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-hokkaido.md"
+   ],
+   "note": "授封家の領国の拡大。北海道の授封家の領国の拡大（加増）"
+  },
+  {
+   "id": "extinction_1914_manabe",
+   "type": "extinction",
+   "house": "house_manabe",
+   "to": "house_manabe_successor",
+   "date": "1914",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/kazoku-demography.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "間部家（鯖江）（子爵）が断絶。旧領は新しい家（子爵）に授封。史実では1933年に破産、1943年に爵位を返上。"
+  },
+  {
+   "id": "extinction_1936_matsumae",
+   "type": "extinction",
+   "house": "house_matsumae",
+   "to": "house_matsumae_successor",
+   "date": "1936",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/kazoku-demography.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "松前家（子爵）が断絶。旧領は新しい家（子爵）に授封。史実では1944年に当主が戦死し無嗣で失爵。"
+  },
+  {
+   "id": "extinction_1937_yonekura",
+   "type": "extinction",
+   "house": "house_yonekura",
+   "to": "house_yonekura_successor",
+   "date": "1937",
+   "status": "provisional",
+   "method": "historical",
+   "sources": [
+    "wiki:institutions/kazoku-demography.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "米倉家（六浦）（男爵）が断絶。旧領は新しい家（男爵）に授封。史実では1937年2月に女戸主のため失爵。"
+  },
+  {
+   "id": "extinction_1880_niwa_mikusa",
+   "type": "extinction",
+   "house": "house_niwa_mikusa",
+   "to": "house_sakai_himeji",
+   "date": "1880",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/kazoku-demography.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "丹羽家（三草）（男爵）が断絶。旧領は姫路酒井家に加増。史実では1940年に女戸主のため失爵。"
+  },
+  {
+   "id": "extinction_1911_goto",
+   "type": "extinction",
+   "house": "house_goto",
+   "to": "house_matsura",
+   "date": "1911",
+   "status": "provisional",
+   "method": "dice",
+   "sources": [
+    "wiki:institutions/kazoku-demography.md",
+    "wiki:institutions/new-enfeoffment.md",
+    "wiki:editorial/dice-rolls-surrenders.md"
+   ],
+   "note": "五島家（福江）（男爵）が断絶。旧領は松浦家（平戸）に加増。史実では1945年に当主が死去し無嗣で失爵。"
+  }
+ ]
+}

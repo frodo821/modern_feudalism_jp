@@ -1,0 +1,16 @@
+{
+  "id": "codh_kg",
+  "name": "旧国・旧郡境界データセット",
+  "publisher": "ROIS-DS人文学オープンデータ共同利用センター（CODH）。原データは人間文化研究機構「幕末明治地勢地図境界データ」",
+  "url": "https://geoshape.ex.nii.ac.jp/kg/",
+  "version": "2025-09-19",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja",
+  "attribution": "『旧国・旧郡境界データセット』（CODH作成） 「幕末明治地勢地図境界データ」（人間文化研究機構作成）を加工 doi:10.20676/00000454",
+  "content": "江戸末期の旧国85・旧郡806の境界。",
+  "files": [],
+  "redistribute": false,
+  "status": "reference_only",
+  "notes": "非営利条件（NC）が付き、取り込む近世村データ（CC BY-SA）と同じ成果物に混ぜられないため取り込まない。国・郡の形状は近世村の領域を国・郡ごとに融合して作り、このデータは照合用に手元で参照するにとどめる。",
+  "checked": "2026-12-03"
+}

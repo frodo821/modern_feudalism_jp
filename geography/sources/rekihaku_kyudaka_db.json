@@ -1,0 +1,13 @@
+{
+  "id": "rekihaku_kyudaka_db",
+  "name": "旧高旧領取調帳データベース",
+  "publisher": "国立歴史民俗博物館",
+  "url": "https://www.rekihaku.ac.jp/doc/t-db-index.html",
+  "license": "国立歴史民俗博物館データベース利用規程（研究成果の公表時に利用の明示と公表物の提出を求める）",
+  "license_url": "https://www.rekihaku.ac.jp/doc/db_kitei.pdf",
+  "files": [],
+  "redistribute": false,
+  "status": "reference_only",
+  "notes": "再配布の可否が利用規程から確認できていないため取り込まない。村ごとの石高が必要になった場合は、規程を確認したうえで個々の値を典拠付きで記録する。",
+  "checked": "2026-12-03"
+}

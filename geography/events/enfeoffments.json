@@ -1,0 +1,426 @@
+{
+ "description": "新規授封35家の計画（本家・年・爵位）。授封地は未定。scripts/roll_branches.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "seed": 20261206,
+ "items": [
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1869,
+   "parent": "house_nanbu_hachinohe",
+   "rank": "男爵",
+   "id": "house_branch_nanbu_hachinohe_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1869,
+   "parent": "house_date_sendai",
+   "rank": "男爵",
+   "id": "house_branch_date_sendai_1"
+  },
+  {
+   "kind": "commoner",
+   "period": "1867-1876",
+   "year": 1870,
+   "id": "house_new_kakuda_ishikawa",
+   "name": "角田石川家（石川邦光の家）",
+   "ties": [
+    "dist_hk_muroran"
+   ],
+   "rank": "子爵"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1872,
+   "parent": "house_tsugaru_hirosaki",
+   "rank": "男爵",
+   "id": "house_branch_tsugaru_hirosaki_1"
+  },
+  {
+   "kind": "commoner",
+   "period": "1867-1876",
+   "year": 1873,
+   "id": "house_new_iwadeyama_date",
+   "name": "岩出山伊達家（伊達邦直の家）",
+   "ties": [
+    "dist_hk_ishikari"
+   ],
+   "rank": "男爵"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1875,
+   "parent": "house_shimazu",
+   "rank": "男爵",
+   "id": "house_branch_shimazu_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1875,
+   "parent": "house_sakai_shonai",
+   "rank": "子爵",
+   "id": "house_branch_sakai_shonai_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1875,
+   "parent": "house_kuroda_fukuoka",
+   "rank": "子爵",
+   "id": "house_branch_kuroda_fukuoka_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1875,
+   "parent": "house_tokugawa",
+   "rank": "子爵",
+   "id": "house_branch_tokugawa_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1876,
+   "parent": "house_matsudaira_akashi",
+   "rank": "男爵",
+   "id": "house_branch_matsudaira_akashi_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1876,
+   "parent": "house_ikeda_okayama",
+   "rank": "男爵",
+   "id": "house_branch_ikeda_okayama_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1867-1876",
+   "year": 1876,
+   "parent": "house_matsudaira_kawagoe",
+   "rank": "男爵",
+   "id": "house_branch_matsudaira_kawagoe_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1879,
+   "parent": "house_tachibana_yanagawa",
+   "rank": "男爵",
+   "id": "house_branch_tachibana_yanagawa_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1880,
+   "parent": "house_date_sendai",
+   "rank": "子爵",
+   "id": "house_branch_date_sendai_2"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1880,
+   "parent": "house_mizoguchi",
+   "rank": "子爵",
+   "id": "house_branch_mizoguchi_1"
+  },
+  {
+   "kind": "commoner",
+   "period": "1877-1889",
+   "year": 1880,
+   "id": "house_new_katakura",
+   "name": "片倉家（片倉邦憲の家）",
+   "ties": [
+    "dist_hk_horobetsu"
+   ],
+   "rank": "男爵"
+  },
+  {
+   "kind": "commoner",
+   "period": "1877-1889",
+   "year": 1880,
+   "id": "house_new_bakushin",
+   "name": "旧幕臣の移住団の指導者の家（家名未定）",
+   "ties": [
+    "dist_hk_yamakoshi"
+   ],
+   "rank": "子爵"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1882,
+   "parent": "house_maeda_kaga",
+   "rank": "子爵",
+   "id": "house_branch_maeda_kaga_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1883,
+   "parent": "house_hosokawa_kumamoto",
+   "rank": "子爵",
+   "id": "house_branch_hosokawa_kumamoto_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1883,
+   "parent": "house_matsudaira_fukui",
+   "rank": "子爵",
+   "id": "house_branch_matsudaira_fukui_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1884,
+   "parent": "house_ogasawara_karatsu",
+   "rank": "男爵",
+   "id": "house_branch_ogasawara_karatsu_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1884,
+   "parent": "house_tsugaru_hirosaki",
+   "rank": "子爵",
+   "id": "house_branch_tsugaru_hirosaki_2"
+  },
+  {
+   "kind": "commoner",
+   "period": "1877-1889",
+   "year": 1887,
+   "id": "house_new_watari_date",
+   "name": "亘理伊達家（伊達邦成の家）",
+   "ties": [
+    "dist_hk_usu"
+   ],
+   "rank": "男爵"
+  },
+  {
+   "kind": "branch",
+   "period": "1877-1889",
+   "year": 1889,
+   "parent": "house_yamauchi_kochi",
+   "rank": "男爵",
+   "id": "house_branch_yamauchi_kochi_1"
+  },
+  {
+   "kind": "commoner",
+   "period": "1890-1899",
+   "year": 1890,
+   "fixed": "house_sho"
+  },
+  {
+   "kind": "commoner",
+   "period": "1890-1899",
+   "year": 1890,
+   "id": "house_new_coal_rail",
+   "name": "炭鉱・鉄道の実業家の家（家名未定）",
+   "ties": [
+    "dist_hk_yubari"
+   ],
+   "rank": "子爵"
+  },
+  {
+   "kind": "commoner",
+   "period": "1890-1899",
+   "year": 1892,
+   "id": "house_new_tondenhei",
+   "name": "屯田兵の指揮官の家（家名未定）",
+   "ties": [
+    "dist_hk_kamikawa_ishikari"
+   ],
+   "rank": "男爵"
+  },
+  {
+   "kind": "branch",
+   "period": "1890-1899",
+   "year": 1893,
+   "parent": "house_sakakibara",
+   "rank": "子爵",
+   "id": "house_branch_sakakibara_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1890-1899",
+   "year": 1895,
+   "parent": "house_mori_choshu",
+   "rank": "子爵",
+   "id": "house_branch_mori_choshu_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1890-1899",
+   "year": 1895,
+   "parent": "house_sakakibara",
+   "rank": "男爵",
+   "id": "house_branch_sakakibara_2"
+  },
+  {
+   "kind": "branch",
+   "period": "1890-1899",
+   "year": 1896,
+   "parent": "house_ikeda_tottori",
+   "rank": "子爵",
+   "id": "house_branch_ikeda_tottori_1"
+  },
+  {
+   "kind": "branch",
+   "period": "1914-1920",
+   "year": 1919,
+   "parent": "house_ii_hikone",
+   "rank": "男爵",
+   "id": "house_branch_ii_hikone_1"
+  },
+  {
+   "kind": "commoner",
+   "period": "1914-1920",
+   "year": 1919,
+   "id": "house_new_navy",
+   "name": "海軍軍人の家（家名未定）",
+   "ties": [],
+   "rank": "伯爵"
+  },
+  {
+   "kind": "commoner",
+   "period": "1914-1920",
+   "year": 1920,
+   "id": "house_new_finance",
+   "name": "対外金融家の家（家名未定）",
+   "ties": [],
+   "rank": "男爵"
+  },
+  {
+   "kind": "commoner",
+   "period": "1914-1920",
+   "year": 1920,
+   "id": "house_new_shipping",
+   "name": "海運業者の家（家名未定）",
+   "ties": [],
+   "rank": "伯爵"
+  }
+ ],
+ "mainland": [
+  {
+   "year": 1872,
+   "holder": "house_tokugawa",
+   "n": 2,
+   "ties": [
+    "dist_hk_yamakoshi"
+   ],
+   "kind": "mainland",
+   "note": "wiki: 北海道で直接領国を広げる（旧幕臣の移住対策）",
+   "districts": [
+    "dist_hk_yamakoshi",
+    "dist_hk_suttsu"
+   ]
+  },
+  {
+   "year": 1882,
+   "holder": "house_matsudaira_fukui",
+   "n": 2,
+   "ties": [
+    "dist_hk_muroran",
+    "dist_hk_horobetsu"
+   ],
+   "kind": "mainland",
+   "note": "wiki: 胆振国の室蘭周辺（1900年代に本拠を移す）",
+   "districts": [
+    "dist_hk_muroran",
+    "dist_hk_horobetsu"
+   ]
+  },
+  {
+   "year": 1888,
+   "holder": "house_mori_choshu",
+   "n": 2,
+   "ties": [],
+   "kind": "mainland",
+   "note": "wiki: 土地取得の規模が大きい（山林・農場・炭鉱・港湾・鉄道）",
+   "districts": [
+    "dist_hk_samani",
+    "dist_hk_horoizumi"
+   ]
+  },
+  {
+   "year": 1889,
+   "holder": "house_date_sendai",
+   "n": 1,
+   "ties": [],
+   "kind": "war1889",
+   "note": "日清戦争後の論功行賞による北海道での加増",
+   "districts": [
+    "dist_hk_shizunai"
+   ]
+  },
+  {
+   "year": 1889,
+   "holder": "house_kuroda_fukuoka",
+   "n": 1,
+   "ties": [],
+   "kind": "war1889",
+   "note": "日清戦争後の論功行賞による北海道での加増",
+   "districts": [
+    "dist_hk_shiraoi"
+   ]
+  },
+  {
+   "year": 1889,
+   "holder": "house_matsudaira_matsue",
+   "n": 1,
+   "ties": [],
+   "kind": "war1889",
+   "note": "日清戦争後の論功行賞による北海道での加増",
+   "districts": [
+    "dist_hk_mashike"
+   ]
+  },
+  {
+   "year": 1890,
+   "holder": "house_shimazu",
+   "n": 1,
+   "ties": [],
+   "kind": "ryukyu1890",
+   "note": "琉球分離の補償（加増地の人口約3万）",
+   "districts": [
+    "dist_hk_furubira"
+   ]
+  },
+  {
+   "year": 1895,
+   "holder": "house_satake",
+   "n": 1,
+   "ties": [],
+   "kind": "mainland",
+   "note": "",
+   "districts": [
+    "dist_hk_nakagawa_tokachi"
+   ]
+  }
+ ],
+ "log": [
+  "本土 福井松平家: 確率100% 出目20 → あり",
+  "本土 徳川宗家: 確率100% 出目13 → あり",
+  "本土 長州毛利家: 確率100% 出目24 → あり",
+  "本土 津軽家: 確率60% 出目64 → なし",
+  "本土 福岡黒田家: 確率60% 出目80 → なし",
+  "本土 彦根井伊家: 確率25% 出目65 → なし",
+  "本土 庄内酒井家: 確率25% 出目49 → なし",
+  "本土 佐賀鍋島家: 確率25% 出目40 → なし",
+  "本土 徳島蜂須賀家: 確率25% 出目99 → なし",
+  "本土 土佐山内家: 確率25% 出目64 → なし",
+  "本土 鳥取池田家: 確率25% 出目72 → なし",
+  "本土 岡山池田家: 確率25% 出目28 → なし",
+  "本土 広島浅野家: 確率25% 出目29 → なし",
+  "本土 加賀前田家: 確率25% 出目25 → なし",
+  "本土 秋田佐竹家: 確率25% 出目5 → あり",
+  "本土 仙台伊達家: 確率25% 出目63 → なし",
+  "1889年の加増: 3家 → 仙台伊達家・松江松平家・福岡黒田家"
+ ]
+}

@@ -1,0 +1,3013 @@
+{
+ "description": "領主家（RFC 0001 5.3）。1867年の領主家（大名271家・徳川宗家・那珂川家・御三卿）を、近世村の領分の表記（ryobun）と藩ID（han, CODH）で対応づける。家名は wiki の表記を優先した。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "house_abe_fukuyama",
+   "kind": "house",
+   "name": "阿部家（福山）",
+   "han": [
+    "H339"
+   ],
+   "ryobun": [
+    "備後福山藩"
+   ]
+  },
+  {
+   "id": "house_abe_okabe",
+   "kind": "house",
+   "name": "安部家（岡部）",
+   "han": [
+    "H136"
+   ],
+   "ryobun": [
+    "武蔵岡部藩"
+   ]
+  },
+  {
+   "id": "house_abe_sanuki",
+   "kind": "house",
+   "name": "阿部家（佐貫）",
+   "han": [
+    "H129"
+   ],
+   "ryobun": [
+    "上総佐貫藩"
+   ]
+  },
+  {
+   "id": "house_abe_tanagura",
+   "kind": "house",
+   "name": "阿部家（白河→棚倉）",
+   "han": [
+    "H020",
+    "H024"
+   ],
+   "ryobun": [
+    "陸奥白河藩",
+    "陸奥棚倉藩"
+   ]
+  },
+  {
+   "id": "house_akimoto",
+   "kind": "house",
+   "name": "秋元家（館林）",
+   "han": [
+    "H089"
+   ],
+   "ryobun": [
+    "上野館林藩"
+   ]
+  },
+  {
+   "id": "house_akita",
+   "kind": "house",
+   "name": "秋田家（三春）",
+   "han": [
+    "H014"
+   ],
+   "ryobun": [
+    "陸奥三春藩"
+   ]
+  },
+  {
+   "id": "house_akizuki",
+   "kind": "house",
+   "name": "秋月家（高鍋）",
+   "han": [
+    "H405"
+   ],
+   "ryobun": [
+    "日向高鍋藩"
+   ]
+  },
+  {
+   "id": "house_ando_iwakitaira",
+   "kind": "house",
+   "name": "安藤家（磐城平）",
+   "han": [
+    "H016"
+   ],
+   "ryobun": [
+    "陸奥磐城平藩"
+   ]
+  },
+  {
+   "id": "house_ando_tanabe",
+   "kind": "house",
+   "name": "安藤家（紀伊田辺）",
+   "han": [
+    "H287"
+   ],
+   "ryobun": [
+    "紀伊和歌山藩（安藤家）"
+   ]
+  },
+  {
+   "id": "house_aoki",
+   "kind": "house",
+   "name": "青木家（麻田）",
+   "han": [
+    "H274"
+   ],
+   "ryobun": [
+    "摂津麻田藩"
+   ]
+  },
+  {
+   "id": "house_aoyama_gujo",
+   "kind": "house",
+   "name": "青山家（郡上）",
+   "han": [
+    "H198"
+   ],
+   "ryobun": [
+    "美濃郡上藩"
+   ]
+  },
+  {
+   "id": "house_aoyama_sasayama",
+   "kind": "house",
+   "name": "青山家（篠山）",
+   "han": [
+    "H293"
+   ],
+   "ryobun": [
+    "丹波篠山藩"
+   ]
+  },
+  {
+   "id": "house_arima_fukiage",
+   "kind": "house",
+   "name": "有馬家（吹上）",
+   "han": [
+    "H082"
+   ],
+   "ryobun": [
+    "下野吹上藩"
+   ]
+  },
+  {
+   "id": "house_arima_kurume",
+   "kind": "house",
+   "name": "久留米有馬家",
+   "han": [
+    "H370"
+   ],
+   "ryobun": [
+    "筑後久留米藩"
+   ]
+  },
+  {
+   "id": "house_arima_maruoka",
+   "kind": "house",
+   "name": "有馬家（丸岡）",
+   "han": [
+    "H168"
+   ],
+   "ryobun": [
+    "越前丸岡藩"
+   ]
+  },
+  {
+   "id": "house_asano",
+   "kind": "house",
+   "name": "広島浅野家",
+   "han": [
+    "H341"
+   ],
+   "ryobun": [
+    "安芸広島藩"
+   ]
+  },
+  {
+   "id": "house_date_iyoyoshida",
+   "kind": "house",
+   "name": "伊達家（伊予吉田）",
+   "han": [
+    "H362"
+   ],
+   "ryobun": [
+    "伊予吉田藩"
+   ]
+  },
+  {
+   "id": "house_date_sendai",
+   "kind": "house",
+   "name": "仙台伊達家",
+   "han": [
+    "H010"
+   ],
+   "ryobun": [
+    "陸奥仙台藩"
+   ]
+  },
+  {
+   "id": "house_date_uwajima",
+   "kind": "house",
+   "name": "宇和島伊達家",
+   "han": [
+    "H361"
+   ],
+   "ryobun": [
+    "伊予宇和島藩"
+   ]
+  },
+  {
+   "id": "house_doi_kariya",
+   "kind": "house",
+   "name": "土井家（刈谷）",
+   "han": [
+    "H231"
+   ],
+   "ryobun": [
+    "三河刈谷藩"
+   ]
+  },
+  {
+   "id": "house_doi_koga",
+   "kind": "house",
+   "name": "土井家（古河）",
+   "han": [
+    "H100"
+   ],
+   "ryobun": [
+    "下総古河藩"
+   ]
+  },
+  {
+   "id": "house_doi_ono",
+   "kind": "house",
+   "name": "土井家（大野）",
+   "han": [
+    "H167"
+   ],
+   "ryobun": [
+    "越前大野藩"
+   ]
+  },
+  {
+   "id": "house_endo",
+   "kind": "house",
+   "name": "遠藤家（三上）",
+   "han": [
+    "H256"
+   ],
+   "ryobun": [
+    "近江三上藩"
+   ]
+  },
+  {
+   "id": "house_goto",
+   "kind": "house",
+   "name": "五島家（福江）",
+   "han": [
+    "H383"
+   ],
+   "ryobun": [
+    "肥前福江藩"
+   ]
+  },
+  {
+   "id": "house_hachisuka",
+   "kind": "house",
+   "name": "徳島蜂須賀家",
+   "han": [
+    "H349"
+   ],
+   "ryobun": [
+    "阿波徳島藩"
+   ]
+  },
+  {
+   "id": "house_hayashi",
+   "kind": "house",
+   "name": "林家（請西）",
+   "han": [
+    "H123"
+   ],
+   "ryobun": [
+    "上総請西藩"
+   ]
+  },
+  {
+   "id": "house_hijikata",
+   "kind": "house",
+   "name": "土方家（菰野）",
+   "han": [
+    "H240"
+   ],
+   "ryobun": [
+    "伊勢菰野藩"
+   ]
+  },
+  {
+   "id": "house_hiraoka",
+   "kind": "house",
+   "name": "平岡家（船形）",
+   "han": [],
+   "ryobun": [
+    "安房船形藩"
+   ]
+  },
+  {
+   "id": "house_hitotsuyanagi_komatsu",
+   "kind": "house",
+   "name": "一柳家（小松）",
+   "han": [
+    "H355"
+   ],
+   "ryobun": [
+    "伊予小松藩"
+   ]
+  },
+  {
+   "id": "house_hitotsuyanagi_ono",
+   "kind": "house",
+   "name": "一柳家（小野）",
+   "han": [
+    "H302"
+   ],
+   "ryobun": [
+    "播磨小野藩"
+   ]
+  },
+  {
+   "id": "house_hojo",
+   "kind": "house",
+   "name": "北条家（狭山）",
+   "han": [
+    "H279"
+   ],
+   "ryobun": [
+    "河内狭山藩"
+   ]
+  },
+  {
+   "id": "house_honda_iiyama",
+   "kind": "house",
+   "name": "本多家（飯山）",
+   "han": [
+    "H182"
+   ],
+   "ryobun": [
+    "信濃飯山藩"
+   ]
+  },
+  {
+   "id": "house_honda_izumi",
+   "kind": "house",
+   "name": "本多家（泉）",
+   "han": [
+    "H018"
+   ],
+   "ryobun": [
+    "陸奥泉藩"
+   ]
+  },
+  {
+   "id": "house_honda_kanbe",
+   "kind": "house",
+   "name": "本多家（神戸）",
+   "han": [
+    "H243"
+   ],
+   "ryobun": [
+    "伊勢神戸藩"
+   ]
+  },
+  {
+   "id": "house_honda_nishibata",
+   "kind": "house",
+   "name": "本多家（西端）",
+   "han": [
+    "H232"
+   ],
+   "ryobun": [
+    "三河西端藩"
+   ]
+  },
+  {
+   "id": "house_honda_okazaki",
+   "kind": "house",
+   "name": "本多家（岡崎）",
+   "han": [
+    "H227"
+   ],
+   "ryobun": [
+    "三河岡崎藩"
+   ]
+  },
+  {
+   "id": "house_honda_tanaka",
+   "kind": "house",
+   "name": "本多家（田中）",
+   "han": [
+    "H212"
+   ],
+   "ryobun": [
+    "駿河田中藩"
+   ]
+  },
+  {
+   "id": "house_honda_yamasaki",
+   "kind": "house",
+   "name": "本多家（山崎）",
+   "han": [
+    "H308"
+   ],
+   "ryobun": [
+    "播磨山崎藩"
+   ]
+  },
+  {
+   "id": "house_honda_zeze",
+   "kind": "house",
+   "name": "本多家（膳所）",
+   "han": [
+    "H257"
+   ],
+   "ryobun": [
+    "近江膳所藩"
+   ]
+  },
+  {
+   "id": "house_honjo",
+   "kind": "house",
+   "name": "本庄家（高富）",
+   "han": [
+    "H199"
+   ],
+   "ryobun": [
+    "美濃高富藩"
+   ]
+  },
+  {
+   "id": "house_hori_iida",
+   "kind": "house",
+   "name": "堀家（飯田）",
+   "han": [
+    "H194"
+   ],
+   "ryobun": [
+    "信濃飯田藩"
+   ]
+  },
+  {
+   "id": "house_hori_muramatsu",
+   "kind": "house",
+   "name": "堀家（村松）",
+   "han": [
+    "H152"
+   ],
+   "ryobun": [
+    "越後村松藩"
+   ]
+  },
+  {
+   "id": "house_hori_shiiya",
+   "kind": "house",
+   "name": "堀家（椎谷）",
+   "han": [
+    "H156"
+   ],
+   "ryobun": [
+    "越後椎谷藩"
+   ]
+  },
+  {
+   "id": "house_hori_suzaka",
+   "kind": "house",
+   "name": "堀家（須坂）",
+   "han": [
+    "H184"
+   ],
+   "ryobun": [
+    "信濃須坂藩"
+   ]
+  },
+  {
+   "id": "house_hoshina",
+   "kind": "house",
+   "name": "保科家（飯野）",
+   "han": [
+    "H127"
+   ],
+   "ryobun": [
+    "上総飯野藩"
+   ]
+  },
+  {
+   "id": "house_hosokawa_kumamoto",
+   "kind": "house",
+   "name": "熊本細川家",
+   "han": [
+    "H385"
+   ],
+   "ryobun": [
+    "肥後熊本藩"
+   ]
+  },
+  {
+   "id": "house_hosokawa_uto",
+   "kind": "house",
+   "name": "細川家（宇土）",
+   "han": [
+    "H387"
+   ],
+   "ryobun": [
+    "肥後宇土藩"
+   ]
+  },
+  {
+   "id": "house_hosokawa_yatabe",
+   "kind": "house",
+   "name": "細川家（谷田部）",
+   "han": [
+    "H066"
+   ],
+   "ryobun": [
+    "常陸谷田部藩"
+   ]
+  },
+  {
+   "id": "house_hotta_miyagawa",
+   "kind": "house",
+   "name": "堀田家（宮川）",
+   "han": [
+    "H250"
+   ],
+   "ryobun": [
+    "近江宮川藩"
+   ]
+  },
+  {
+   "id": "house_hotta_sakura",
+   "kind": "house",
+   "name": "佐倉堀田家",
+   "han": [
+    "H107"
+   ],
+   "ryobun": [
+    "下総佐倉藩"
+   ]
+  },
+  {
+   "id": "house_hotta_sano",
+   "kind": "house",
+   "name": "堀田家（佐野）",
+   "han": [
+    "H085"
+   ],
+   "ryobun": [
+    "下野佐野藩"
+   ]
+  },
+  {
+   "id": "house_ichihashi",
+   "kind": "house",
+   "name": "市橋家（仁正寺）",
+   "han": [
+    "H254"
+   ],
+   "ryobun": [
+    "近江仁正寺藩"
+   ]
+  },
+  {
+   "id": "house_ii_hikone",
+   "kind": "house",
+   "name": "彦根井伊家",
+   "han": [
+    "H251"
+   ],
+   "ryobun": [
+    "近江彦根藩"
+   ]
+  },
+  {
+   "id": "house_ii_yoita",
+   "kind": "house",
+   "name": "井伊家（与板）",
+   "han": [
+    "H153"
+   ],
+   "ryobun": [
+    "越後与板藩"
+   ]
+  },
+  {
+   "id": "house_ikeda_ikusaka",
+   "kind": "house",
+   "name": "池田家（生坂）",
+   "han": [
+    "H333"
+   ],
+   "ryobun": [
+    "備中生坂藩"
+   ]
+  },
+  {
+   "id": "house_ikeda_kamogata",
+   "kind": "house",
+   "name": "池田家（鴨方）",
+   "han": [
+    "H334"
+   ],
+   "ryobun": [
+    "備中鴨方藩"
+   ]
+  },
+  {
+   "id": "house_ikeda_okayama",
+   "kind": "house",
+   "name": "岡山池田家",
+   "han": [
+    "H328"
+   ],
+   "ryobun": [
+    "備前岡山藩"
+   ]
+  },
+  {
+   "id": "house_ikeda_tottori",
+   "kind": "house",
+   "name": "鳥取池田家",
+   "han": [
+    "H314"
+   ],
+   "ryobun": [
+    "因幡鳥取藩"
+   ]
+  },
+  {
+   "id": "house_inaba_tateyama",
+   "kind": "house",
+   "name": "稲葉家（館山）",
+   "han": [
+    "H134"
+   ],
+   "ryobun": [
+    "安房館山藩"
+   ]
+  },
+  {
+   "id": "house_inaba_usuki",
+   "kind": "house",
+   "name": "稲葉家（臼杵）",
+   "han": [
+    "H401"
+   ],
+   "ryobun": [
+    "豊後臼杵藩"
+   ]
+  },
+  {
+   "id": "house_inaba_yodo",
+   "kind": "house",
+   "name": "稲葉家",
+   "han": [
+    "H260"
+   ],
+   "ryobun": [
+    "山城淀藩"
+   ]
+  },
+  {
+   "id": "house_inagaki_toba",
+   "kind": "house",
+   "name": "稲垣家（鳥羽）",
+   "han": [
+    "H247"
+   ],
+   "ryobun": [
+    "志摩鳥羽藩"
+   ]
+  },
+  {
+   "id": "house_inagaki_yamakami",
+   "kind": "house",
+   "name": "稲垣家（山上）",
+   "han": [
+    "H253"
+   ],
+   "ryobun": [
+    "近江山上藩"
+   ]
+  },
+  {
+   "id": "house_inoue_hamamatsu",
+   "kind": "house",
+   "name": "井上家（浜松）",
+   "han": [
+    "H217"
+   ],
+   "ryobun": [
+    "遠江浜松藩"
+   ]
+  },
+  {
+   "id": "house_inoue_shimotsuma",
+   "kind": "house",
+   "name": "井上家（下妻）",
+   "han": [
+    "H061"
+   ],
+   "ryobun": [
+    "常陸下妻藩"
+   ]
+  },
+  {
+   "id": "house_inoue_takaoka",
+   "kind": "house",
+   "name": "井上家（高岡）",
+   "han": [
+    "H105"
+   ],
+   "ryobun": [
+    "下総高岡藩"
+   ]
+  },
+  {
+   "id": "house_ishikawa_kameyama",
+   "kind": "house",
+   "name": "石川家（伊勢亀山）",
+   "han": [
+    "H244"
+   ],
+   "ryobun": [
+    "伊勢亀山藩"
+   ]
+  },
+  {
+   "id": "house_ishikawa_shimodate",
+   "kind": "house",
+   "name": "石川家（下館）",
+   "han": [
+    "H060"
+   ],
+   "ryobun": [
+    "常陸下舘藩"
+   ]
+  },
+  {
+   "id": "house_itakura_annaka",
+   "kind": "house",
+   "name": "板倉家（安中）",
+   "han": [
+    "H094"
+   ],
+   "ryobun": [
+    "上野安中藩"
+   ]
+  },
+  {
+   "id": "house_itakura_bitchumatsuyama",
+   "kind": "house",
+   "name": "板倉家（備中松山）",
+   "han": [
+    "H336"
+   ],
+   "ryobun": [
+    "備中松山藩"
+   ]
+  },
+  {
+   "id": "house_itakura_fukushima",
+   "kind": "house",
+   "name": "板倉家（福島）",
+   "han": [
+    "H029"
+   ],
+   "ryobun": [
+    "陸奥福島藩"
+   ]
+  },
+  {
+   "id": "house_itakura_niwase",
+   "kind": "house",
+   "name": "板倉家（庭瀬）",
+   "han": [
+    "H329"
+   ],
+   "ryobun": [
+    "備中庭瀬藩"
+   ]
+  },
+  {
+   "id": "house_ito_obi",
+   "kind": "house",
+   "name": "伊東家（飫肥）",
+   "han": [
+    "H407"
+   ],
+   "ryobun": [
+    "日向飫肥藩"
+   ]
+  },
+  {
+   "id": "house_ito_okada",
+   "kind": "house",
+   "name": "伊東家（岡田）",
+   "han": [
+    "H332"
+   ],
+   "ryobun": [
+    "備中岡田藩"
+   ]
+  },
+  {
+   "id": "house_iwaki",
+   "kind": "house",
+   "name": "岩城家（亀田）",
+   "han": [
+    "H037"
+   ],
+   "ryobun": [
+    "出羽亀田藩"
+   ]
+  },
+  {
+   "id": "house_kamei",
+   "kind": "house",
+   "name": "亀井家（津和野）",
+   "han": [
+    "H323"
+   ],
+   "ryobun": [
+    "石見津和野藩"
+   ]
+  },
+  {
+   "id": "house_kano",
+   "kind": "house",
+   "name": "加納家（一宮）",
+   "han": [
+    "H113"
+   ],
+   "ryobun": [
+    "上総一宮藩"
+   ]
+  },
+  {
+   "id": "house_katagiri",
+   "kind": "house",
+   "name": "片桐家（小泉）",
+   "han": [
+    "H264"
+   ],
+   "ryobun": [
+    "大和小泉藩"
+   ]
+  },
+  {
+   "id": "house_kato_minakuchi",
+   "kind": "house",
+   "name": "加藤家（水口）",
+   "han": [
+    "H255"
+   ],
+   "ryobun": [
+    "近江水口藩"
+   ]
+  },
+  {
+   "id": "house_kato_niiya",
+   "kind": "house",
+   "name": "加藤家（新谷）",
+   "han": [
+    "H360"
+   ],
+   "ryobun": [
+    "伊予新谷藩"
+   ]
+  },
+  {
+   "id": "house_kato_ozu",
+   "kind": "house",
+   "name": "大洲加藤家",
+   "han": [
+    "H359"
+   ],
+   "ryobun": [
+    "伊予大洲藩"
+   ]
+  },
+  {
+   "id": "house_kikkawa",
+   "kind": "house",
+   "name": "吉川家（岩国）",
+   "han": [
+    "H343"
+   ],
+   "ryobun": [
+    "周防山口藩（岩国領）"
+   ]
+  },
+  {
+   "id": "house_kinoshita_ashimori",
+   "kind": "house",
+   "name": "木下家（足守）",
+   "han": [
+    "H330"
+   ],
+   "ryobun": [
+    "備中足守藩"
+   ]
+  },
+  {
+   "id": "house_kinoshita_hiji",
+   "kind": "house",
+   "name": "木下家（日出）",
+   "han": [
+    "H397"
+   ],
+   "ryobun": [
+    "豊後日出藩"
+   ]
+  },
+  {
+   "id": "house_kitsuregawa",
+   "kind": "house",
+   "name": "喜連川足利家",
+   "han": [
+    "H074"
+   ],
+   "ryobun": [
+    "下野喜連川藩"
+   ]
+  },
+  {
+   "id": "house_koide",
+   "kind": "house",
+   "name": "小出家（園部）",
+   "han": [
+    "H292"
+   ],
+   "ryobun": [
+    "丹波園部藩"
+   ]
+  },
+  {
+   "id": "house_kuki_ayabe",
+   "kind": "house",
+   "name": "九鬼家（綾部）",
+   "han": [
+    "H289"
+   ],
+   "ryobun": [
+    "丹波綾部藩"
+   ]
+  },
+  {
+   "id": "house_kuki_sanda",
+   "kind": "house",
+   "name": "九鬼家（三田）",
+   "han": [
+    "H276"
+   ],
+   "ryobun": [
+    "摂津三田藩"
+   ]
+  },
+  {
+   "id": "house_kuroda_akizuki",
+   "kind": "house",
+   "name": "黒田家（秋月）",
+   "han": [
+    "H369"
+   ],
+   "ryobun": [
+    "筑前秋月藩"
+   ]
+  },
+  {
+   "id": "house_kuroda_fukuoka",
+   "kind": "house",
+   "name": "福岡黒田家",
+   "han": [
+    "H366"
+   ],
+   "ryobun": [
+    "筑前福岡藩"
+   ]
+  },
+  {
+   "id": "house_kuroda_kururi",
+   "kind": "house",
+   "name": "黒田家（久留里）",
+   "han": [
+    "H126"
+   ],
+   "ryobun": [
+    "上総久留里藩"
+   ]
+  },
+  {
+   "id": "house_kurushima",
+   "kind": "house",
+   "name": "久留島家（森）",
+   "han": [
+    "H399"
+   ],
+   "ryobun": [
+    "豊後森藩"
+   ]
+  },
+  {
+   "id": "house_kutsuki",
+   "kind": "house",
+   "name": "朽木家（福知山）",
+   "han": [
+    "H290"
+   ],
+   "ryobun": [
+    "丹波福知山藩"
+   ]
+  },
+  {
+   "id": "house_kuze",
+   "kind": "house",
+   "name": "久世家（関宿）",
+   "han": [
+    "H101"
+   ],
+   "ryobun": [
+    "下総関宿藩"
+   ]
+  },
+  {
+   "id": "house_kyogoku_marugame",
+   "kind": "house",
+   "name": "京極家（丸亀）",
+   "han": [
+    "H352"
+   ],
+   "ryobun": [
+    "讃岐丸亀藩"
+   ]
+  },
+  {
+   "id": "house_kyogoku_mineyama",
+   "kind": "house",
+   "name": "京極家（峰山）",
+   "han": [
+    "H297"
+   ],
+   "ryobun": [
+    "丹後峰山藩"
+   ]
+  },
+  {
+   "id": "house_kyogoku_tadotsu",
+   "kind": "house",
+   "name": "京極家（多度津）",
+   "han": [
+    "H353"
+   ],
+   "ryobun": [
+    "讃岐多度津藩"
+   ]
+  },
+  {
+   "id": "house_kyogoku_toyooka",
+   "kind": "house",
+   "name": "京極家（豊岡）",
+   "han": [
+    "H298"
+   ],
+   "ryobun": [
+    "但馬豊岡藩"
+   ]
+  },
+  {
+   "id": "house_maeda_daishoji",
+   "kind": "house",
+   "name": "前田家（大聖寺）",
+   "han": [
+    "H164"
+   ],
+   "ryobun": [
+    "加賀大聖寺藩"
+   ]
+  },
+  {
+   "id": "house_maeda_kaga",
+   "kind": "house",
+   "name": "加賀前田家",
+   "han": [
+    "H163"
+   ],
+   "ryobun": [
+    "加賀金沢藩"
+   ]
+  },
+  {
+   "id": "house_maeda_nanokaichi",
+   "kind": "house",
+   "name": "前田家（七日市）",
+   "han": [
+    "H097"
+   ],
+   "ryobun": [
+    "上野七日市藩"
+   ]
+  },
+  {
+   "id": "house_maeda_toyama",
+   "kind": "house",
+   "name": "前田家（富山）",
+   "han": [
+    "H160"
+   ],
+   "ryobun": [
+    "越中富山藩"
+   ]
+  },
+  {
+   "id": "house_maita",
+   "kind": "house",
+   "name": "蒔田家（浅尾）",
+   "han": [
+    "H331"
+   ],
+   "ryobun": [
+    "備中浅尾藩"
+   ]
+  },
+  {
+   "id": "house_makino_kasama",
+   "kind": "house",
+   "name": "牧野家（笠間）",
+   "han": [
+    "H059"
+   ],
+   "ryobun": [
+    "常陸笠間藩"
+   ]
+  },
+  {
+   "id": "house_makino_komoro",
+   "kind": "house",
+   "name": "牧野家（小諸）",
+   "han": [
+    "H188"
+   ],
+   "ryobun": [
+    "信濃小諸藩"
+   ]
+  },
+  {
+   "id": "house_makino_mineyama",
+   "kind": "house",
+   "name": "牧野家（三根山）",
+   "han": [
+    "H155"
+   ],
+   "ryobun": [
+    "越後三根山藩"
+   ]
+  },
+  {
+   "id": "house_makino_nagaoka",
+   "kind": "house",
+   "name": "牧野家（長岡）",
+   "han": [
+    "H154"
+   ],
+   "ryobun": [
+    "越後長岡藩"
+   ]
+  },
+  {
+   "id": "house_makino_tango",
+   "kind": "house",
+   "name": "牧野家（丹後田辺）",
+   "han": [
+    "H296"
+   ],
+   "ryobun": [
+    "丹後田辺藩"
+   ]
+  },
+  {
+   "id": "house_manabe",
+   "kind": "house",
+   "name": "間部家（鯖江）",
+   "han": [
+    "H173"
+   ],
+   "ryobun": [
+    "越前鯖江藩"
+   ]
+  },
+  {
+   "id": "house_masuyama",
+   "kind": "house",
+   "name": "増山家（長島）",
+   "han": [
+    "H237"
+   ],
+   "ryobun": [
+    "伊勢長島藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_aizu",
+   "kind": "house",
+   "name": "会津松平家",
+   "han": [
+    "H031"
+   ],
+   "ryobun": [
+    "陸奥会津藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_akashi",
+   "kind": "house",
+   "name": "明石松平家",
+   "han": [
+    "H303"
+   ],
+   "ryobun": [
+    "播磨明石藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_amagasaki",
+   "kind": "house",
+   "name": "松平家（尼崎・桜井）",
+   "han": [
+    "H275"
+   ],
+   "ryobun": [
+    "摂津尼ヶ崎藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_fukui",
+   "kind": "house",
+   "name": "福井松平家",
+   "han": [
+    "H169"
+   ],
+   "ryobun": [
+    "越前福井藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_funai",
+   "kind": "house",
+   "name": "松平家（府内・大給）",
+   "han": [
+    "H398"
+   ],
+   "ryobun": [
+    "豊後府内藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_hamada",
+   "kind": "house",
+   "name": "松平家（浜田・越智松平）",
+   "han": [
+    "H322"
+   ],
+   "ryobun": [
+    "石見浜田藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_hirose",
+   "kind": "house",
+   "name": "松平家（広瀬・越前系）",
+   "han": [
+    "H320"
+   ],
+   "ryobun": [
+    "出雲広瀬藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_hitachifuchu",
+   "kind": "house",
+   "name": "松平家（常陸府中・水戸系）",
+   "han": [
+    "H057"
+   ],
+   "ryobun": [
+    "常陸府中藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_imabari",
+   "kind": "house",
+   "name": "松平家（今治・久松）",
+   "han": [
+    "H358"
+   ],
+   "ryobun": [
+    "伊予今治藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_itoigawa",
+   "kind": "house",
+   "name": "松平家（糸魚川・越前系）",
+   "han": [
+    "H159"
+   ],
+   "ryobun": [
+    "越後糸魚川藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_iwamura",
+   "kind": "house",
+   "name": "松平家（岩村・大給）",
+   "han": [
+    "H197"
+   ],
+   "ryobun": [
+    "美濃岩村藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_iyomatsuyama",
+   "kind": "house",
+   "name": "松山松平家",
+   "han": [
+    "H356"
+   ],
+   "ryobun": [
+    "伊予松山藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_kaminoyama",
+   "kind": "house",
+   "name": "松平家（上山・藤井松平）",
+   "han": [
+    "H048"
+   ],
+   "ryobun": [
+    "出羽上山藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_kawagoe",
+   "kind": "house",
+   "name": "川越松平家",
+   "han": [
+    "H141"
+   ],
+   "ryobun": [
+    "武蔵川越藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_kitsuki",
+   "kind": "house",
+   "name": "松平家（杵築・能見）",
+   "han": [
+    "H396"
+   ],
+   "ryobun": [
+    "豊後杵築藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_kojima",
+   "kind": "house",
+   "name": "松平家（小島・滝脇）",
+   "han": [
+    "H210"
+   ],
+   "ryobun": [
+    "駿河小島藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_kuwana",
+   "kind": "house",
+   "name": "松平家（桑名・久松）",
+   "han": [
+    "H238"
+   ],
+   "ryobun": [
+    "伊勢桑名藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_maebashi",
+   "kind": "house",
+   "name": "松平家（前橋・越前系）",
+   "han": [
+    "H088"
+   ],
+   "ryobun": [
+    "上野前橋藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_matsue",
+   "kind": "house",
+   "name": "松江松平家",
+   "han": [
+    "H317"
+   ],
+   "ryobun": [
+    "出雲松江藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_matsumoto",
+   "kind": "house",
+   "name": "松平家（松本・戸田松平）",
+   "han": [
+    "H191"
+   ],
+   "ryobun": [
+    "信濃松本藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_mikawayoshida",
+   "kind": "house",
+   "name": "松平家（三河吉田・大河内）",
+   "han": [
+    "H220"
+   ],
+   "ryobun": [
+    "三河吉田藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_miyazu",
+   "kind": "house",
+   "name": "松平家（宮津・本荘松平）",
+   "han": [
+    "H295"
+   ],
+   "ryobun": [
+    "丹後宮津藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_mori",
+   "kind": "house",
+   "name": "松平家（母里・越前系）",
+   "han": [
+    "H319"
+   ],
+   "ryobun": [
+    "出雲母里藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_moriyama",
+   "kind": "house",
+   "name": "松平家（守山・水戸系）",
+   "han": [
+    "H015"
+   ],
+   "ryobun": [
+    "陸奥守山藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_nishio",
+   "kind": "house",
+   "name": "松平家（西尾・大給）",
+   "han": [
+    "H234"
+   ],
+   "ryobun": [
+    "三河西尾藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_obata",
+   "kind": "house",
+   "name": "松平家（小幡・奥平松平）",
+   "han": [
+    "H098"
+   ],
+   "ryobun": [
+    "上野小幡藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_oshi",
+   "kind": "house",
+   "name": "松平家（忍・奥平松平）",
+   "han": [
+    "H137"
+   ],
+   "ryobun": [
+    "武蔵忍藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_otaki",
+   "kind": "house",
+   "name": "松平家（大多喜・大河内松平）",
+   "han": [
+    "H114"
+   ],
+   "ryobun": [
+    "上総大多喜藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_saijo",
+   "kind": "house",
+   "name": "松平家（西条・紀伊系）",
+   "han": [
+    "H354"
+   ],
+   "ryobun": [
+    "伊予西条藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_shimabara",
+   "kind": "house",
+   "name": "松平家（島原・深溝）",
+   "han": [
+    "H382"
+   ],
+   "ryobun": [
+    "肥前島原藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_shishido",
+   "kind": "house",
+   "name": "松平家（宍戸・水戸系）",
+   "han": [
+    "H056"
+   ],
+   "ryobun": [
+    "常陸宍戸藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_takamatsu",
+   "kind": "house",
+   "name": "高松松平家",
+   "han": [
+    "H351"
+   ],
+   "ryobun": [
+    "讃岐高松藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_takasaki",
+   "kind": "house",
+   "name": "松平家（高崎・大河内）",
+   "han": [
+    "H093"
+   ],
+   "ryobun": [
+    "上野高崎藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_takasu",
+   "kind": "house",
+   "name": "松平家（高須・尾張系）",
+   "han": [
+    "H207"
+   ],
+   "ryobun": [
+    "美濃高須藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_tako",
+   "kind": "house",
+   "name": "松平家（多古・久松）",
+   "han": [
+    "H104"
+   ],
+   "ryobun": [
+    "下総多古藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_tanbakameyama",
+   "kind": "house",
+   "name": "松平家（丹波亀山・形原）",
+   "han": [
+    "H291"
+   ],
+   "ryobun": [
+    "丹波亀山藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_tanoguchi",
+   "kind": "house",
+   "name": "松平家（田野口・大給）",
+   "han": [
+    "H190"
+   ],
+   "ryobun": [
+    "信濃田野口藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_tsuyama",
+   "kind": "house",
+   "name": "津山松平家",
+   "han": [
+    "H324"
+   ],
+   "ryobun": [
+    "美作津山藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_ueda",
+   "kind": "house",
+   "name": "松平家（上田・藤井松平）",
+   "han": [
+    "H187"
+   ],
+   "ryobun": [
+    "信濃上田藩"
+   ]
+  },
+  {
+   "id": "house_matsudaira_yoshii",
+   "kind": "house",
+   "name": "松平家（吉井・鷹司松平）",
+   "han": [
+    "H095"
+   ],
+   "ryobun": [
+    "上野吉井藩"
+   ]
+  },
+  {
+   "id": "house_matsumae",
+   "kind": "house",
+   "name": "松前家",
+   "han": [
+    "H001"
+   ],
+   "ryobun": [
+    "蝦夷松前藩"
+   ],
+   "wiki": "regions/hokkaido.md"
+  },
+  {
+   "id": "house_matsura",
+   "kind": "house",
+   "name": "松浦家（平戸）",
+   "han": [
+    "H379"
+   ],
+   "ryobun": [
+    "肥前平戸藩"
+   ]
+  },
+  {
+   "id": "house_miura",
+   "kind": "house",
+   "name": "三浦家（勝山）",
+   "han": [
+    "H326"
+   ],
+   "ryobun": [
+    "美作勝山藩"
+   ]
+  },
+  {
+   "id": "house_miyake",
+   "kind": "house",
+   "name": "三宅家（田原）",
+   "han": [
+    "H221"
+   ],
+   "ryobun": [
+    "三河田原藩"
+   ]
+  },
+  {
+   "id": "house_mizoguchi",
+   "kind": "house",
+   "name": "溝口家（新発田）",
+   "han": [
+    "H150"
+   ],
+   "ryobun": [
+    "越後新発田藩"
+   ]
+  },
+  {
+   "id": "house_mizuno_numazu",
+   "kind": "house",
+   "name": "水野家（沼津）",
+   "han": [
+    "H208"
+   ],
+   "ryobun": [
+    "駿河沼津藩"
+   ]
+  },
+  {
+   "id": "house_mizuno_shingu",
+   "kind": "house",
+   "name": "水野家（新宮）",
+   "han": [
+    "H286"
+   ],
+   "ryobun": [
+    "紀伊和歌山藩（水野家）"
+   ]
+  },
+  {
+   "id": "house_mizuno_tsurumaki",
+   "kind": "house",
+   "name": "水野家（鶴牧）",
+   "han": [
+    "H122"
+   ],
+   "ryobun": [
+    "上総鶴牧藩"
+   ]
+  },
+  {
+   "id": "house_mizuno_yamagata",
+   "kind": "house",
+   "name": "水野家（山形）",
+   "han": [
+    "H047"
+   ],
+   "ryobun": [
+    "出羽山形藩"
+   ]
+  },
+  {
+   "id": "house_mizuno_yuki",
+   "kind": "house",
+   "name": "水野家（結城）",
+   "han": [
+    "H099"
+   ],
+   "ryobun": [
+    "下総結城藩"
+   ]
+  },
+  {
+   "id": "house_mori_ako",
+   "kind": "house",
+   "name": "森家（赤穂）",
+   "han": [
+    "H313"
+   ],
+   "ryobun": [
+    "播磨赤穂藩"
+   ]
+  },
+  {
+   "id": "house_mori_chofu",
+   "kind": "house",
+   "name": "毛利家（長府）",
+   "han": [
+    "H347"
+   ],
+   "ryobun": [
+    "長門府中藩"
+   ]
+  },
+  {
+   "id": "house_mori_choshu",
+   "kind": "house",
+   "name": "長州毛利家",
+   "han": [
+    "H345"
+   ],
+   "ryobun": [
+    "周防山口藩"
+   ]
+  },
+  {
+   "id": "house_mori_kiyosue",
+   "kind": "house",
+   "name": "毛利家（清末）",
+   "han": [
+    "H348"
+   ],
+   "ryobun": [
+    "長門清末藩"
+   ]
+  },
+  {
+   "id": "house_mori_mikazuki",
+   "kind": "house",
+   "name": "森家（三日月）",
+   "han": [
+    "H312"
+   ],
+   "ryobun": [
+    "播磨三日月藩"
+   ]
+  },
+  {
+   "id": "house_mori_saiki",
+   "kind": "house",
+   "name": "毛利家（佐伯）",
+   "han": [
+    "H402"
+   ],
+   "ryobun": [
+    "豊後佐伯藩"
+   ]
+  },
+  {
+   "id": "house_mori_tokuyama",
+   "kind": "house",
+   "name": "毛利家（徳山）",
+   "han": [
+    "H344"
+   ],
+   "ryobun": [
+    "周防徳山藩"
+   ]
+  },
+  {
+   "id": "house_morikawa",
+   "kind": "house",
+   "name": "森川家（生実）",
+   "han": [
+    "H108"
+   ],
+   "ryobun": [
+    "下総生実藩"
+   ]
+  },
+  {
+   "id": "house_nabeshima_hasunoike",
+   "kind": "house",
+   "name": "鍋島家（蓮池）",
+   "han": [
+    "H375"
+   ],
+   "ryobun": [
+    "肥前蓮池藩"
+   ]
+  },
+  {
+   "id": "house_nabeshima_kashima",
+   "kind": "house",
+   "name": "鍋島家（鹿島）",
+   "han": [
+    "H377"
+   ],
+   "ryobun": [
+    "肥前鹿島藩"
+   ]
+  },
+  {
+   "id": "house_nabeshima_ogi",
+   "kind": "house",
+   "name": "鍋島家（小城）",
+   "han": [
+    "H376"
+   ],
+   "ryobun": [
+    "肥前小城藩"
+   ]
+  },
+  {
+   "id": "house_nabeshima_saga",
+   "kind": "house",
+   "name": "佐賀鍋島家",
+   "han": [
+    "H374"
+   ],
+   "ryobun": [
+    "肥前佐賀藩"
+   ]
+  },
+  {
+   "id": "house_nagai_kano",
+   "kind": "house",
+   "name": "永井家（加納）",
+   "han": [
+    "H201"
+   ],
+   "ryobun": [
+    "美濃加納藩"
+   ]
+  },
+  {
+   "id": "house_nagai_kujira",
+   "kind": "house",
+   "name": "永井家（櫛羅）",
+   "han": [
+    "H271"
+   ],
+   "ryobun": [
+    "大和櫛羅藩"
+   ]
+  },
+  {
+   "id": "house_nagai_takatsuki",
+   "kind": "house",
+   "name": "永井家（高槻）",
+   "han": [
+    "H273"
+   ],
+   "ryobun": [
+    "摂津高槻藩"
+   ]
+  },
+  {
+   "id": "house_naito_iwamurata",
+   "kind": "house",
+   "name": "内藤家（岩村田）",
+   "han": [
+    "H189"
+   ],
+   "ryobun": [
+    "信濃岩村田藩"
+   ]
+  },
+  {
+   "id": "house_naito_koromo",
+   "kind": "house",
+   "name": "内藤家（挙母）",
+   "han": [
+    "H225"
+   ],
+   "ryobun": [
+    "三河挙母藩"
+   ]
+  },
+  {
+   "id": "house_naito_murakami",
+   "kind": "house",
+   "name": "内藤家（村上）",
+   "han": [
+    "H147"
+   ],
+   "ryobun": [
+    "越後村上藩"
+   ]
+  },
+  {
+   "id": "house_naito_nobeoka",
+   "kind": "house",
+   "name": "内藤家（延岡）",
+   "han": [
+    "H404"
+   ],
+   "ryobun": [
+    "日向延岡藩"
+   ]
+  },
+  {
+   "id": "house_naito_takato",
+   "kind": "house",
+   "name": "内藤家（高遠）",
+   "han": [
+    "H193"
+   ],
+   "ryobun": [
+    "信濃高遠藩"
+   ]
+  },
+  {
+   "id": "house_naito_yunagaya",
+   "kind": "house",
+   "name": "内藤家（湯長谷）",
+   "han": [
+    "H017"
+   ],
+   "ryobun": [
+    "陸奥湯長谷藩"
+   ]
+  },
+  {
+   "id": "house_nakagawa",
+   "kind": "house",
+   "name": "那珂川家",
+   "han": [],
+   "ryobun": [],
+   "wiki": "people/nakagawa-ducal-house.md",
+   "color": "#a33b72"
+  },
+  {
+   "id": "house_nakayama",
+   "kind": "house",
+   "name": "中山家（松岡）",
+   "han": [
+    "H052"
+   ],
+   "ryobun": [
+    "常陸水戸藩（中山家）"
+   ]
+  },
+  {
+   "id": "house_nanbu_hachinohe",
+   "kind": "house",
+   "name": "南部家（八戸）",
+   "han": [
+    "H009"
+   ],
+   "ryobun": [
+    "陸奥八戸藩"
+   ]
+  },
+  {
+   "id": "house_nanbu_morioka",
+   "kind": "house",
+   "name": "盛岡南部家",
+   "han": [
+    "H006"
+   ],
+   "ryobun": [
+    "陸奥盛岡藩"
+   ]
+  },
+  {
+   "id": "house_naruse",
+   "kind": "house",
+   "name": "成瀬家（犬山）",
+   "han": [
+    "H235"
+   ],
+   "ryobun": [
+    "尾張名古屋藩（成瀬家）"
+   ]
+  },
+  {
+   "id": "house_nishio",
+   "kind": "house",
+   "name": "西尾家（横須賀）",
+   "han": [
+    "H215"
+   ],
+   "ryobun": [
+    "遠江横須賀藩"
+   ]
+  },
+  {
+   "id": "house_niwa_mikusa",
+   "kind": "house",
+   "name": "丹羽家（三草）",
+   "han": [
+    "H301"
+   ],
+   "ryobun": [
+    "播磨三草藩"
+   ]
+  },
+  {
+   "id": "house_niwa_nihonmatsu",
+   "kind": "house",
+   "name": "丹羽家（二本松）",
+   "han": [
+    "H030"
+   ],
+   "ryobun": [
+    "陸奥二本松藩"
+   ]
+  },
+  {
+   "id": "house_oda_kaibara",
+   "kind": "house",
+   "name": "織田家（柏原）",
+   "han": [
+    "H294"
+   ],
+   "ryobun": [
+    "丹波柏原藩"
+   ]
+  },
+  {
+   "id": "house_oda_shibamura",
+   "kind": "house",
+   "name": "織田家（芝村）",
+   "han": [
+    "H268"
+   ],
+   "ryobun": [
+    "大和芝村藩"
+   ]
+  },
+  {
+   "id": "house_oda_tendo",
+   "kind": "house",
+   "name": "織田家（天童）",
+   "han": [
+    "H046"
+   ],
+   "ryobun": [
+    "出羽天童藩"
+   ]
+  },
+  {
+   "id": "house_oda_yanagimoto",
+   "kind": "house",
+   "name": "織田家（柳本）",
+   "han": [
+    "H266"
+   ],
+   "ryobun": [
+    "大和柳本藩"
+   ]
+  },
+  {
+   "id": "house_ogasawara_anji",
+   "kind": "house",
+   "name": "小笠原家（安志）",
+   "han": [
+    "H307"
+   ],
+   "ryobun": [
+    "播磨安志藩"
+   ]
+  },
+  {
+   "id": "house_ogasawara_karatsu",
+   "kind": "house",
+   "name": "唐津小笠原家",
+   "han": [
+    "H378"
+   ],
+   "ryobun": [
+    "肥前唐津藩"
+   ]
+  },
+  {
+   "id": "house_ogasawara_katsuyama",
+   "kind": "house",
+   "name": "小笠原家（越前勝山）",
+   "han": [
+    "H166"
+   ],
+   "ryobun": [
+    "越前勝山藩"
+   ]
+  },
+  {
+   "id": "house_ogasawara_kokura",
+   "kind": "house",
+   "name": "小笠原家（小倉）",
+   "han": [
+    "H390"
+   ],
+   "ryobun": [
+    "豊前小倉藩"
+   ]
+  },
+  {
+   "id": "house_okabe",
+   "kind": "house",
+   "name": "岡部家（岸和田）",
+   "han": [
+    "H283"
+   ],
+   "ryobun": [
+    "和泉岸和田藩"
+   ]
+  },
+  {
+   "id": "house_okubo_karasuyama",
+   "kind": "house",
+   "name": "大久保家（烏山）",
+   "han": [
+    "H075"
+   ],
+   "ryobun": [
+    "下野烏山藩"
+   ]
+  },
+  {
+   "id": "house_okubo_odawara",
+   "kind": "house",
+   "name": "大久保家（小田原）",
+   "han": [
+    "H146"
+   ],
+   "ryobun": [
+    "相模小田原藩"
+   ]
+  },
+  {
+   "id": "house_okubo_oginoyamanaka",
+   "kind": "house",
+   "name": "大久保家（荻野山中）",
+   "han": [
+    "H145"
+   ],
+   "ryobun": [
+    "相模荻野山中藩"
+   ]
+  },
+  {
+   "id": "house_okudaira",
+   "kind": "house",
+   "name": "中津奥平家",
+   "han": [
+    "H395"
+   ],
+   "ryobun": [
+    "豊前中津藩"
+   ]
+  },
+  {
+   "id": "house_omura",
+   "kind": "house",
+   "name": "大村家（大村）",
+   "han": [
+    "H381"
+   ],
+   "ryobun": [
+    "肥前大村藩"
+   ]
+  },
+  {
+   "id": "house_ooka_iwatsuki",
+   "kind": "house",
+   "name": "大岡家（岩槻）",
+   "han": [
+    "H140"
+   ],
+   "ryobun": [
+    "武蔵岩槻藩"
+   ]
+  },
+  {
+   "id": "house_ooka_nishiohira",
+   "kind": "house",
+   "name": "大岡家（西大平）",
+   "han": [
+    "H228"
+   ],
+   "ryobun": [
+    "三河西大平藩"
+   ]
+  },
+  {
+   "id": "house_ota",
+   "kind": "house",
+   "name": "太田家（掛川）",
+   "han": [
+    "H214"
+   ],
+   "ryobun": [
+    "遠江掛川藩"
+   ]
+  },
+  {
+   "id": "house_otawara",
+   "kind": "house",
+   "name": "大田原家（大田原）",
+   "han": [
+    "H072"
+   ],
+   "ryobun": [
+    "下野大田原藩"
+   ]
+  },
+  {
+   "id": "house_ozeki",
+   "kind": "house",
+   "name": "大関家（黒羽）",
+   "han": [
+    "H071"
+   ],
+   "ryobun": [
+    "下野黒羽藩"
+   ]
+  },
+  {
+   "id": "house_rokugo",
+   "kind": "house",
+   "name": "六郷家（本荘）",
+   "han": [
+    "H038"
+   ],
+   "ryobun": [
+    "出羽本荘藩"
+   ]
+  },
+  {
+   "id": "house_sagara",
+   "kind": "house",
+   "name": "相良家（人吉）",
+   "han": [
+    "H388"
+   ],
+   "ryobun": [
+    "肥後人吉藩"
+   ]
+  },
+  {
+   "id": "house_sakai_awakatsuyama",
+   "kind": "house",
+   "name": "酒井家（安房勝山）",
+   "han": [
+    "H132"
+   ],
+   "ryobun": [
+    "安房勝山藩"
+   ]
+  },
+  {
+   "id": "house_sakai_himeji",
+   "kind": "house",
+   "name": "姫路酒井家",
+   "han": [
+    "H305"
+   ],
+   "ryobun": [
+    "播磨姫路藩"
+   ]
+  },
+  {
+   "id": "house_sakai_isesaki",
+   "kind": "house",
+   "name": "酒井家（伊勢崎）",
+   "han": [
+    "H092"
+   ],
+   "ryobun": [
+    "上野伊勢崎藩"
+   ]
+  },
+  {
+   "id": "house_sakai_matsuyama",
+   "kind": "house",
+   "name": "酒井家（出羽松山）",
+   "han": [
+    "H043"
+   ],
+   "ryobun": [
+    "出羽松山藩"
+   ]
+  },
+  {
+   "id": "house_sakai_obama",
+   "kind": "house",
+   "name": "酒井家（小浜）",
+   "han": [
+    "H176"
+   ],
+   "ryobun": [
+    "若狭小浜藩"
+   ]
+  },
+  {
+   "id": "house_sakai_shonai",
+   "kind": "house",
+   "name": "庄内酒井家",
+   "han": [
+    "H041"
+   ],
+   "ryobun": [
+    "出羽庄内藩"
+   ]
+  },
+  {
+   "id": "house_sakai_tsuruga",
+   "kind": "house",
+   "name": "酒井家（敦賀/鞠山）",
+   "han": [
+    "H175"
+   ],
+   "ryobun": [
+    "越前鞠山藩"
+   ]
+  },
+  {
+   "id": "house_sakakibara",
+   "kind": "house",
+   "name": "榊原家（高田）",
+   "han": [
+    "H157"
+   ],
+   "ryobun": [
+    "越後高田藩"
+   ]
+  },
+  {
+   "id": "house_sanada",
+   "kind": "house",
+   "name": "真田家（松代）",
+   "han": [
+    "H185"
+   ],
+   "ryobun": [
+    "信濃松代藩"
+   ]
+  },
+  {
+   "id": "house_satake",
+   "kind": "house",
+   "name": "秋田佐竹家",
+   "han": [
+    "H033"
+   ],
+   "ryobun": [
+    "出羽秋田藩"
+   ]
+  },
+  {
+   "id": "house_seki",
+   "kind": "house",
+   "name": "関家（新見）",
+   "han": [
+    "H335"
+   ],
+   "ryobun": [
+    "備中新見藩"
+   ]
+  },
+  {
+   "id": "house_sengoku",
+   "kind": "house",
+   "name": "仙石家（出石）",
+   "han": [
+    "H299"
+   ],
+   "ryobun": [
+    "但馬出石藩"
+   ]
+  },
+  {
+   "id": "house_shimazu",
+   "kind": "house",
+   "name": "島津家",
+   "han": [
+    "H408"
+   ],
+   "ryobun": [
+    "薩摩鹿児島藩"
+   ],
+   "color": "#3d6fb0"
+  },
+  {
+   "id": "house_shimazu_sadowara",
+   "kind": "house",
+   "name": "島津家（佐土原）",
+   "han": [
+    "H406"
+   ],
+   "ryobun": [
+    "日向佐土原藩"
+   ]
+  },
+  {
+   "id": "house_shinjo",
+   "kind": "house",
+   "name": "新庄家（麻生）",
+   "han": [
+    "H068"
+   ],
+   "ryobun": [
+    "常陸麻生藩"
+   ]
+  },
+  {
+   "id": "house_sho",
+   "kind": "house",
+   "name": "尚家",
+   "han": [],
+   "ryobun": [],
+   "wiki": "regions/ryukyu.md",
+   "color": "#d2694a"
+  },
+  {
+   "id": "house_so",
+   "kind": "house",
+   "name": "対馬宗家",
+   "han": [
+    "H384"
+   ],
+   "ryobun": [
+    "対馬府中藩"
+   ],
+   "wiki": "diplomacy/tsushima-so-clan.md"
+  },
+  {
+   "id": "house_soma",
+   "kind": "house",
+   "name": "相馬家（中村）",
+   "han": [
+    "H013"
+   ],
+   "ryobun": [
+    "陸奥中村藩"
+   ]
+  },
+  {
+   "id": "house_suwa",
+   "kind": "house",
+   "name": "諏訪家（高島）",
+   "han": [
+    "H192"
+   ],
+   "ryobun": [
+    "信濃高島藩"
+   ]
+  },
+  {
+   "id": "house_tachibana_shimotedo",
+   "kind": "house",
+   "name": "立花家（下手渡）",
+   "han": [
+    "H028"
+   ],
+   "ryobun": [
+    "陸奥下手渡藩"
+   ]
+  },
+  {
+   "id": "house_tachibana_yanagawa",
+   "kind": "house",
+   "name": "柳川立花家",
+   "han": [
+    "H372"
+   ],
+   "ryobun": [
+    "筑後柳河藩"
+   ]
+  },
+  {
+   "id": "house_takagi",
+   "kind": "house",
+   "name": "高木家（丹南）",
+   "han": [
+    "H277"
+   ],
+   "ryobun": [
+    "河内丹南藩"
+   ]
+  },
+  {
+   "id": "house_takebe",
+   "kind": "house",
+   "name": "建部家（林田）",
+   "han": [
+    "H309"
+   ],
+   "ryobun": [
+    "播磨林田藩"
+   ]
+  },
+  {
+   "id": "house_takenokoshi",
+   "kind": "house",
+   "name": "竹腰家（今尾）",
+   "han": [
+    "H206"
+   ],
+   "ryobun": [
+    "尾張名古屋藩（竹腰家）"
+   ]
+  },
+  {
+   "id": "house_tamura",
+   "kind": "house",
+   "name": "田村家（一関）",
+   "han": [
+    "H011"
+   ],
+   "ryobun": [
+    "陸奥一関藩"
+   ]
+  },
+  {
+   "id": "house_tani",
+   "kind": "house",
+   "name": "谷家（山家）",
+   "han": [
+    "H288"
+   ],
+   "ryobun": [
+    "丹波山家藩"
+   ]
+  },
+  {
+   "id": "house_tanuma",
+   "kind": "house",
+   "name": "田沼家（相良）",
+   "han": [
+    "H213"
+   ],
+   "ryobun": [
+    "遠江相良藩"
+   ]
+  },
+  {
+   "id": "house_toda_ashikaga",
+   "kind": "house",
+   "name": "戸田家（足利）",
+   "han": [
+    "H086"
+   ],
+   "ryobun": [
+    "下野足利藩"
+   ]
+  },
+  {
+   "id": "house_toda_ogaki",
+   "kind": "house",
+   "name": "戸田家（大垣）",
+   "han": [
+    "H203"
+   ],
+   "ryobun": [
+    "美濃大垣藩"
+   ]
+  },
+  {
+   "id": "house_toda_ogakishinden",
+   "kind": "house",
+   "name": "戸田家（大垣新田）",
+   "han": [
+    "H204"
+   ],
+   "ryobun": [
+    "美濃大垣新田藩"
+   ]
+  },
+  {
+   "id": "house_toda_takatoku",
+   "kind": "house",
+   "name": "戸田家（高徳）",
+   "han": [
+    "H077"
+   ],
+   "ryobun": [
+    "下野高徳藩"
+   ]
+  },
+  {
+   "id": "house_toda_utsunomiya",
+   "kind": "house",
+   "name": "戸田家（宇都宮）",
+   "han": [
+    "H076"
+   ],
+   "ryobun": [
+    "下野宇都宮藩"
+   ]
+  },
+  {
+   "id": "house_todo_hisai",
+   "kind": "house",
+   "name": "藤堂家（久居）",
+   "han": [
+    "H246"
+   ],
+   "ryobun": [
+    "伊勢久居藩"
+   ]
+  },
+  {
+   "id": "house_todo_tsu",
+   "kind": "house",
+   "name": "津藤堂家",
+   "han": [
+    "H245"
+   ],
+   "ryobun": [
+    "伊勢安濃津藩"
+   ]
+  },
+  {
+   "id": "house_toki",
+   "kind": "house",
+   "name": "土岐家（沼田）",
+   "han": [
+    "H087"
+   ],
+   "ryobun": [
+    "上野沼田藩"
+   ]
+  },
+  {
+   "id": "house_tokugawa",
+   "kind": "house",
+   "name": "徳川宗家",
+   "han": [],
+   "ryobun": [],
+   "wiki": "people/house-tokugawa.md",
+   "color": "#c8a43c"
+  },
+  {
+   "id": "house_tokugawa_hitotsubashi",
+   "kind": "house",
+   "name": "一橋家",
+   "han": [],
+   "ryobun": [
+    "一橋家領分"
+   ]
+  },
+  {
+   "id": "house_tokugawa_kii",
+   "kind": "house",
+   "name": "紀伊徳川家",
+   "han": [
+    "H285"
+   ],
+   "ryobun": [
+    "紀伊和歌山藩"
+   ]
+  },
+  {
+   "id": "house_tokugawa_mito",
+   "kind": "house",
+   "name": "水戸徳川家",
+   "han": [
+    "H053"
+   ],
+   "ryobun": [
+    "常陸水戸藩"
+   ],
+   "wiki": "people/mito-tokugawa.md"
+  },
+  {
+   "id": "house_tokugawa_owari",
+   "kind": "house",
+   "name": "尾張徳川家",
+   "han": [
+    "H236"
+   ],
+   "ryobun": [
+    "尾張名古屋藩"
+   ]
+  },
+  {
+   "id": "house_tokugawa_tayasu",
+   "kind": "house",
+   "name": "田安家",
+   "han": [],
+   "ryobun": [
+    "田安家領分"
+   ]
+  },
+  {
+   "id": "house_torii",
+   "kind": "house",
+   "name": "鳥居家（壬生）",
+   "han": [
+    "H081"
+   ],
+   "ryobun": [
+    "下野壬生藩"
+   ]
+  },
+  {
+   "id": "house_toyama",
+   "kind": "house",
+   "name": "遠山家（苗木）",
+   "han": [
+    "H196"
+   ],
+   "ryobun": [
+    "美濃苗木藩"
+   ]
+  },
+  {
+   "id": "house_tozawa",
+   "kind": "house",
+   "name": "戸沢家（新庄）",
+   "han": [
+    "H040"
+   ],
+   "ryobun": [
+    "出羽新庄藩"
+   ]
+  },
+  {
+   "id": "house_tsuchiya",
+   "kind": "house",
+   "name": "土屋家",
+   "han": [
+    "H065"
+   ],
+   "ryobun": [
+    "常陸土浦藩"
+   ]
+  },
+  {
+   "id": "house_tsugaru_hirosaki",
+   "kind": "house",
+   "name": "津軽家",
+   "han": [
+    "H003"
+   ],
+   "ryobun": [
+    "陸奥弘前藩"
+   ]
+  },
+  {
+   "id": "house_tsugaru_kuroishi",
+   "kind": "house",
+   "name": "津軽家（黒石）",
+   "han": [
+    "H004"
+   ],
+   "ryobun": [
+    "陸奥黒石藩"
+   ]
+  },
+  {
+   "id": "house_uchida",
+   "kind": "house",
+   "name": "内田家（小見川）",
+   "han": [
+    "H103"
+   ],
+   "ryobun": [
+    "下総小見川藩"
+   ]
+  },
+  {
+   "id": "house_uemura",
+   "kind": "house",
+   "name": "植村家（高取）",
+   "han": [
+    "H272"
+   ],
+   "ryobun": [
+    "大和高取藩"
+   ]
+  },
+  {
+   "id": "house_uesugi",
+   "kind": "house",
+   "name": "米沢上杉家",
+   "han": [
+    "H050"
+   ],
+   "ryobun": [
+    "出羽米沢藩"
+   ]
+  },
+  {
+   "id": "house_wakebe",
+   "kind": "house",
+   "name": "分部家（大溝）",
+   "han": [
+    "H258"
+   ],
+   "ryobun": [
+    "近江大溝藩"
+   ]
+  },
+  {
+   "id": "house_wakisaka",
+   "kind": "house",
+   "name": "脇坂家（竜野）",
+   "han": [
+    "H311"
+   ],
+   "ryobun": [
+    "播磨竜野藩"
+   ]
+  },
+  {
+   "id": "house_watanabe",
+   "kind": "house",
+   "name": "渡辺家（伯太）",
+   "han": [
+    "H281"
+   ],
+   "ryobun": [
+    "和泉伯太藩"
+   ]
+  },
+  {
+   "id": "house_yagyu",
+   "kind": "house",
+   "name": "柳生家（柳生）",
+   "han": [
+    "H261"
+   ],
+   "ryobun": [
+    "大和柳生藩"
+   ]
+  },
+  {
+   "id": "house_yamaguchi",
+   "kind": "house",
+   "name": "山口家（牛久）",
+   "han": [
+    "H069"
+   ],
+   "ryobun": [
+    "常陸牛久藩"
+   ]
+  },
+  {
+   "id": "house_yamauchi_kochi",
+   "kind": "house",
+   "name": "土佐山内家",
+   "han": [
+    "H363"
+   ],
+   "ryobun": [
+    "土佐高知藩"
+   ]
+  },
+  {
+   "id": "house_yamauchi_shinden",
+   "kind": "house",
+   "name": "山内家（高知新田・麻布）",
+   "han": [
+    "H365"
+   ],
+   "ryobun": [
+    "土佐高知新田藩"
+   ]
+  },
+  {
+   "id": "house_yanagisawa_koriyama",
+   "kind": "house",
+   "name": "柳沢家（郡山）",
+   "han": [
+    "H263"
+   ],
+   "ryobun": [
+    "大和郡山藩"
+   ]
+  },
+  {
+   "id": "house_yanagisawa_kurokawa",
+   "kind": "house",
+   "name": "柳沢家（黒川）",
+   "han": [
+    "H148"
+   ],
+   "ryobun": [
+    "越後黒川藩"
+   ]
+  },
+  {
+   "id": "house_yanagisawa_mikkaichi",
+   "kind": "house",
+   "name": "柳沢家（三日市）",
+   "han": [
+    "H149"
+   ],
+   "ryobun": [
+    "越後三日市藩"
+   ]
+  },
+  {
+   "id": "house_yonekitsu",
+   "kind": "house",
+   "name": "米津家（長瀞）",
+   "han": [
+    "H045"
+   ],
+   "ryobun": [
+    "出羽長瀞藩"
+   ]
+  },
+  {
+   "id": "house_yonekura",
+   "kind": "house",
+   "name": "米倉家（六浦）",
+   "han": [
+    "H143"
+   ],
+   "ryobun": [
+    "武蔵六浦藩"
+   ]
+  },
+  {
+   "id": "house_manabe_successor",
+   "kind": "house",
+   "name": "旧鯖江領の授封家（家名未定）",
+   "rank": "子爵",
+   "note": "間部家（鯖江）の断絶後、1914年に旧領を授けられた新しい領主家。家名・出自は未定。"
+  },
+  {
+   "id": "house_matsumae_successor",
+   "kind": "house",
+   "name": "旧松前領の授封家（家名未定）",
+   "rank": "子爵",
+   "note": "松前家の断絶後、1936年に旧領を授けられた新しい領主家。家名・出自は未定。"
+  },
+  {
+   "id": "house_yonekura_successor",
+   "kind": "house",
+   "name": "旧六浦領の授封家（家名未定）",
+   "rank": "男爵",
+   "note": "米倉家（六浦）の断絶後、1937年に旧領を授けられた新しい領主家。家名・出自は未定。"
+  }
+ ]
+}

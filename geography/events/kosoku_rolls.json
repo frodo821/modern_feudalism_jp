@@ -1,0 +1,106 @@
+{
+ "seed": 20261218,
+ "corridors": [
+  {
+   "id": "keihanshin",
+   "name": "京都–大坂–神戸",
+   "p": 0.95,
+   "roll": 0.385,
+   "built": true,
+   "year": 1894,
+   "km": 76
+  },
+  {
+   "id": "keihin",
+   "name": "江戸–横浜",
+   "p": 0.95,
+   "roll": 0.268,
+   "built": true,
+   "year": 1890,
+   "km": 31
+  },
+  {
+   "id": "tokai",
+   "name": "江戸–静岡–名古屋–京都",
+   "p": 0.85,
+   "roll": 0.787,
+   "built": true,
+   "year": 1899,
+   "km": 509
+  },
+  {
+   "id": "sanyo_e",
+   "name": "神戸–岡山–広島",
+   "p": 0.75,
+   "roll": 0.658,
+   "built": true,
+   "year": 1897,
+   "km": 307
+  },
+  {
+   "id": "tohoku",
+   "name": "江戸–宇都宮–仙台",
+   "p": 0.65,
+   "roll": 0.255,
+   "built": true,
+   "year": 1901,
+   "km": 380
+  },
+  {
+   "id": "takasaki",
+   "name": "江戸–高崎",
+   "p": 0.6,
+   "roll": 0.485,
+   "built": true,
+   "year": 1899,
+   "km": 119
+  },
+  {
+   "id": "kyushu",
+   "name": "小倉–博多–熊本",
+   "p": 0.5,
+   "roll": 0.764,
+   "built": false
+  },
+  {
+   "id": "hokuriku",
+   "name": "京都–敦賀–金沢",
+   "p": 0.45,
+   "roll": 0.817,
+   "built": false
+  },
+  {
+   "id": "sanyo_w",
+   "name": "広島–下関",
+   "p": 0.45,
+   "roll": 0.017,
+   "built": true,
+   "year": 1901,
+   "km": 196
+  },
+  {
+   "id": "hokkaido",
+   "name": "函館–小樽–札幌",
+   "p": 0.4,
+   "roll": 0.298,
+   "built": true,
+   "year": 1899,
+   "km": 276
+  },
+  {
+   "id": "shinetsu",
+   "name": "名古屋–長野–直江津",
+   "p": 0.15,
+   "roll": 0.405,
+   "built": false
+  },
+  {
+   "id": "ou",
+   "name": "仙台–盛岡–青森",
+   "p": 0.15,
+   "roll": 0.464,
+   "built": false
+  }
+ ],
+ "total_km": 1894
+}

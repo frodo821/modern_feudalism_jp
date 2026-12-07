@@ -1,0 +1,377 @@
+{
+ "attribute": "lordship",
+ "description": "帝国用地の領主権（imperial_land）。scripts/build_imperial_land.py が書く。行政は所管の官庁。",
+ "license": "CC BY-SA 4.0",
+ "records": [
+  {
+   "territory_id": "zone_iland_edo_tsukiji",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/kyoto-edo.md"
+     ],
+     "note": "江戸の帝国用地（wiki で明示）。範囲は円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_edo_etchujima",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/kyoto-edo.md"
+     ],
+     "note": "江戸の帝国用地（wiki で明示）。範囲は円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_edo_odaiba",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/kyoto-edo.md"
+     ],
+     "note": "江戸の帝国用地（wiki で明示）。範囲は円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_imperial_steel",
+   "history": [
+    {
+     "from": "1895",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "帝国が経営する事業の敷地。範囲は施設の点のまわり1.2km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_ashio",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "帝国が経営する事業の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_ujina",
+   "history": [
+    {
+     "from": "1889",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_nagasaki",
+   "history": [
+    {
+     "from": "1889",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_maizuru",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_hakodate",
+   "history": [
+    {
+     "from": "1904",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_ominato",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.0km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_mako",
+   "history": [
+    {
+     "from": "1895",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.0km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_ogasawara_base",
+   "history": [
+    {
+     "from": "1939",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.0km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_naval_chishima_base",
+   "history": [
+    {
+     "from": "1939",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.0km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_yokosuka",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "軍港の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_sado",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "帝国が経営する事業の敷地。範囲は施設の点のまわり1.5km の円の近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_iland_ikuno",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "lordship": [
+      {
+       "holder": "imperial_land",
+       "share": 1.0,
+       "basis": "area"
+      }
+     ],
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:editorial/dice-rolls-facilities.md"
+     ],
+     "note": "帝国が経営する事業の敷地。範囲は施設の点のまわり1.0km の円の近似。"
+    }
+   ]
+  }
+ ],
+ "admin": {
+  "zone_iland_edo_tsukiji": "admin_navy",
+  "zone_iland_edo_etchujima": "admin_army",
+  "zone_iland_edo_odaiba": "admin_army",
+  "zone_iland_imperial_steel": "admin_ministry",
+  "zone_iland_ashio": "admin_ministry",
+  "zone_iland_naval_ujina": "admin_navy",
+  "zone_iland_naval_nagasaki": "admin_navy",
+  "zone_iland_naval_maizuru": "admin_navy",
+  "zone_iland_naval_hakodate": "admin_navy",
+  "zone_iland_naval_ominato": "admin_navy",
+  "zone_iland_naval_mako": "admin_navy",
+  "zone_iland_naval_ogasawara_base": "admin_navy",
+  "zone_iland_naval_chishima_base": "admin_navy",
+  "zone_iland_yokosuka": "admin_navy",
+  "zone_iland_sado": "admin_ministry",
+  "zone_iland_ikuno": "admin_ministry"
+ }
+}

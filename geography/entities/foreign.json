@@ -1,0 +1,61 @@
+{
+ "description": "外国の施政主体（租界・公使館区域の施政者）。",
+ "license": "CC BY-SA 4.0",
+ "entities": [
+  {
+   "id": "foreign_uk",
+   "kind": "foreign",
+   "name": "英国",
+   "color": "#c0504d"
+  },
+  {
+   "id": "foreign_fr",
+   "kind": "foreign",
+   "name": "フランス",
+   "color": "#4f6fb0"
+  },
+  {
+   "id": "foreign_shanghai_council",
+   "kind": "foreign",
+   "name": "上海工部局（共同租界）",
+   "color": "#b5715a"
+  },
+  {
+   "id": "foreign_legations",
+   "kind": "foreign",
+   "name": "公使団（公使館区域）",
+   "color": "#8a6fae"
+  },
+  {
+   "id": "foreign_gulangyu_council",
+   "kind": "foreign",
+   "name": "鼓浪嶼工部局（共同租界）",
+   "color": "#a0806a"
+  },
+  {
+   "id": "foreign_de",
+   "kind": "foreign",
+   "name": "ドイツ",
+   "color": "#5a5a5a"
+  },
+  {
+   "id": "foreign_it",
+   "kind": "foreign",
+   "name": "イタリア",
+   "color": "#5a9a5a"
+  },
+  {
+   "id": "foreign_at",
+   "kind": "foreign",
+   "name": "オーストリア＝ハンガリー",
+   "color": "#c9a227"
+  },
+  {
+   "id": "foreign_qingdao_commission",
+   "kind": "foreign",
+   "name": "青島行政委員会",
+   "color": "#9c6b8e",
+   "wiki": "regions/qingdao.md"
+  }
+ ]
+}

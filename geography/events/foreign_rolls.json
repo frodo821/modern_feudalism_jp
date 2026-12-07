@@ -1,0 +1,122 @@
+{
+ "seed": 20261208,
+ "cases": [
+  {
+   "id": "zone_tianjin_jp",
+   "name": "天津日本租界",
+   "p": 0.2,
+   "roll": 66,
+   "exists": false,
+   "from": "1891",
+   "historical_from": "1898"
+  },
+  {
+   "id": "zone_hankou_jp",
+   "name": "漢口日本租界",
+   "p": 0.2,
+   "roll": 22,
+   "exists": false,
+   "from": "1891",
+   "historical_from": "1898"
+  },
+  {
+   "id": "zone_tianjin_de",
+   "name": "天津ドイツ租界",
+   "p": 0.5,
+   "roll": 87,
+   "exists": false,
+   "from": "1890",
+   "historical_from": "1895"
+  },
+  {
+   "id": "zone_hankou_de",
+   "name": "漢口ドイツ租界",
+   "p": 0.5,
+   "roll": 5,
+   "exists": true,
+   "from": "1890",
+   "historical_from": "1895"
+  },
+  {
+   "id": "zone_tianjin_ru",
+   "name": "天津ロシア租界",
+   "p": 0.3,
+   "roll": 69,
+   "exists": false,
+   "from": "1900",
+   "historical_from": "1900"
+  },
+  {
+   "id": "zone_hankou_ru",
+   "name": "漢口ロシア租界",
+   "p": 0.3,
+   "roll": 87,
+   "exists": false,
+   "from": "1890",
+   "historical_from": "1896"
+  },
+  {
+   "id": "zone_hankou_fr",
+   "name": "漢口仏租界",
+   "p": 0.7,
+   "roll": 47,
+   "exists": true,
+   "from": "1890",
+   "historical_from": "1896"
+  },
+  {
+   "id": "zone_tianjin_it",
+   "name": "天津イタリア租界",
+   "p": 0.7,
+   "roll": 41,
+   "exists": true,
+   "from": "1901",
+   "historical_from": "1901"
+  },
+  {
+   "id": "zone_tianjin_at",
+   "name": "天津オーストリア＝ハンガリー租界",
+   "p": 0.7,
+   "roll": 16,
+   "exists": true,
+   "from": "1901",
+   "historical_from": "1901"
+  },
+  {
+   "id": "zone_tianjin_be",
+   "name": "天津ベルギー租界",
+   "p": 0.7,
+   "roll": 79,
+   "exists": false,
+   "from": "1902",
+   "historical_from": "1902"
+  }
+ ],
+ "ends": [
+  {
+   "id": "wwi_seizure",
+   "targets": [
+    "zone_tianjin_de",
+    "zone_hankou_de",
+    "zone_tianjin_at"
+   ],
+   "p": 0.5,
+   "roll": 58,
+   "happens": false,
+   "year": "1917",
+   "what": "第一次世界大戦中に中国側がドイツ・オーストリアの租界を接収する"
+  },
+  {
+   "id": "soviet_renounce",
+   "targets": [
+    "zone_tianjin_ru",
+    "zone_hankou_ru"
+   ],
+   "p": 0.7,
+   "roll": 30,
+   "happens": true,
+   "year": "1920",
+   "what": "ソ連が旧ロシア租界を放棄する"
+  }
+ ]
+}

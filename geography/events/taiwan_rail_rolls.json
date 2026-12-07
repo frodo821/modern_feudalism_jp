@@ -1,0 +1,2698 @@
+{
+ "seed": 20261216,
+ "trunk": [
+  {
+   "id": "tw_keelung_taipei",
+   "name": "基隆–台北",
+   "period": [
+    1893,
+    1897
+   ],
+   "opened": 1893,
+   "km": 28
+  },
+  {
+   "id": "tw_taipei_shinchiku",
+   "name": "台北–新竹",
+   "period": [
+    1895,
+    1900
+   ],
+   "opened": 1898,
+   "km": 75
+  },
+  {
+   "id": "tw_takao_kagi",
+   "name": "打狗–台南–嘉義",
+   "period": [
+    1897,
+    1903
+   ],
+   "opened": 1898,
+   "km": 112
+  },
+  {
+   "id": "tw_shinchiku_kagi",
+   "name": "新竹–台中–嘉義",
+   "period": [
+    1900,
+    1908
+   ],
+   "opened": 1908,
+   "km": 234
+  },
+  {
+   "id": "tw_takao_heito",
+   "name": "打狗–屏東",
+   "period": [
+    1907,
+    1913
+   ],
+   "opened": 1911,
+   "km": 23
+  },
+  {
+   "id": "tw_coast",
+   "name": "竹南–彰化（海岸）",
+   "period": [
+    1918,
+    1924
+   ],
+   "opened": 1923,
+   "km": 85
+  },
+  {
+   "id": "tw_giran",
+   "name": "八堵–宜蘭–蘇澳",
+   "period": [
+    1915,
+    1924
+   ],
+   "opened": 1922,
+   "km": 84
+  },
+  {
+   "id": "tw_karenko_taito",
+   "name": "花蓮港–台東",
+   "period": [
+    1910,
+    1926
+   ],
+   "opened": 1925,
+   "km": 162
+  }
+ ],
+ "branch": [
+  {
+   "a": 7,
+   "b": 404,
+   "km": 9.4,
+   "rough": 1.34,
+   "opened": 1897,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0001",
+   "name": "Taipei–Xishawei",
+   "route_id": "ln_tw_001"
+  },
+  {
+   "a": 264,
+   "b": 380,
+   "km": 9.3,
+   "rough": 1.17,
+   "opened": 1898,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0002",
+   "name": "Madou–Lingzilin",
+   "route_id": "ln_tw_002"
+  },
+  {
+   "a": 28,
+   "b": 577,
+   "km": 11.6,
+   "rough": 2.03,
+   "opened": 1903,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0003",
+   "name": "Zhubei–Touchongbu",
+   "route_id": "ln_tw_008"
+  },
+  {
+   "a": 20,
+   "b": 32,
+   "km": 9.7,
+   "rough": 1.32,
+   "opened": 1904,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0004",
+   "name": "New Taipei City–Shulin",
+   "route_id": "ln_tw_009"
+  },
+  {
+   "a": 2,
+   "b": 276,
+   "km": 7.4,
+   "rough": 3.73,
+   "opened": 1900,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0005",
+   "name": "八堵–Aodi",
+   "route_id": "ln_tw_005"
+  },
+  {
+   "a": 264,
+   "b": 452,
+   "km": 6.8,
+   "rough": 1.15,
+   "opened": 1904,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0006",
+   "name": "Madou–Dingcaodi",
+   "route_id": "ln_tw_010"
+  },
+  {
+   "a": 264,
+   "b": 536,
+   "km": 5.8,
+   "rough": 1.16,
+   "opened": 1899,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0007",
+   "name": "Madou–Keliao",
+   "route_id": "ln_tw_004"
+  },
+  {
+   "a": 89,
+   "b": 141,
+   "km": 8.9,
+   "rough": 1.5,
+   "opened": 1902,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0008",
+   "name": "Xinlinyuan–Tuku",
+   "route_id": "ln_tw_007"
+  },
+  {
+   "a": 12,
+   "b": 279,
+   "km": 8.3,
+   "rough": 1.24,
+   "opened": 1898,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0009",
+   "name": "台南–Beiliao",
+   "route_id": "ln_tw_003"
+  },
+  {
+   "a": 29,
+   "b": 35,
+   "km": 6.0,
+   "rough": 1.61,
+   "opened": 1900,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0010",
+   "name": "Bade–Neili",
+   "route_id": "ln_tw_006"
+  },
+  {
+   "a": 334,
+   "b": 473,
+   "km": 8.5,
+   "rough": 1.26,
+   "opened": 1905,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1891,
+    1905
+   ],
+   "id": "rail_twbr_0011",
+   "name": "Luoxianliao–Erqiao",
+   "route_id": "ln_tw_011"
+  },
+  {
+   "a": 1,
+   "b": 448,
+   "km": 11.4,
+   "rough": 1.19,
+   "opened": 1906,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0012",
+   "name": "打狗–Haicheng",
+   "route_id": "ln_tw_012"
+  },
+  {
+   "a": 15,
+   "b": 392,
+   "km": 8.5,
+   "rough": 2.43,
+   "opened": 1909,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0013",
+   "name": "台中–Qiyao",
+   "route_id": "ln_tw_017"
+  },
+  {
+   "a": 17,
+   "b": 37,
+   "km": 3.6,
+   "rough": 1.22,
+   "opened": 1912,
+   "owner": "民間（島津系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0014",
+   "name": "竹南–Toufen",
+   "route_id": "ln_tw_024"
+  },
+  {
+   "a": 31,
+   "b": 404,
+   "km": 9.4,
+   "rough": 2.08,
+   "opened": 1910,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0015",
+   "name": "Danshui–Xishawei",
+   "route_id": "ln_tw_001"
+  },
+  {
+   "a": 12,
+   "b": 575,
+   "km": 7.9,
+   "rough": 1.33,
+   "opened": 1908,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0016",
+   "name": "台南–Qingbuzikeng",
+   "route_id": "ln_tw_013"
+  },
+  {
+   "a": 419,
+   "b": 536,
+   "km": 10.6,
+   "rough": 1.09,
+   "opened": 1913,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0017",
+   "name": "Ganziliao–Keliao",
+   "route_id": "ln_tw_032"
+  },
+  {
+   "a": 10,
+   "b": 309,
+   "km": 7.1,
+   "rough": 1.21,
+   "opened": 1912,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0018",
+   "name": "屏東–Zhenliao",
+   "route_id": "ln_tw_025"
+  },
+  {
+   "a": 56,
+   "b": 62,
+   "km": 7.6,
+   "rough": 1.2,
+   "opened": 1911,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0019",
+   "name": "Yongjing–Pitou",
+   "route_id": "ln_tw_014"
+  },
+  {
+   "a": 15,
+   "b": 477,
+   "km": 9.2,
+   "rough": 1.66,
+   "opened": 1912,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0020",
+   "name": "台中–Chaoyangli",
+   "route_id": "ln_tw_026"
+  },
+  {
+   "a": 10,
+   "b": 581,
+   "km": 10.0,
+   "rough": 1.18,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0021",
+   "name": "屏東–Yangwujiao",
+   "route_id": "ln_tw_027"
+  },
+  {
+   "a": 216,
+   "b": 277,
+   "km": 7.7,
+   "rough": 1.43,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0022",
+   "name": "Xinzhuang–Hushanyai",
+   "route_id": "ln_tw_028"
+  },
+  {
+   "a": 439,
+   "b": 536,
+   "km": 5.9,
+   "rough": 1.12,
+   "opened": 1909,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0023",
+   "name": "Daoqiedong–Keliao",
+   "route_id": "ln_tw_018"
+  },
+  {
+   "a": 218,
+   "b": 433,
+   "km": 8.5,
+   "rough": 1.33,
+   "opened": 1913,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0024",
+   "name": "Xincuoliao–Mayuan",
+   "route_id": "ln_tw_033"
+  },
+  {
+   "a": 93,
+   "b": 483,
+   "km": 8.9,
+   "rough": 2.13,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0025",
+   "name": "Jiaxi–Jiubengkent",
+   "route_id": "ln_tw_029"
+  },
+  {
+   "a": 19,
+   "b": 245,
+   "km": 6.6,
+   "rough": 1.54,
+   "opened": 1908,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0026",
+   "name": "嘉義–Dingpi",
+   "route_id": "ln_tw_015"
+  },
+  {
+   "a": 418,
+   "b": 575,
+   "km": 5.3,
+   "rough": 1.53,
+   "opened": 1909,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0027",
+   "name": "Caotan–Qingbuzikeng",
+   "route_id": "ln_tw_019"
+  },
+  {
+   "a": 174,
+   "b": 452,
+   "km": 7.5,
+   "rough": 1.13,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0028",
+   "name": "Xinliao–Dingcaodi",
+   "route_id": "ln_tw_010"
+  },
+  {
+   "a": 59,
+   "b": 62,
+   "km": 5.4,
+   "rough": 1.24,
+   "opened": 1913,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0029",
+   "name": "Beidou–Pitou",
+   "route_id": "ln_tw_034"
+  },
+  {
+   "a": 36,
+   "b": 103,
+   "km": 7.8,
+   "rough": 1.63,
+   "opened": 1910,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0030",
+   "name": "Douliu–Zhentoukeng",
+   "route_id": "ln_tw_020"
+  },
+  {
+   "a": 87,
+   "b": 110,
+   "km": 6.6,
+   "rough": 1.23,
+   "opened": 1910,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0031",
+   "name": "Linfengying–Wushantou",
+   "route_id": "ln_tw_021"
+  },
+  {
+   "a": 477,
+   "b": 549,
+   "km": 11.6,
+   "rough": 1.89,
+   "opened": 1914,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0032",
+   "name": "Chaoyangli–Qiaotouliao",
+   "route_id": "ln_tw_036"
+  },
+  {
+   "a": 19,
+   "b": 523,
+   "km": 7.5,
+   "rough": 1.28,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0033",
+   "name": "嘉義–Dongmayuliao",
+   "route_id": "ln_tw_030"
+  },
+  {
+   "a": 60,
+   "b": 516,
+   "km": 8.6,
+   "rough": 1.17,
+   "opened": 1914,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0034",
+   "name": "Xingang–Yamudi",
+   "route_id": "ln_tw_037"
+  },
+  {
+   "a": 63,
+   "b": 549,
+   "km": 9.3,
+   "rough": 1.64,
+   "opened": 1914,
+   "owner": "民間（島津系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0035",
+   "name": "Xizhou–Qiaotouliao",
+   "route_id": "ln_tw_038"
+  },
+  {
+   "a": 56,
+   "b": 64,
+   "km": 4.3,
+   "rough": 1.23,
+   "opened": 1908,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0036",
+   "name": "Yongjing–Tianwei",
+   "route_id": "ln_tw_014"
+  },
+  {
+   "a": 1,
+   "b": 565,
+   "km": 13.1,
+   "rough": 1.29,
+   "opened": 1911,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0037",
+   "name": "打狗–Kongzhai",
+   "route_id": "ln_tw_022"
+  },
+  {
+   "a": 29,
+   "b": 442,
+   "km": 8.6,
+   "rough": 1.57,
+   "opened": 1913,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0038",
+   "name": "Bade–Pingzhen",
+   "route_id": "ln_tw_035"
+  },
+  {
+   "a": 32,
+   "b": 533,
+   "km": 5.9,
+   "rough": 5.44,
+   "opened": 1908,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0039",
+   "name": "Shulin–Donglingding",
+   "route_id": "ln_tw_016"
+  },
+  {
+   "a": 15,
+   "b": 423,
+   "km": 12.6,
+   "rough": 1.8,
+   "opened": 1912,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0040",
+   "name": "台中–Daoshikengkou",
+   "route_id": "ln_tw_031"
+  },
+  {
+   "a": 47,
+   "b": 62,
+   "km": 7.2,
+   "rough": 1.21,
+   "opened": 1911,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1906,
+    1914
+   ],
+   "id": "rail_twbr_0041",
+   "name": "Xihu–Pitou",
+   "route_id": "ln_tw_023"
+  },
+  {
+   "a": 180,
+   "b": 309,
+   "km": 7.7,
+   "rough": 1.24,
+   "opened": 1917,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0042",
+   "name": "Fanziliao–Zhenliao",
+   "route_id": "ln_tw_052"
+  },
+  {
+   "a": 93,
+   "b": 417,
+   "km": 9.7,
+   "rough": 1.15,
+   "opened": 1916,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0043",
+   "name": "Jiaxi–Zhuweizi",
+   "route_id": "ln_tw_048"
+  },
+  {
+   "a": 15,
+   "b": 46,
+   "km": 8.8,
+   "rough": 1.53,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0044",
+   "name": "台中–Wufeng",
+   "route_id": "ln_tw_060"
+  },
+  {
+   "a": 476,
+   "b": 521,
+   "km": 6.8,
+   "rough": 1.52,
+   "opened": 1919,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0045",
+   "name": "Mupi–Touzhang",
+   "route_id": "ln_tw_058"
+  },
+  {
+   "a": 60,
+   "b": 126,
+   "km": 8.5,
+   "rough": 1.15,
+   "opened": 1918,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0046",
+   "name": "Xingang–Mifengong",
+   "route_id": "ln_tw_056"
+  },
+  {
+   "a": 69,
+   "b": 419,
+   "km": 9.3,
+   "rough": 1.06,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0047",
+   "name": "Budai–Ganziliao",
+   "route_id": "ln_tw_039"
+  },
+  {
+   "a": 82,
+   "b": 428,
+   "km": 8.1,
+   "rough": 1.21,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0048",
+   "name": "Zhongliao–Xikoucuo",
+   "route_id": "ln_tw_040"
+  },
+  {
+   "a": 187,
+   "b": 231,
+   "km": 5.7,
+   "rough": 1.18,
+   "opened": 1916,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0049",
+   "name": "Xialiao–Beilingqian",
+   "route_id": "ln_tw_049"
+  },
+  {
+   "a": 67,
+   "b": 216,
+   "km": 6.1,
+   "rough": 1.22,
+   "opened": 1915,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0050",
+   "name": "Citong–Xinzhuang",
+   "route_id": "ln_tw_041"
+  },
+  {
+   "a": 371,
+   "b": 448,
+   "km": 6.9,
+   "rough": 1.83,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0051",
+   "name": "Changfeng–Haicheng",
+   "route_id": "ln_tw_012"
+  },
+  {
+   "a": 35,
+   "b": 389,
+   "km": 12.4,
+   "rough": 1.46,
+   "opened": 1917,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0052",
+   "name": "Neili–Luzhu",
+   "route_id": "ln_tw_053"
+  },
+  {
+   "a": 16,
+   "b": 589,
+   "km": 5.2,
+   "rough": 1.51,
+   "opened": 1915,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0053",
+   "name": "苗栗–Neiwugugang",
+   "route_id": "ln_tw_042"
+  },
+  {
+   "a": 47,
+   "b": 186,
+   "km": 8.5,
+   "rough": 1.15,
+   "opened": 1915,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0054",
+   "name": "Xihu–Dongcaohu",
+   "route_id": "ln_tw_043"
+  },
+  {
+   "a": 37,
+   "b": 390,
+   "km": 8.7,
+   "rough": 1.74,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0055",
+   "name": "Toufen–Tengping",
+   "route_id": "ln_tw_044"
+  },
+  {
+   "a": 52,
+   "b": 184,
+   "km": 5.7,
+   "rough": 1.63,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0056",
+   "name": "Buzi–Haiwei",
+   "route_id": "ln_tw_045"
+  },
+  {
+   "a": 30,
+   "b": 504,
+   "km": 9.8,
+   "rough": 3.91,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0057",
+   "name": "Xizhi–Chipihu",
+   "route_id": "ln_tw_046"
+  },
+  {
+   "a": 160,
+   "b": 363,
+   "km": 9.5,
+   "rough": 1.12,
+   "opened": 1915,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0058",
+   "name": "Dongshi–Fangzilin",
+   "route_id": "ln_tw_047"
+  },
+  {
+   "a": 439,
+   "b": 494,
+   "km": 11.6,
+   "rough": 1.07,
+   "opened": 1916,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0059",
+   "name": "Daoqiedong–Xibunei",
+   "route_id": "ln_tw_018"
+  },
+  {
+   "a": 126,
+   "b": 572,
+   "km": 5.7,
+   "rough": 1.11,
+   "opened": 1919,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0060",
+   "name": "Mifengong–Wayaoliao",
+   "route_id": "ln_tw_059"
+  },
+  {
+   "a": 49,
+   "b": 371,
+   "km": 10.0,
+   "rough": 1.39,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0061",
+   "name": "Donggang–Changfeng",
+   "route_id": "ln_tw_012"
+  },
+  {
+   "a": 309,
+   "b": 413,
+   "km": 7.0,
+   "rough": 1.27,
+   "opened": 1916,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0062",
+   "name": "Zhenliao–Gaolang",
+   "route_id": "ln_tw_050"
+  },
+  {
+   "a": 419,
+   "b": 548,
+   "km": 6.8,
+   "rough": 1.06,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0063",
+   "name": "Ganziliao–Anxiliao",
+   "route_id": "ln_tw_061"
+  },
+  {
+   "a": 492,
+   "b": 523,
+   "km": 9.5,
+   "rough": 1.2,
+   "opened": 1917,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0064",
+   "name": "Neixizhou–Dongmayuliao",
+   "route_id": "ln_tw_030"
+  },
+  {
+   "a": 16,
+   "b": 517,
+   "km": 11.2,
+   "rough": 3.35,
+   "opened": 1917,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0065",
+   "name": "苗栗–Beiwo",
+   "route_id": "ln_tw_054"
+  },
+  {
+   "a": 417,
+   "b": 465,
+   "km": 6.0,
+   "rough": 1.09,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0066",
+   "name": "Zhuweizi–Sijiangqu",
+   "route_id": "ln_tw_048"
+  },
+  {
+   "a": 373,
+   "b": 390,
+   "km": 6.1,
+   "rough": 2.99,
+   "opened": 1920,
+   "owner": "民間（島津系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0067",
+   "name": "Tangpou–Tengping",
+   "route_id": "ln_tw_062"
+  },
+  {
+   "a": 279,
+   "b": 410,
+   "km": 6.3,
+   "rough": 1.2,
+   "opened": 1917,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0068",
+   "name": "Beiliao–Nanzongtouliao",
+   "route_id": "ln_tw_003"
+  },
+  {
+   "a": 155,
+   "b": 418,
+   "km": 8.5,
+   "rough": 1.51,
+   "opened": 1915,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0069",
+   "name": "Liziwei–Caotan",
+   "route_id": "ln_tw_019"
+  },
+  {
+   "a": 255,
+   "b": 616,
+   "km": 7.7,
+   "rough": 1.4,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0070",
+   "name": "Xinpi–Dongzhuang",
+   "route_id": "ln_tw_063"
+  },
+  {
+   "a": 60,
+   "b": 368,
+   "km": 10.6,
+   "rough": 1.13,
+   "opened": 1916,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0071",
+   "name": "Xingang–Chexiangkou",
+   "route_id": "ln_tw_051"
+  },
+  {
+   "a": 568,
+   "b": 572,
+   "km": 9.0,
+   "rough": 1.1,
+   "opened": 1920,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0072",
+   "name": "Shanliao–Wayaoliao",
+   "route_id": "ln_tw_064"
+  },
+  {
+   "a": 95,
+   "b": 187,
+   "km": 7.9,
+   "rough": 1.3,
+   "opened": 1918,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0073",
+   "name": "Xialiao–Xialiao",
+   "route_id": "ln_tw_057"
+  },
+  {
+   "a": 45,
+   "b": 302,
+   "km": 11.2,
+   "rough": 1.27,
+   "opened": 1917,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0074",
+   "name": "Xinying–Piyue",
+   "route_id": "ln_tw_055"
+  },
+  {
+   "a": 94,
+   "b": 373,
+   "km": 6.7,
+   "rough": 3.11,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0075",
+   "name": "Mingde–Tangpou",
+   "route_id": "ln_tw_065"
+  },
+  {
+   "a": 402,
+   "b": 565,
+   "km": 7.5,
+   "rough": 1.54,
+   "opened": 1920,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0076",
+   "name": "Wulongzhou–Kongzhai",
+   "route_id": "ln_tw_066"
+  },
+  {
+   "a": 428,
+   "b": 434,
+   "km": 5.0,
+   "rough": 1.16,
+   "opened": 1919,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0077",
+   "name": "Xikoucuo–Kanqiao",
+   "route_id": "ln_tw_040"
+  },
+  {
+   "a": 169,
+   "b": 581,
+   "km": 5.7,
+   "rough": 1.14,
+   "opened": 1918,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1915,
+    1920
+   ],
+   "id": "rail_twbr_0078",
+   "name": "Sigoushui–Yangwujiao",
+   "route_id": "ln_tw_027"
+  },
+  {
+   "a": 3,
+   "b": 524,
+   "km": 8.1,
+   "rough": 1.6,
+   "opened": 1925,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0079",
+   "name": "台東–Jigang",
+   "route_id": "ln_tw_075"
+  },
+  {
+   "a": 408,
+   "b": 548,
+   "km": 7.0,
+   "rough": 1.09,
+   "opened": 1925,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0080",
+   "name": "Qikuaicuo–Anxiliao",
+   "route_id": "ln_tw_061"
+  },
+  {
+   "a": 145,
+   "b": 402,
+   "km": 5.2,
+   "rough": 1.14,
+   "opened": 1929,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0081",
+   "name": "Ganggang–Wulongzhou",
+   "route_id": "ln_tw_084"
+  },
+  {
+   "a": 383,
+   "b": 494,
+   "km": 8.0,
+   "rough": 1.08,
+   "opened": 1926,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0082",
+   "name": "Wudongliao–Xibunei",
+   "route_id": "ln_tw_018"
+  },
+  {
+   "a": 414,
+   "b": 433,
+   "km": 5.5,
+   "rough": 1.34,
+   "opened": 1921,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0083",
+   "name": "Qingbu–Mayuan",
+   "route_id": "ln_tw_067"
+  },
+  {
+   "a": 177,
+   "b": 368,
+   "km": 7.5,
+   "rough": 1.09,
+   "opened": 1930,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0084",
+   "name": "Bunan–Chexiangkou",
+   "route_id": "ln_tw_088"
+  },
+  {
+   "a": 78,
+   "b": 194,
+   "km": 7.5,
+   "rough": 1.54,
+   "opened": 1923,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0085",
+   "name": "Shenzhen–Huangcuo",
+   "route_id": "ln_tw_070"
+  },
+  {
+   "a": 539,
+   "b": 572,
+   "km": 7.3,
+   "rough": 1.1,
+   "opened": 1929,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0086",
+   "name": "Fangcao–Wayaoliao",
+   "route_id": "ln_tw_085"
+  },
+  {
+   "a": 177,
+   "b": 436,
+   "km": 6.3,
+   "rough": 1.05,
+   "opened": 1930,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0087",
+   "name": "Bunan–Sanfang",
+   "route_id": "ln_tw_089"
+  },
+  {
+   "a": 174,
+   "b": 301,
+   "km": 5.7,
+   "rough": 1.18,
+   "opened": 1926,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0088",
+   "name": "Xinliao–Fanziwen",
+   "route_id": "ln_tw_010"
+  },
+  {
+   "a": 24,
+   "b": 490,
+   "km": 7.0,
+   "rough": 1.36,
+   "opened": 1923,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0089",
+   "name": "Fengshan–Dawancun",
+   "route_id": "ln_tw_071"
+  },
+  {
+   "a": 173,
+   "b": 301,
+   "km": 9.6,
+   "rough": 1.09,
+   "opened": 1930,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0090",
+   "name": "Shalunjiao–Fanziwen",
+   "route_id": "ln_tw_090"
+  },
+  {
+   "a": 50,
+   "b": 83,
+   "km": 9.3,
+   "rough": 1.61,
+   "opened": 1927,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0091",
+   "name": "Zhushan–Ershui",
+   "route_id": "ln_tw_080"
+  },
+  {
+   "a": 78,
+   "b": 618,
+   "km": 11.7,
+   "rough": 1.91,
+   "opened": 1926,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0092",
+   "name": "Shenzhen–Yangxiwo",
+   "route_id": "ln_tw_070"
+  },
+  {
+   "a": 131,
+   "b": 521,
+   "km": 6.0,
+   "rough": 1.5,
+   "opened": 1927,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0093",
+   "name": "Sanzhangli–Touzhang",
+   "route_id": "ln_tw_081"
+  },
+  {
+   "a": 136,
+   "b": 216,
+   "km": 7.1,
+   "rough": 1.31,
+   "opened": 1925,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0094",
+   "name": "Zhuangbeixiang–Xinzhuang",
+   "route_id": "ln_tw_076"
+  },
+  {
+   "a": 7,
+   "b": 480,
+   "km": 5.8,
+   "rough": 1.68,
+   "opened": 1929,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0095",
+   "name": "Taipei–Pochebu",
+   "route_id": "ln_tw_086"
+  },
+  {
+   "a": 464,
+   "b": 589,
+   "km": 8.3,
+   "rough": 3.08,
+   "opened": 1924,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0096",
+   "name": "Sihudian–Neiwugugang",
+   "route_id": "ln_tw_072"
+  },
+  {
+   "a": 152,
+   "b": 297,
+   "km": 6.0,
+   "rough": 7.42,
+   "opened": 1930,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0097",
+   "name": "Linggongyuan–Xinlüexinzhuang",
+   "route_id": "ln_tw_091"
+  },
+  {
+   "a": 69,
+   "b": 226,
+   "km": 5.3,
+   "rough": 1.08,
+   "opened": 1921,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0098",
+   "name": "Budai–Kerenzhuang",
+   "route_id": "ln_tw_068"
+  },
+  {
+   "a": 20,
+   "b": 479,
+   "km": 10.7,
+   "rough": 2.45,
+   "opened": 1927,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0099",
+   "name": "New Taipei City–Caigongtang",
+   "route_id": "ln_tw_082"
+  },
+  {
+   "a": 88,
+   "b": 465,
+   "km": 6.4,
+   "rough": 1.09,
+   "opened": 1921,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0100",
+   "name": "Xiazhuangzi–Sijiangqu",
+   "route_id": "ln_tw_048"
+  },
+  {
+   "a": 415,
+   "b": 575,
+   "km": 12.3,
+   "rough": 1.22,
+   "opened": 1925,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0101",
+   "name": "Wanli–Qingbuzikeng",
+   "route_id": "ln_tw_077"
+  },
+  {
+   "a": 51,
+   "b": 186,
+   "km": 7.3,
+   "rough": 1.1,
+   "opened": 1921,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0102",
+   "name": "Erlin–Dongcaohu",
+   "route_id": "ln_tw_069"
+  },
+  {
+   "a": 169,
+   "b": 265,
+   "km": 6.5,
+   "rough": 1.34,
+   "opened": 1930,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0103",
+   "name": "Sigoushui–Xin’an",
+   "route_id": "ln_tw_092"
+  },
+  {
+   "a": 69,
+   "b": 406,
+   "km": 10.9,
+   "rough": 1.09,
+   "opened": 1924,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0104",
+   "name": "Budai–Zhuzijiao",
+   "route_id": "ln_tw_073"
+  },
+  {
+   "a": 173,
+   "b": 463,
+   "km": 7.2,
+   "rough": 1.11,
+   "opened": 1930,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0105",
+   "name": "Shalunjiao–Madouliao",
+   "route_id": "ln_tw_090"
+  },
+  {
+   "a": 226,
+   "b": 534,
+   "km": 7.3,
+   "rough": 1.08,
+   "opened": 1928,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0106",
+   "name": "Kerenzhuang–Chuanzitou",
+   "route_id": "ln_tw_083"
+  },
+  {
+   "a": 49,
+   "b": 590,
+   "km": 12.6,
+   "rough": 1.15,
+   "opened": 1921,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0107",
+   "name": "Donggang–Wanxing",
+   "route_id": "ln_tw_012"
+  },
+  {
+   "a": 186,
+   "b": 443,
+   "km": 5.4,
+   "rough": 1.08,
+   "opened": 1930,
+   "owner": "民間（島津系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0108",
+   "name": "Dongcaohu–Dayong",
+   "route_id": "ln_tw_093"
+  },
+  {
+   "a": 101,
+   "b": 338,
+   "km": 11.5,
+   "rough": 2.94,
+   "opened": 1924,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0109",
+   "name": "Tianyang–Gaocuo",
+   "route_id": "ln_tw_074"
+  },
+  {
+   "a": 399,
+   "b": 442,
+   "km": 5.3,
+   "rough": 1.73,
+   "opened": 1929,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0110",
+   "name": "Huangnitang–Pingzhen",
+   "route_id": "ln_tw_087"
+  },
+  {
+   "a": 150,
+   "b": 362,
+   "km": 11.8,
+   "rough": 1.19,
+   "opened": 1925,
+   "owner": "民間（イギリス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0111",
+   "name": "Foulunli–Pouhou",
+   "route_id": "ln_tw_078"
+  },
+  {
+   "a": 210,
+   "b": 301,
+   "km": 6.7,
+   "rough": 1.09,
+   "opened": 1926,
+   "owner": "民間（フランス系の特許会社）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1921,
+    1930
+   ],
+   "id": "rail_twbr_0112",
+   "name": "Hailiao–Fanziwen",
+   "route_id": "ln_tw_079"
+  },
+  {
+   "a": 29,
+   "b": 42,
+   "km": 6.0,
+   "rough": 2.37,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0113",
+   "name": "Bade–Daxi",
+   "route_id": "ln_tw_094"
+  },
+  {
+   "a": 90,
+   "b": 433,
+   "km": 7.0,
+   "rough": 2.0,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0114",
+   "name": "Kaiyuanhou–Mayuan",
+   "route_id": "ln_tw_108"
+  },
+  {
+   "a": 406,
+   "b": 510,
+   "km": 9.7,
+   "rough": 1.11,
+   "opened": 1936,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0115",
+   "name": "Zhuzijiao–Maoxiehang",
+   "route_id": "ln_tw_116"
+  },
+  {
+   "a": 40,
+   "b": 46,
+   "km": 10.4,
+   "rough": 1.57,
+   "opened": 1936,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0116",
+   "name": "Caotun–Wufeng",
+   "route_id": "ln_tw_117"
+  },
+  {
+   "a": 150,
+   "b": 588,
+   "km": 8.5,
+   "rough": 1.24,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0117",
+   "name": "Foulunli–Jialiwan",
+   "route_id": "ln_tw_100"
+  },
+  {
+   "a": 320,
+   "b": 436,
+   "km": 9.8,
+   "rough": 1.09,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0118",
+   "name": "Wutiaogang–Sanfang",
+   "route_id": "ln_tw_095"
+  },
+  {
+   "a": 31,
+   "b": 487,
+   "km": 12.4,
+   "rough": 3.09,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0119",
+   "name": "Danshui–Fenliaoshuiwei",
+   "route_id": "ln_tw_109"
+  },
+  {
+   "a": 3,
+   "b": 39,
+   "km": 4.4,
+   "rough": 1.36,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0120",
+   "name": "台東–Taitung",
+   "route_id": "ln_tw_096"
+  },
+  {
+   "a": 120,
+   "b": 413,
+   "km": 7.3,
+   "rough": 1.26,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0121",
+   "name": "Tianzi–Gaolang",
+   "route_id": "ln_tw_050"
+  },
+  {
+   "a": 66,
+   "b": 67,
+   "km": 9.6,
+   "rough": 1.16,
+   "opened": 1936,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0122",
+   "name": "Erlun–Citong",
+   "route_id": "ln_tw_118"
+  },
+  {
+   "a": 169,
+   "b": 377,
+   "km": 7.0,
+   "rough": 1.62,
+   "opened": 1937,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0123",
+   "name": "Sigoushui–Xinzhi",
+   "route_id": "ln_tw_121"
+  },
+  {
+   "a": 245,
+   "b": 598,
+   "km": 5.3,
+   "rough": 2.2,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0124",
+   "name": "Dingpi–Hushe",
+   "route_id": "ln_tw_101"
+  },
+  {
+   "a": 364,
+   "b": 568,
+   "km": 5.9,
+   "rough": 1.08,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0125",
+   "name": "Liucuo–Shanliao",
+   "route_id": "ln_tw_097"
+  },
+  {
+   "a": 120,
+   "b": 387,
+   "km": 5.5,
+   "rough": 1.34,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0126",
+   "name": "Tianzi–Qingbuwei",
+   "route_id": "ln_tw_050"
+  },
+  {
+   "a": 402,
+   "b": 485,
+   "km": 7.8,
+   "rough": 1.13,
+   "opened": 1937,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0127",
+   "name": "Wulongzhou–Shui-ch'üan-li",
+   "route_id": "ln_tw_122"
+  },
+  {
+   "a": 309,
+   "b": 421,
+   "km": 5.5,
+   "rough": 1.17,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0128",
+   "name": "Zhenliao–Qilao",
+   "route_id": "ln_tw_110"
+  },
+  {
+   "a": 248,
+   "b": 320,
+   "km": 6.9,
+   "rough": 1.12,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0129",
+   "name": "Liaozi–Wutiaogang",
+   "route_id": "ln_tw_095"
+  },
+  {
+   "a": 474,
+   "b": 480,
+   "km": 9.8,
+   "rough": 1.86,
+   "opened": 1933,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0130",
+   "name": "Dapingding–Pochebu",
+   "route_id": "ln_tw_086"
+  },
+  {
+   "a": 245,
+   "b": 537,
+   "km": 8.4,
+   "rough": 1.64,
+   "opened": 1935,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0131",
+   "name": "Dingpi–Dingtuku",
+   "route_id": "ln_tw_113"
+  },
+  {
+   "a": 76,
+   "b": 226,
+   "km": 7.0,
+   "rough": 1.13,
+   "opened": 1936,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0132",
+   "name": "Dongshi–Kerenzhuang",
+   "route_id": "ln_tw_119"
+  },
+  {
+   "a": 51,
+   "b": 596,
+   "km": 7.5,
+   "rough": 1.11,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0133",
+   "name": "Erlin–Dingshanjiao",
+   "route_id": "ln_tw_102"
+  },
+  {
+   "a": 53,
+   "b": 406,
+   "km": 9.6,
+   "rough": 1.11,
+   "opened": 1933,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0134",
+   "name": "Taibao–Zhuzijiao",
+   "route_id": "ln_tw_104"
+  },
+  {
+   "a": 3,
+   "b": 268,
+   "km": 8.6,
+   "rough": 2.99,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0135",
+   "name": "台東–Shanli",
+   "route_id": "ln_tw_111"
+  },
+  {
+   "a": 539,
+   "b": 593,
+   "km": 7.1,
+   "rough": 1.14,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0136",
+   "name": "Fangcao–Anxiliao",
+   "route_id": "ln_tw_085"
+  },
+  {
+   "a": 46,
+   "b": 156,
+   "km": 6.7,
+   "rough": 1.42,
+   "opened": 1933,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0137",
+   "name": "Wufeng–Fanziyuan",
+   "route_id": "ln_tw_105"
+  },
+  {
+   "a": 89,
+   "b": 449,
+   "km": 5.7,
+   "rough": 1.57,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0138",
+   "name": "Xinlinyuan–Qiongzilin",
+   "route_id": "ln_tw_112"
+  },
+  {
+   "a": 376,
+   "b": 421,
+   "km": 5.6,
+   "rough": 1.92,
+   "opened": 1934,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0139",
+   "name": "Tonglingkeng–Qilao",
+   "route_id": "ln_tw_110"
+  },
+  {
+   "a": 399,
+   "b": 545,
+   "km": 6.6,
+   "rough": 2.04,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0140",
+   "name": "Huangnitang–Liugangliao",
+   "route_id": "ln_tw_087"
+  },
+  {
+   "a": 203,
+   "b": 352,
+   "km": 7.5,
+   "rough": 1.85,
+   "opened": 1937,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0141",
+   "name": "Touhu–Wenling",
+   "route_id": "ln_tw_123"
+  },
+  {
+   "a": 9,
+   "b": 86,
+   "km": 4.3,
+   "rough": 6.82,
+   "opened": 1935,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0142",
+   "name": "瑞芳–Jiufen",
+   "route_id": "ln_tw_114"
+  },
+  {
+   "a": 596,
+   "b": 597,
+   "km": 6.8,
+   "rough": 1.1,
+   "opened": 1933,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0143",
+   "name": "Dingshanjiao–Sanfeng",
+   "route_id": "ln_tw_106"
+  },
+  {
+   "a": 352,
+   "b": 586,
+   "km": 6.4,
+   "rough": 1.57,
+   "opened": 1937,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0144",
+   "name": "Wenling–Dingqingbu",
+   "route_id": "ln_tw_123"
+  },
+  {
+   "a": 343,
+   "b": 596,
+   "km": 6.6,
+   "rough": 1.24,
+   "opened": 1936,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0145",
+   "name": "Shuiwei–Dingshanjiao",
+   "route_id": "ln_tw_120"
+  },
+  {
+   "a": 440,
+   "b": 568,
+   "km": 6.9,
+   "rough": 1.08,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0146",
+   "name": "Dapou–Shanliao",
+   "route_id": "ln_tw_098"
+  },
+  {
+   "a": 51,
+   "b": 612,
+   "km": 7.1,
+   "rough": 1.12,
+   "opened": 1933,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0147",
+   "name": "Erlin–Dasongjiao",
+   "route_id": "ln_tw_107"
+  },
+  {
+   "a": 31,
+   "b": 68,
+   "km": 18.7,
+   "rough": 1.8,
+   "opened": 1932,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0148",
+   "name": "Danshui–Sanzhi",
+   "route_id": "ln_tw_103"
+  },
+  {
+   "a": 63,
+   "b": 604,
+   "km": 7.3,
+   "rough": 1.67,
+   "opened": 1931,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0149",
+   "name": "Xizhou–Huamei",
+   "route_id": "ln_tw_099"
+  },
+  {
+   "a": 89,
+   "b": 459,
+   "km": 5.8,
+   "rough": 2.06,
+   "opened": 1935,
+   "owner": "帝国（台湾総督府鉄道）",
+   "kind": "imperial",
+   "gauge": 1435,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0150",
+   "name": "Xinlinyuan–Zushitian",
+   "route_id": "ln_tw_115"
+  },
+  {
+   "a": 370,
+   "b": 586,
+   "km": 15.3,
+   "rough": 1.47,
+   "opened": 1937,
+   "owner": "民間（製糖会社。領主系・独立系の共同出資）",
+   "kind": "private",
+   "gauge": 762,
+   "period": [
+    1931,
+    1937
+   ],
+   "id": "rail_twbr_0151",
+   "name": "Chushuizi–Dingqingbu",
+   "route_id": "ln_tw_124"
+  }
+ ],
+ "summary": {
+  "km_by_year": {
+   "1905": {
+    "trunk": 215,
+    "branch": 92,
+    "total": 307,
+    "target": 300
+   },
+   "1914": {
+    "trunk": 472,
+    "branch": 336,
+    "total": 808,
+    "target": 800
+   },
+   "1920": {
+    "trunk": 472,
+    "branch": 633,
+    "total": 1105,
+    "target": 1100
+   },
+   "1930": {
+    "trunk": 803,
+    "branch": 899,
+    "total": 1702,
+    "target": 1700
+   },
+   "1937": {
+    "trunk": 803,
+    "branch": 1204,
+    "total": 2007,
+    "target": 2000
+   }
+  },
+  "branch_by_owner": {
+   "帝国（台湾総督府鉄道）": 945,
+   "民間（フランス系の特許会社）": 49,
+   "民間（イギリス系の特許会社）": 50,
+   "民間（島津系の特許会社）": 24,
+   "民間（製糖会社。領主系・独立系の共同出資）": 135
+  },
+  "nodes": 621,
+  "candidates": 1375,
+  "routes": 124
+ }
+}

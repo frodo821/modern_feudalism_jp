@@ -1,0 +1,258 @@
+{
+ "attribute": "administration",
+ "description": "外国施政区域の施政主体（RFC 0001 5.2 の administration）。scripts/build_foreign.py が書く。",
+ "license": "CC BY-SA 4.0",
+ "records": [
+  {
+   "territory_id": "zone_shanghai_intl",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_shanghai_council",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "ext:henriot_shanghai",
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "上海工部局が施政する共同租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shanghai_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_fr",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "ext:henriot_shanghai",
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "フランス領事と公董局が施政する専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_uk",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "ext:ohm_concessions",
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "英国の専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_fr",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "ext:ohm_concessions",
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "フランスの専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_uk",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "ext:ohm_concessions",
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "英国の専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_beijing_legation",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "administration": "foreign_legations",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:events/boxer-rebellion.md"
+     ],
+     "note": "各国公使館が共同で管理し、駐兵する。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shamian_uk",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_uk",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "英国の専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_shamian_fr",
+   "history": [
+    {
+     "from": "1868",
+     "to": null,
+     "administration": "foreign_fr",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "フランスの専管租界。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_gulangyu",
+   "history": [
+    {
+     "from": "1902",
+     "to": null,
+     "administration": "foreign_gulangyu_council",
+     "status": "confirmed",
+     "method": "historical",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md"
+     ],
+     "note": "各国領事と工部局が施政する。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_de",
+   "history": [
+    {
+     "from": "1890",
+     "to": null,
+     "administration": "foreign_de",
+     "status": "provisional",
+     "method": "dice",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md",
+      "wiki:editorial/dice-rolls-foreign.md"
+     ],
+     "note": "ダイスで存在とした（出目5、50%）。史実の設置は1895年。形状は英租界から下流へ、史実の順と面積比で帯を並べた近似。第一次世界大戦中の接収は起きなかった（ダイス）。講和での扱いは未定。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_hankou_fr",
+   "history": [
+    {
+     "from": "1890",
+     "to": null,
+     "administration": "foreign_fr",
+     "status": "provisional",
+     "method": "dice",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md",
+      "wiki:editorial/dice-rolls-foreign.md"
+     ],
+     "note": "ダイスで存在とした（出目47、70%）。史実の設置は1896年。形状は英租界から下流へ、史実の順と面積比で帯を並べた近似。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_at",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "administration": "foreign_at",
+     "status": "provisional",
+     "method": "dice",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md",
+      "wiki:editorial/dice-rolls-foreign.md"
+     ],
+     "note": "ダイスで存在とした（出目16、70%）。史実の設置は1901年。形状は OpenHistoricalMap の最終的な範囲。第一次世界大戦中の接収は起きなかった（ダイス）。講和での扱いは未定。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_tianjin_it",
+   "history": [
+    {
+     "from": "1901",
+     "to": null,
+     "administration": "foreign_it",
+     "status": "provisional",
+     "method": "dice",
+     "sources": [
+      "wiki:diplomacy/china-concessions.md",
+      "wiki:editorial/dice-rolls-foreign.md"
+     ],
+     "note": "ダイスで存在とした（出目41、70%）。史実の設置は1901年。形状は OpenHistoricalMap の最終的な範囲。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_weihaiwei",
+   "history": [
+    {
+     "from": "1889",
+     "to": null,
+     "administration": "foreign_uk",
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "ext:ohm_concessions",
+      "wiki:diplomacy/china-concessions.md",
+      "wiki:diplomacy/shimonoseki-treaty-1889.md"
+     ],
+     "note": "英国の港湾権益（正式な租借かどうかは未定）。"
+    }
+   ]
+  },
+  {
+   "territory_id": "zone_qingdao",
+   "history": [
+    {
+     "from": "1912",
+     "to": null,
+     "administration": "foreign_qingdao_commission",
+     "status": "provisional",
+     "method": "stated",
+     "sources": [
+      "wiki:regions/qingdao.md"
+     ],
+     "note": "山東政府・諸省聯合・英国領事当局の協定による行政委員会（英国主導）。領土主権は中国。"
+    }
+   ]
+  }
+ ]
+}
