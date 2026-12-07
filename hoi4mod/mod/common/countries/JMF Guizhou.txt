@@ -1,0 +1,5 @@
+# JMF: 貴州 GZH
+graphical_culture = asian_gfx
+graphical_culture_2d = asian_2d
+
+color = { 165 110 145 }

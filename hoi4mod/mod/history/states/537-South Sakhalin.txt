@@ -1,0 +1,25 @@
+# JMF: vanilla history/states/537-South Sakhalin.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 537
+	name = "STATE_537"
+	manpower = 331943
+	resources = {
+		coal = 2
+	}
+	state_category = rural
+	history = {
+		owner = SOV
+		add_core_of = SOV
+		add_core_of = FER
+		add_core_of = ANU
+		buildings = {
+			infrastructure = 2
+			12446 = {
+				naval_base = 1
+			}
+		}
+		victory_points = { 12446 1 }
+	}
+	provinces = { 1322 1820 12446 }
+	local_supplies = 0.0
+}

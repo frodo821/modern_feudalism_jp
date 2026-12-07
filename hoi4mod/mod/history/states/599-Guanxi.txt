@@ -1,0 +1,29 @@
+# JMF: vanilla history/states/599-Guanxi.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 599
+	name = "STATE_599"
+	manpower = 8685200
+	state_category = town
+	resources = {
+		tungsten = 15
+		steel = 15
+		chromium = 3
+	}
+	history = {
+		owner = GXC
+		add_core_of = GXC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			arms_factory = 1
+			air_base = 2
+		}
+		victory_points = { 10404 5 }
+		victory_points = { 1597 1 }
+	}
+	provinces = { 1023 1597 4134 4152 7095 7128 7168 7210 10039 10404 10431 12407 12436 }
+	local_supplies = 0.0
+}

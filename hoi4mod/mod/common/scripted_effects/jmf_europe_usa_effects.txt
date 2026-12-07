@@ -1,0 +1,308 @@
+# JMF: 欧州・米国の分岐（担当 C: europe-usa）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/events/western-campaign-1940.md,
+#       wiki/events/franco-german-war-1939.md, wiki/events/winter-war.md
+#
+# 第2波（日本側）が呼ぶ効果は ★ を付けた。どのスコープから呼んでもよい（内部でタグを明示している）。
+# いずれも二重に呼んでも安全（グローバルフラグで一度だけ実行する）。
+
+############################################################
+# 日英同盟
+############################################################
+
+# ★ 日英同盟条約の署名（1937-01-22）
+JMF_sign_anglo_japanese_alliance = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = JMF_AJ_treaty_signed }
+			NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		}
+		set_global_flag = JMF_AJ_treaty_signed
+		if = {
+			limit = { country_exists = ENG country_exists = JAP }
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_anglo_japanese_alliance }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_anglo_japanese_alliance }
+			}
+		}
+		news_event = { id = jmf_news.5 hours = 6 }
+	}
+}
+
+# ★ 日英同盟条約の発効（1937-04-01）。英国が陣営を作り直し、日本と英国の植民地を加える。
+# 1936年からの英国の陣営（自治領・植民地）は解消する。カナダ・南アフリカは条約に加入しないので陣営に入らない
+# （英国の従属国のままで、参戦は各自の判断＝JMF_dominion_enter_war_with_germany）。
+JMF_form_anglo_japanese_alliance = {
+	if = {
+		limit = { JMF_AJ_alliance_can_form = yes }
+		set_global_flag = JMF_AJ_alliance_in_force
+		if = {
+			limit = { NOT = { has_global_flag = JMF_AJ_treaty_signed } }
+			set_global_flag = JMF_AJ_treaty_signed
+		}
+		ENG = { set_country_flag = JMF_AJ_treaty_party }
+		JAP = { set_country_flag = JMF_AJ_treaty_party }
+		# 英国の植民地・保護国（自治領以外）を条約の適用範囲として扱う
+		ENG = {
+			every_subject_country = {
+				limit = {
+					is_in_faction_with = ENG
+					JMF_is_british_dominion = no
+				}
+				set_country_flag = JMF_AJ_treaty_party
+			}
+		}
+		JAP = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			# 条約第3条: 共同参戦には事前の合意。英国の戦争に自動で引き込まれないよう、呼びかけを断れる隠し国民精神を付ける
+			# （JMF_JAP_enter_war_with_germany で外す）
+			if = {
+				limit = {
+					NOT = { has_global_flag = JMF_AJ_joint_war_agreed }
+					NOT = { has_idea = JMF_JAP_alliance_prior_agreement }
+				}
+				add_ideas = JMF_JAP_alliance_prior_agreement
+			}
+			# A の国家精神「日英海上通商防衛協定」（1930・32）は同盟に置き換わる
+			if = {
+				limit = { has_idea = JMF_JAP_maritime_trade_defence_agreement }
+				remove_ideas = JMF_JAP_maritime_trade_defence_agreement
+			}
+		}
+		ENG = {
+			if = {
+				limit = { is_faction_leader = yes }
+				dismantle_faction = yes
+			}
+			else_if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_jmf_anglo_japanese_alliance
+			add_to_faction = JAP
+			every_subject_country = {
+				limit = { has_country_flag = JMF_AJ_treaty_party }
+				ENG = { add_to_faction = PREV }
+			}
+		}
+		if = {
+			limit = {
+				ENG = { NOT = { has_opinion_modifier = JMF_anglo_japanese_alliance } }
+			}
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_anglo_japanese_alliance }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_anglo_japanese_alliance }
+			}
+		}
+		news_event = { id = jmf_news.6 hours = 6 }
+	}
+}
+
+# 豪州・NZの条約加入（第1・2条のみ、太平洋・インド洋）。スコープ: 加入する国
+JMF_anglo_japanese_alliance_accede = {
+	if = {
+		limit = {
+			JMF_AJ_alliance_active = yes
+			NOT = { has_country_flag = JMF_AJ_treaty_party }
+		}
+		set_country_flag = JMF_AJ_treaty_party
+		if = {
+			limit = { NOT = { is_in_faction_with = ENG } }
+			ENG = { add_to_faction = PREV }
+		}
+	}
+}
+
+############################################################
+# 英国の参戦（1940-09-11）と自治領・日本の参戦
+############################################################
+
+# 英国の対独参戦。ドイツがベルギーまたはオランダに侵攻した翌日（既定 1940-09-11）
+# 観戦試験1回目の修正: 英国がすでに対独交戦中（ドイツが英国に宣戦した場合など）でも、後続処理（フラグ・自治領）は行う
+JMF_UK_declare_war_on_germany = {
+	if = {
+		limit = {
+			country_exists = ENG
+			country_exists = GER
+			ENG = { NOT = { has_war_with = GER } }
+		}
+		ENG = {
+			if = {
+				limit = { BEL = { has_war_with = GER } }
+				add_to_war = { targeted_alliance = BEL enemy = GER hostility_reason = guarantee }
+			}
+			else_if = {
+				limit = { HOL = { has_war_with = GER } }
+				add_to_war = { targeted_alliance = HOL enemy = GER hostility_reason = guarantee }
+			}
+			else = {
+				declare_war_on = { target = GER type = topple_government }
+			}
+		}
+	}
+	JMF_UK_war_entry_followup = yes
+}
+
+# 英国の対独交戦を検知したときの後続処理（一度だけ）。フラグ JMF_UK_at_war_with_GER、自治領のイベント予約、ニュース
+# on_war_relation_added・on_weekly_ENG・jmf_europe.14 から呼ぶ
+JMF_UK_war_entry_followup = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = JMF_UK_at_war_with_GER }
+			country_exists = ENG
+			ENG = { has_war_with = GER }
+		}
+		set_global_flag = JMF_UK_at_war_with_GER
+		ENG = {
+			if = {
+				limit = { country_exists = BEL BEL = { has_war_with = GER } }
+				BEL = { give_military_access = ENG }
+			}
+			# 自治領はそれぞれの手続きで参戦（AST +1日, CAN +7日, SAF +9日）。NZは非交戦
+			if = {
+				limit = { country_exists = AST }
+				AST = { country_event = { id = jmf_europe.15 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = CAN }
+				CAN = { country_event = { id = jmf_europe.16 days = 7 } }
+			}
+			if = {
+				limit = { country_exists = SAF }
+				SAF = { country_event = { id = jmf_europe.17 days = 9 } }
+			}
+			if = {
+				limit = { country_exists = NZL }
+				NZL = { country_event = { id = jmf_europe.18 days = 2 } }
+			}
+		}
+		news_event = { id = jmf_news.13 hours = 6 }
+	}
+}
+
+# 自治領の参戦。スコープ: 参戦する自治領
+JMF_dominion_enter_war_with_germany = {
+	if = {
+		limit = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			ENG = { has_war_with = GER }
+		}
+		add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = asked_to_join }
+		set_country_flag = JMF_dominion_at_war_with_GER
+		news_event = { id = jmf_news.14 hours = 6 }
+	}
+}
+
+# ★ 日本の対独参戦（第2波：1940-09-25 の日英共同承認の後、09-26 に呼ぶ）
+# 前提: JMF_AJ_joint_war_agreed（第2波がセット）。英国が対独参戦していなければ何もしない。
+JMF_JAP_enter_war_with_germany = {
+	if = {
+		limit = {
+			country_exists = JAP
+			country_exists = GER
+			JAP = { NOT = { has_war_with = GER } }
+			ENG = { has_war_with = GER }
+		}
+		if = {
+			limit = { NOT = { has_global_flag = JMF_AJ_joint_war_agreed } }
+			set_global_flag = JMF_AJ_joint_war_agreed
+		}
+		set_global_flag = JMF_JAP_at_war_with_GER
+		JAP = {
+			if = {
+				limit = { has_idea = JMF_JAP_alliance_prior_agreement }
+				remove_ideas = JMF_JAP_alliance_prior_agreement
+			}
+			add_to_war = { targeted_alliance = ENG enemy = GER hostility_reason = ally }
+		}
+	}
+}
+
+############################################################
+# フランスとドイツ
+############################################################
+
+# フランスの対独参戦（対ポーランド義務の履行）。スコープ不問
+JMF_FRA_enter_war_for_poland = {
+	if = {
+		limit = {
+			country_exists = FRA
+			country_exists = GER
+			FRA = { NOT = { has_war_with = GER } }
+		}
+		FRA = {
+			if = {
+				limit = { POL = { has_war_with = GER } }
+				add_to_war = { targeted_alliance = POL enemy = GER hostility_reason = guarantee }
+			}
+			else = {
+				declare_war_on = { target = GER type = topple_government }
+			}
+		}
+	}
+	JMF_FRA_war_entry_followup = yes
+}
+
+# 仏独の交戦を検知したときの後続処理（一度だけ）。観戦試験1回目: ドイツがポーランドの保障国フランスに先に宣戦したため、
+# jmf_europe.6 が発火せずフラグも国民精神も付かなかった。検知で行う
+JMF_FRA_war_entry_followup = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = JMF_FRA_at_war_with_GER }
+			country_exists = FRA
+			FRA = { has_war_with = GER }
+		}
+		set_global_flag = JMF_FRA_at_war_with_GER
+		FRA = {
+			if = {
+				limit = { NOT = { has_idea = JMF_FRA_war_alone } }
+				add_ideas = JMF_FRA_war_alone
+			}
+		}
+		news_event = { id = jmf_news.9 hours = 6 }
+	}
+}
+
+# ドイツのベルギー侵攻（1940-09-10）。オランダ・ルクセンブルクには侵攻しない
+JMF_GER_invade_belgium = {
+	if = {
+		limit = {
+			country_exists = GER
+			country_exists = BEL
+			GER = { NOT = { has_war_with = BEL } }
+			BEL = { NOT = { is_in_faction_with = GER } }
+		}
+		set_global_flag = JMF_GER_western_offensive_launched
+		# 観戦試験1回目: 英国の保障があるとドイツの宣戦で英国も自動的に交戦国になり（ドイツが英国に宣戦した形）、
+		# 英国の陣営の日本まで引き込まれた。宣戦の直前に英国などの保障を外し、英国は翌日に自ら宣戦する（wiki どおり）
+		every_country = {
+			limit = {
+				has_guaranteed = BEL
+				NOT = { original_tag = FRA }
+			}
+			diplomatic_relation = { country = BEL relation = guarantee active = no }
+		}
+		GER = {
+			declare_war_on = {
+				target = BEL
+				type = take_state_focus
+				generator = { 6 34 977 980 }
+			}
+			add_ideas = JMF_GER_western_offensive_strain
+		}
+		BEL = { add_ideas = JMF_BEL_defence_of_the_realm }
+		news_event = { id = jmf_news.12 hours = 6 }
+		# on_declare_war と同じ予約（どちらか先に来た方だけが発火する。両イベントとも fire_only_once）
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { country_event = { id = jmf_europe.14 days = 1 } }
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { country_event = { id = jmf_europe.19 days = 2 } }
+		}
+	}
+}

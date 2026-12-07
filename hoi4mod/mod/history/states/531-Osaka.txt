@@ -1,0 +1,54 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+
+state = {
+	id = 531
+	name = "STATE_531" # Kansai
+	manpower = 12015000 # was 11015000
+	state_category = metropolis
+	resources = {
+		aluminium = 1 # ボーキサイト自給率0.6%
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			air_base = 3
+			infrastructure = 4 #was: 8
+			arms_factory = 2
+			industrial_complex = 5 # 大阪・京都
+			dockyard = 2 # 舞鶴・大阪
+			1136 = {
+				naval_base = 6
+			}
+			7072 = {
+				naval_base = 3
+			}
+
+		}
+
+		victory_points = {
+			7072 35 # 大阪
+		}
+
+		victory_points = {
+			11960 40 # 京都（首都。京職の直轄）
+		}
+
+		victory_points = {
+			1136 1 # Maizuru
+		}
+
+
+	}
+
+	provinces = {
+		1051 1067 1133 1136 4054 4142 7072 7113 9985 11960 12031 
+	}
+
+	local_supplies = 9.0 
+}

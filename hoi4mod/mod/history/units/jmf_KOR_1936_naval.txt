@@ -1,0 +1,13 @@
+﻿# JMF: 大韓帝国海軍（第1波 B）。wiki に記述がなく、釜山の小規模な沿岸艦艇とした［MOD独自］
+units = {
+	fleet = {
+		name = "大韓帝国海軍"
+		naval_base = 4056 # 釜山
+		task_force = {
+			name = "沿岸戦隊"
+			location = 4056
+			ship = { name = "光済" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = KOR version_name = "Gwangje Class" } } }
+			ship = { name = "揚武" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = KOR version_name = "Gwangje Class" } } }
+		}
+	}
+}

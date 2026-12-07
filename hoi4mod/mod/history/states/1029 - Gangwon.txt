@@ -1,0 +1,20 @@
+# JMF: vanilla history/states/1029 - Gangwon.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1029
+	name = "STATE_1029"
+	manpower = 1328410
+	state_category = rural
+	resources = {
+		tungsten = 10
+	}
+	history = {
+		owner = KOR
+		add_core_of = KOR
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 1148 1 }
+	}
+	provinces = { 1148 4004 4103 7021 9936 11958 12011 11912 }
+	local_supplies = 0.0
+}

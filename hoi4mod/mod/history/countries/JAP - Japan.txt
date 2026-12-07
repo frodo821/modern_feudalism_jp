@@ -1,0 +1,737 @@
+﻿# 大日本帝国（JAP）1936-01-01 の初期設定。バニラを全面上書き（担当A：japan-setup）
+# 開始日は 1936-01-01 のみ（1939年の日付ブロックは置かない）
+#
+# 典拠（wiki/ からの相対パス）
+#   政体・内閣：politics/party-cabinets.md, politics/cabinet-1936.md, politics/political-parties.md,
+#               institutions/cabinet-system.md, institutions/imperial-constitution.md
+#   首都：regions/kyoto-edo.md（首都は京都。江戸は徳川宗家領の首府）
+#   軍：military/imperial-army.md, military/fleets-1937.md, military/naval-buildup-1937.md,
+#       military/naval-aviation-1935.md, military/navy-strategy.md
+#   経済：economy/manufacturing-1937.md, economy/resource-strategy.md, economy/strategic-stockpile.md
+#   調査のまとめ：hoi4mod/docs/research/japan-politics.md, japan-military-economy.md
+# wiki に無い値は［MOD独自］。hoi4mod/docs/decisions.md（日本）に記録
+
+capital = 531 # 関西（京都）
+
+set_stability = 0.65
+set_war_support = 0.25 # 1936年の再軍備の両院合意の前。開戦には元老院の同意が要る
+
+set_research_slots = 4 # 実質GDPは仏を上回り英本国の約76%（economy/yen-prices-1937.md）
+set_fuel_ratio = 1.0 # 官民共同備蓄（economy/strategic-stockpile.md）
+starting_train_buffer = 2
+set_convoys = 490 # 商船隊約865万総トン（1936年の推計）。英米の比率から換算［MOD独自］
+
+# 第2波で使うフラグ
+set_country_flag = JMF_JAP_setup_1936 # 本MODの日本の初期設定が読み込まれた印
+set_country_flag = JMF_JAP_cabinet_progressive_minken # 開始時の内閣：国民進歩党・社会民権党の連立
+
+### 法と国家精神 ###
+add_ideas = {
+	# 法
+	limited_conscription # 2年の選抜徴兵、同年齢男子の約15%（military/imperial-army.md）
+	civilian_economy # 国防費はGDPの約4%、平時体制
+	export_focus # 輸出市場の確保と原料輸入の自由化
+
+	# 国家精神（common/ideas/jmf_japan.txt）
+	JMF_JAP_showa_emperor
+	JMF_JAP_modern_feudalism
+	JMF_JAP_genroin_nomination
+	JMF_JAP_war_requires_genroin_consent
+	JMF_JAP_civilian_control
+	JMF_JAP_kazoku_asset_dominance
+	JMF_JAP_fiscal_principles_1925
+	JMF_JAP_social_concertation
+	JMF_JAP_maritime_trade_defence_agreement
+	JMF_JAP_strategic_stockpile
+
+	# バニラの隠し精神：独立空軍が無く航空が陸海軍に分属（研究の重複）
+	JAP_separate_air_services
+}
+
+# ロンドン海軍軍縮条約は1936-12-31まで有効。失効は第2波のイベントで remove_naval_treaty_effect を使う
+# （military/naval-buildup-1937.md「条約失効と建艦の自由」）
+IF = {
+	limit = { has_dlc = "Man the Guns" }
+	add_ideas = MTG_naval_treaty_adherent
+}
+
+### 非中核州（南洋委任統治領）の統治 ###
+# 委任統治は1920年から。抵抗運動の記述は wiki に無い［MOD独自］
+647 = { # パラオ
+	start_resistance = yes
+	set_compliance = 45
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+684 = { # カロリン諸島
+	start_resistance = yes
+	set_compliance = 45
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+633 = { # マーシャル諸島
+	start_resistance = yes
+	set_compliance = 45
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+646 = { # マリアナ諸島（サイパン）
+	start_resistance = yes
+	set_compliance = 45
+	set_resistance = 0
+	set_garrison_strength = 1.0
+}
+
+store_core_states_on_game_start = yes
+
+### 外交 ###
+# 朝鮮の独立を保障するが同盟は無い（docs/research/world.md §1.2）
+give_guarantee = KOR
+
+### 技術 ###
+# 空母・海軍航空・対潜・重工業が先行し、無線・精密工作機械が遅れる
+# （economy/manufacturing-1937.md, military/naval-aviation-1935.md, military/navy-strategy.md）
+set_technology = {
+	# 陸軍
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_recon = 1
+	tech_engineers = 1
+	tech_trucks = 1
+	motorised_infantry = 1 # 自動車の年産30万台（1937年）
+	gw_artillery = 1
+	interwar_antiair = 1
+
+	# 工業（重工業・電化は先行。精密工作機械 basic_machine_tools は持たない）
+	basic_train = 1
+	concentrated_industry = 1
+	construction1 = 1
+	fuel_silos = 1
+	fuel_refining = 1 # 大型の近代製油所（economy/resource-strategy.md）
+	synth_oil_experiments = 1
+
+	# 電子（無線・真空管は遅れる。radio は持たない）
+	electronic_mechanical_engineering = 1
+
+	# 陸軍の装甲（NSB）
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+
+	# 海軍（MtG）
+	basic_naval_mines = 1
+	early_ship_hull_light = 1
+	basic_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_ship_hull_cruiser = 1
+	early_ship_hull_heavy = 1
+	basic_ship_hull_heavy = 1
+	early_ship_hull_carrier = 1
+	basic_ship_hull_carrier = 1
+	early_ship_hull_submarine = 1
+	basic_ship_hull_submarine = 1
+	basic_battery = 1
+	basic_light_battery = 1
+	basic_heavy_battery = 1
+	basic_dp_light_battery = 1
+	basic_torpedo = 1 # 長距離雷撃の伝統は無い（improved_ship_torpedo_launcher は持たない）
+	basic_cruiser_armor_scheme = 1
+	basic_heavy_armor_scheme = 1
+	mtg_transport = 1
+	smoke_generator = 1
+	# 対潜（第一次大戦の船団護衛経験）
+	basic_depth_charges = 1
+	improved_depth_charges = 1
+	sonar = 1
+
+	# 航空（BBA）
+	aa_lmg = 1
+	engines_1 = 1
+	engines_2 = 1
+	early_bombs = 1
+	aircraft_construction = 1
+	iw_small_airframe = 1
+	basic_small_airframe = 1
+	iw_medium_airframe = 1
+	basic_medium_airframe = 1 # 海軍の基地航空隊（陸上攻撃機）
+	air_torpedoe_1 = 1
+	bba_early_transport_plane = 1
+}
+IF = {
+	limit = { has_dlc = "La Resistance" }
+	set_technology = { armored_car1 = 1 }
+}
+
+### ドクトリン（1.20 の大ドクトリン） ###
+# 陸軍：英国型の小規模・防勢の陸軍。大戦争の経験は無い
+set_grand_doctrine = grand_battleplan
+set_sub_doctrine = defensive_postures
+add_mastery = {
+	amount = 50
+	sub_doctrine = defensive_postures
+}
+# 海軍：航空主兵論（1936年に日英が正式採用）と通商保護
+set_grand_doctrine = new_base_strike
+set_sub_doctrine = carrier_battlegroups
+add_mastery = {
+	amount = 150
+	sub_doctrine = carrier_battlegroups
+}
+set_sub_doctrine = convoy_escort
+add_mastery = {
+	amount = 150
+	sub_doctrine = convoy_escort
+}
+set_sub_doctrine = submarine_fleet_operations
+add_mastery = {
+	amount = 50
+	sub_doctrine = submarine_fleet_operations
+}
+# 航空：海軍航空の空母打撃
+set_grand_doctrine = new_operational_integrity
+set_sub_doctrine = air_subdoctrine_carrier_strikes
+add_mastery = {
+	amount = 100
+	sub_doctrine = air_subdoctrine_carrier_strikes
+}
+
+add_breakthrough_progress = {
+	specialization = specialization_naval
+	value = 0.8
+}
+add_breakthrough_progress = {
+	specialization = specialization_air
+	value = 0.4
+}
+add_breakthrough_progress = {
+	specialization = specialization_land
+	value = 0.1
+}
+
+### 編制（所持DLC前提：NSB・MtG・BBA） ###
+set_oob = "jmf_JAP_1936_army"
+set_naval_oob = "jmf_JAP_1936_naval"
+set_air_oob = "jmf_JAP_1936_air"
+
+### 政治 ###
+# 衆議院は4年ごとの定期改選で解散は無い。1936年の両院同時改選は第2波のイベントで行う
+set_politics = {
+	ruling_party = democratic
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+# 民主68（政党内閣40年余）・中道20（元老院と領主層）・共産8（日本労農党）・ファシズム4（国家改造論の潮流のみ）
+# docs/research/japan-politics.md §2.3
+set_popularities = {
+	democratic = 68
+	neutrality = 20
+	communism = 8
+	fascism = 4
+}
+
+### 人物 ###
+# 国家指導者（与党を先に）
+recruit_character = JMF_JAP_usami_tsunemasa
+recruit_character = JMF_JAP_mori_motoharu
+recruit_character = JMF_JAP_miura_kenkichi
+recruit_character = JMF_JAP_katsuragi_hayato
+# JMF_JAP_haga_naoyoshi（1936年の政変後の首相）は第2波のイベントで登用する
+
+# 政治顧問
+recruit_character = JMF_JAP_katagiri_yuzo
+recruit_character = JMF_JAP_horie_kiyoomi
+recruit_character = JMF_JAP_murase_toshi
+recruit_character = JMF_JAP_takamizawa_junichi
+recruit_character = JMF_JAP_nabeshima_naonobu
+recruit_character = JMF_JAP_aoyama_tadashige
+
+# 軍の首脳・理論家・高級司令部
+recruit_character = JMF_JAP_toyama_yoshitaka
+recruit_character = JMF_JAP_mikami_tsuneyuki
+recruit_character = JMF_JAP_makabe_hideo
+recruit_character = JMF_JAP_shiraishi_keizo
+recruit_character = JMF_JAP_tobe_akira
+recruit_character = JMF_JAP_kokubu_atsushi
+recruit_character = JMF_JAP_yajima_kanjuro
+recruit_character = JMF_JAP_niimi_yasunari
+recruit_character = JMF_JAP_fuse_kotaro
+recruit_character = JMF_JAP_takanashi_tatsuro
+
+# 陸軍の将官
+recruit_character = JMF_JAP_shibata_shigemitsu
+recruit_character = JMF_JAP_kano_nobunari
+recruit_character = JMF_JAP_yoshioka_hiromichi
+recruit_character = JMF_JAP_tsutsumi_kiyohiko
+recruit_character = JMF_JAP_kubota_saburo
+recruit_character = JMF_JAP_nonomura_ken
+recruit_character = JMF_JAP_tomioka_masatoshi
+recruit_character = JMF_JAP_aoki_fumio
+recruit_character = JMF_JAP_sugiura_soichi
+
+# 海軍の将官
+recruit_character = JMF_JAP_oba_masanori
+recruit_character = JMF_JAP_miyashita_kagemichi
+recruit_character = JMF_JAP_manabe_yoshinao
+recruit_character = JMF_JAP_uno_jiro
+recruit_character = JMF_JAP_chihaya_katsumi
+recruit_character = JMF_JAP_kihara_kohei
+
+# 科学者
+recruit_character = JMF_JAP_sawatari_kenichi
+recruit_character = JMF_JAP_hayase_kazuo
+
+
+#####################################################################
+### 装備の設計（OOB の version_name が参照する。名前はすべて架空） ###
+#####################################################################
+# 艦名・艦型名は docs/names.md、命名規則は docs/decisions.md（日本）
+
+# 汎用装備の設計チーム（バニラのMIOを流用。日本の企業・工廠のMIOの作り替えは第2波）
+create_equipment_variant = {
+	type = infantry_equipment_1
+	design_team = mio:JAP_kokura_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
+	type = support_equipment_1
+	design_team = mio:JAP_nagoya_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
+	type = artillery_equipment_1
+	design_team = mio:JAP_osaka_army_arsenal_artillery_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+
+### 航空機（BBA）。型式名は「昭和の年＋年式」の架空の制式名 ###
+
+# 海軍：艦上戦闘機
+create_equipment_variant = {
+	name = "八年式艦上戦闘機"
+	type = cv_small_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = light_mg_2x
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = empty
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "十年式艦上戦闘機"
+	type = cv_small_plane_airframe_1
+	modules = {
+		fixed_main_weapon_slot = light_mg_2x
+		engine_type_slot = engine_2_1x
+		special_type_slot_1 = empty
+	}
+}
+# 海軍：艦上爆撃機（急降下爆撃）
+create_equipment_variant = {
+	name = "九年式艦上爆撃機"
+	type = cv_small_plane_cas_airframe_0
+	modules = {
+		fixed_main_weapon_slot = bomb_locks
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = dive_brakes_small
+		special_type_slot_2 = lmg_defense_turret
+	}
+}
+# 海軍：艦上攻撃機（雷撃）
+create_equipment_variant = {
+	name = "七年式艦上攻撃機"
+	type = cv_small_plane_naval_bomber_airframe_0
+	modules = {
+		fixed_main_weapon_slot = torpedo_mounting
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = lmg_defense_turret
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "十年式艦上攻撃機"
+	type = cv_small_plane_naval_bomber_airframe_1
+	modules = {
+		fixed_main_weapon_slot = torpedo_mounting
+		fixed_auxiliary_weapon_slot_1 = bomb_locks
+		engine_type_slot = engine_2_1x
+		special_type_slot_1 = lmg_defense_turret
+	}
+}
+# 海軍：基地航空隊の陸上攻撃機（双発、爆弾倉と雷装）
+create_equipment_variant = {
+	name = "九年式陸上攻撃機"
+	type = medium_plane_airframe_1
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+		engine_type_slot = engine_2_2x
+		special_type_slot_1 = lmg_defense_turret
+	}
+}
+# 海軍：水上機・哨戒（単発の雷撃・哨戒機で代用）
+create_equipment_variant = {
+	name = "八年式水上偵察機"
+	type = small_plane_naval_bomber_airframe_0
+	modules = {
+		fixed_main_weapon_slot = torpedo_mounting
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = empty
+	}
+}
+# 陸軍：戦闘機
+create_equipment_variant = {
+	name = "七年式戦闘機"
+	type = small_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = light_mg_2x
+		engine_type_slot = engine_1_1x
+		special_type_slot_1 = empty
+	}
+}
+# 陸軍：軽爆撃機（直協）
+create_equipment_variant = {
+	name = "八年式軽爆撃機"
+	type = small_plane_cas_airframe_0
+	modules = {
+		fixed_main_weapon_slot = small_bomb_bay
+		engine_type_slot = engine_1_2x
+		special_type_slot_1 = lmg_defense_turret
+	}
+}
+# 陸軍：重爆撃機（双発）
+create_equipment_variant = {
+	name = "九年式重爆撃機"
+	type = medium_plane_airframe_0
+	modules = {
+		fixed_main_weapon_slot = medium_bomb_bay
+		engine_type_slot = engine_1_2x
+		special_type_slot_1 = lmg_defense_turret
+	}
+}
+
+### 艦艇（MtG） ###
+# 1937年初めの完成保有艦隊（military/fleets-1937.md）から1936年初めを逆算。
+# 主力艦9（新戦艦4・巡洋戦艦4・旧戦艦1）、空母6（大型2・中型3・旧式練習1。すべて最初から空母として建造）
+
+# 空母
+create_equipment_variant = { # 大型艦隊空母（2.5万トン、30〜32ノット、72機）
+	name = "天鶴型"
+	type = ship_hull_carrier_1
+	name_group = JAP_CV_HISTORICAL
+	design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_deck_slot_1 = ship_deck_space
+		fixed_ship_deck_slot_2 = ship_deck_space
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = carrier_ship_engine_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		front_1_custom_slot = ship_deck_space
+		mid_1_custom_slot = ship_deck_space
+	}
+}
+create_equipment_variant = { # 中型艦隊空母（2万トン、30〜32ノット、60機）
+	name = "蒼鷹型"
+	type = ship_hull_carrier_1
+	name_group = JAP_CV_HISTORICAL
+	design_team = mio:JAP_kawasaki_dockyards_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_deck_slot_1 = ship_deck_space
+		fixed_ship_deck_slot_2 = ship_deck_space
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = carrier_ship_engine_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		front_1_custom_slot = ship_deck_space
+		mid_1_custom_slot = empty
+	}
+}
+create_equipment_variant = { # 旧式練習空母（1万トン、18〜23ノット、24機）
+	name = "若鷲型"
+	type = ship_hull_carrier_1
+	name_group = JAP_CVL_HISTORICAL
+	design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_deck_slot_1 = ship_deck_space
+		fixed_ship_deck_slot_2 = empty
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = carrier_ship_engine_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		front_1_custom_slot = empty
+		mid_1_custom_slot = empty
+	}
+	obsolete = yes
+}
+
+# 主力艦
+create_equipment_variant = { # 比較的新しい戦艦（3.5万トン、23〜25ノット）。防空を重視
+	name = "白山型"
+	type = ship_hull_heavy_1
+	name_group = JAP_BB_HISTORICAL
+	design_team = mio:JAP_kure_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_bb_1
+		front_1_custom_slot = ship_heavy_battery_2
+		mid_1_custom_slot = ship_anti_air_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_heavy_battery_2
+	}
+}
+create_equipment_variant = { # 巡洋戦艦（2.75万トン、27〜30ノット）。空母部隊に随伴できる
+	name = "大山型"
+	type = ship_hull_heavy_1
+	name_group = JAP_BC_HISTORICAL
+	design_team = mio:JAP_kure_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_bc_2
+		front_1_custom_slot = ship_anti_air_1
+		mid_1_custom_slot = ship_secondaries_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_heavy_battery_1
+	}
+}
+create_equipment_variant = { # 旧式戦艦（2万トン、18〜20ノット）。練習・予備
+	name = "比良型"
+	type = ship_hull_heavy_1
+	name_group = JAP_BB_HISTORICAL
+	design_team = mio:JAP_kure_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_heavy_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = heavy_ship_engine_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_bb_1
+		front_1_custom_slot = ship_heavy_battery_1
+		mid_1_custom_slot = ship_secondaries_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = ship_heavy_battery_1
+	}
+	obsolete = yes
+}
+
+# 重巡洋艦（条約型）
+create_equipment_variant = {
+	name = "乗鞍型"
+	type = ship_hull_cruiser_2
+	name_group = JAP_CA_HISTORICAL
+	design_team = mio:JAP_kure_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_2
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		front_1_custom_slot = ship_medium_battery_2
+		mid_1_custom_slot = ship_anti_air_1
+		mid_2_custom_slot = ship_airplane_launcher_1
+		rear_1_custom_slot = ship_medium_battery_2
+	}
+}
+create_equipment_variant = {
+	name = "八甲田型"
+	type = ship_hull_cruiser_2
+	name_group = JAP_CA_HISTORICAL
+	design_team = mio:JAP_kure_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		front_1_custom_slot = ship_medium_battery_1
+		mid_1_custom_slot = ship_airplane_launcher_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = ship_medium_battery_1
+	}
+	obsolete = yes
+}
+
+# 軽巡洋艦（艦隊防空と通商保護へ転換中）
+create_equipment_variant = { # 防空巡洋艦（1930年代の新造）
+	name = "石狩型"
+	type = ship_hull_cruiser_2
+	name_group = JAP_CL_HISTORICAL
+	design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = dp_light_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		front_1_custom_slot = dp_light_battery_1
+		mid_1_custom_slot = ship_anti_air_1
+		mid_2_custom_slot = ship_anti_air_1
+		rear_1_custom_slot = dp_light_battery_1
+	}
+}
+create_equipment_variant = { # 通商保護巡洋艦（1920年代）
+	name = "遠賀型"
+	type = ship_hull_cruiser_1
+	name_group = JAP_CL_HISTORICAL
+	design_team = mio:JAP_sasebo_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = ship_sonar_1
+		fixed_ship_engine_slot = cruiser_ship_engine_2
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		mid_1_custom_slot = ship_airplane_launcher_1
+		mid_2_custom_slot = ship_anti_air_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+}
+create_equipment_variant = { # 旧式軽巡洋艦（第一次大戦期）
+	name = "吉井型"
+	type = ship_hull_cruiser_1
+	name_group = JAP_CL_HISTORICAL
+	design_team = mio:JAP_maizuru_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		mid_1_custom_slot = ship_light_medium_battery_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = ship_mine_layer_1
+	}
+	obsolete = yes
+}
+
+# 駆逐艦：艦隊随伴用の高速大型駆逐艦と長距離護衛用の安価な艦艇を分けて整備
+# （military/navy-strategy.md）
+create_equipment_variant = { # 新型艦隊駆逐艦
+	name = "室戸型"
+	type = ship_hull_light_2
+	name_group = JAP_DD_HISTORICAL
+	design_team = mio:JAP_maizuru_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_2
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = ship_sonar_1
+		fixed_ship_engine_slot = light_ship_engine_2
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = ship_torpedo_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+}
+create_equipment_variant = { # 旧式艦隊駆逐艦
+	name = "甲型駆逐艦"
+	type = ship_hull_light_1
+	name_group = JAP_DD_HISTORICAL
+	design_team = mio:JAP_maizuru_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_2
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = ship_depth_charge_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+	obsolete = yes
+}
+create_equipment_variant = { # 護衛駆逐艦（対潜重視）
+	name = "乙型護衛駆逐艦"
+	type = ship_hull_light_1
+	name_group = JAP_DE_HISTORICAL
+	design_team = mio:JAP_maizuru_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_sonar_1
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = empty
+		mid_1_custom_slot = ship_depth_charge_1
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+}
+create_equipment_variant = { # 小型護衛艦（約830トン）
+	name = "丙型海防艦"
+	type = ship_hull_light_1
+	name_group = JMF_JAP_KAIBOKAN
+	design_team = mio:JAP_maizuru_naval_arsenal_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_sonar_1
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = empty
+		mid_1_custom_slot = empty
+		rear_1_custom_slot = ship_depth_charge_1
+	}
+}
+
+# 潜水艦（偵察と敵艦隊の拘束）
+create_equipment_variant = {
+	name = "大型潜水艦"
+	type = ship_hull_submarine_2
+	name_group = JAP_SS_HISTORICAL
+	design_team = mio:JAP_mitsubishi_kobe_shipyard_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = ship_torpedo_sub_1
+	}
+}
+create_equipment_variant = {
+	name = "中型潜水艦"
+	type = ship_hull_submarine_1
+	name_group = JAP_SS_HISTORICAL
+	design_team = mio:JAP_mitsubishi_kobe_shipyard_organization
+	parent_version = 0
+	modules = {
+		fixed_ship_torpedo_slot = ship_torpedo_sub_1
+		fixed_ship_engine_slot = sub_ship_engine_1
+		rear_1_custom_slot = empty
+	}
+}

@@ -1,0 +1,22 @@
+# JMF: vanilla history/states/760-Dabancheng.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 760
+	name = "STATE_760"
+	manpower = 700000
+	state_category = rural
+	history = {
+		owner = SIK
+		add_core_of = SIK
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+		}
+		victory_points = { 4704 2 }
+	}
+	local_supplies = 0.0
+	buildings_max_level_factor = 1.000
+	provinces = { 1838 4704 4843 7732 10839 12524 12598 12671 }
+}

@@ -1,0 +1,26 @@
+﻿l_japanese:
+ # バニラの既存キーの上書き（担当A：japan-setup）
+
+ ### 国名（立憲帝国。共産主義のみ別名） ###
+ JAP_democratic: "大日本帝国"
+ JAP_democratic_DEF: "大日本帝国"
+ JAP_neutrality: "大日本帝国"
+ JAP_neutrality_DEF: "大日本帝国"
+ JAP_fascism: "大日本帝国"
+ JAP_fascism_DEF: "大日本帝国"
+
+ ### 党名（wiki/politics/political-parties.md。名称は仮称） ###
+ JAP_democratic_party: "国民進歩党"
+ JAP_democratic_party_long: "国民進歩党（進歩・民権連立）"
+ JAP_neutrality_party: "元老院"
+ JAP_neutrality_party_long: "元老院の領主・華族会派"
+ JAP_communism_party: "日本労農党"
+ JAP_communism_party_long: "日本労農党"
+ JAP_fascism_party: "国家改造派"
+ JAP_fascism_party_long: "国家改造論の青年団体"
+
+ ### 地名（首都は京都、江戸は徳川宗家領の首府：wiki/regions/kyoto-edo.md） ###
+ VICTORY_POINTS_1182: "江戸"
+ STATE_526: "琉球"
+ STATE_645: "小笠原諸島"
+

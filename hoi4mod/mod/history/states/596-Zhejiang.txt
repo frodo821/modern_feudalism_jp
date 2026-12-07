@@ -1,0 +1,38 @@
+# JMF: vanilla history/states/596-Zhejiang.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 596
+	name = "STATE_596"
+	manpower = 21230700
+	state_category = town
+	history = {
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 9974 1 }
+		victory_points = { 7191 1 }
+		victory_points = { 1055 1 }
+		victory_points = { 7174 1 }
+		buildings = {
+			infrastructure = 2
+			air_base = 1
+			7191 = {
+				naval_base = 1
+				coastal_bunker = 1
+				bunker = 1
+			}
+			9974 = {
+				naval_base = 3
+				coastal_bunker = 1
+				bunker = 1
+			}
+			1055 = {
+				naval_base = 3
+				coastal_bunker = 1
+				bunker = 1
+			}
+		}
+	}
+	provinces = { 1055 1096 1168 1195 4013 4042 4099 7058 7086 7146 7174 7191 9944 9972 9974 10014 10058 10086 10101 11920 11947 11991 12059 }
+	local_supplies = 0.0
+}

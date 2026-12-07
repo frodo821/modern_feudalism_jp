@@ -1,0 +1,848 @@
+# JMF: 欧州の分岐イベント（担当 C: europe-usa、名前空間 jmf_europe）
+# 典拠: wiki/history/1938-1940-european-war.md, wiki/events/europe-1937-1939.md,
+#       wiki/events/franco-german-war-1939.md, wiki/events/western-campaign-1940.md, wiki/events/winter-war.md,
+#       wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/events/second-italo-ethiopian-war.md
+# 日付つきのイベントは common/on_actions/jmf_on_actions_europe_usa.txt の on_startup から days 指定で予約する
+# （HoI4 の暦は閏日がないので、1936-01-01 からの日数は 365日/年で数える）。
+
+add_namespace = jmf_europe
+
+############################################################
+# 日英同盟（英国側）
+############################################################
+
+# 1937-01-22 日英同盟条約の署名（第2波が日本側で先に署名させた場合は何もしない）
+country_event = {
+	id = jmf_europe.1
+	title = jmf_europe.1.t
+	desc = jmf_europe.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		NOT = { has_global_flag = JMF_AJ_treaty_signed }
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		country_exists = JAP
+	}
+
+	option = {
+		name = jmf_europe.1.a
+		JMF_sign_anglo_japanese_alliance = yes
+	}
+}
+
+# 1937-04-01 日英同盟条約の発効
+country_event = {
+	id = jmf_europe.2
+	title = jmf_europe.2.t
+	desc = jmf_europe.2.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		JMF_AJ_alliance_can_form = yes
+	}
+
+	option = {
+		name = jmf_europe.2.a
+		JMF_form_anglo_japanese_alliance = yes
+	}
+}
+
+# 1937-09-15 豪州の条約加入 / 1937-10-20 NZの条約加入（第1・2条、太平洋・インド洋）
+country_event = {
+	id = jmf_europe.3
+	title = jmf_europe.3.t
+	desc = jmf_europe.3.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			original_tag = AST
+			original_tag = NZL
+		}
+		JMF_AJ_alliance_active = yes
+		NOT = { has_country_flag = JMF_AJ_treaty_party }
+	}
+
+	option = {
+		name = jmf_europe.3.a
+		JMF_anglo_japanese_alliance_accede = yes
+	}
+}
+
+############################################################
+# 1939年: 英国の警告とフランスの単独参戦
+############################################################
+
+# 1939-03-31 英国はポーランドに保障を与えず、ベルギー・オランダへの侵攻を参戦条件として警告する
+country_event = {
+	id = jmf_europe.5
+	title = jmf_europe.5.t
+	desc = jmf_europe.5.d
+	picture = GFX_report_event_chamberlain_announce
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		has_government = democratic
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.5.a
+		if = {
+			limit = {
+				country_exists = BEL
+				NOT = { has_guaranteed = BEL }
+				BEL = { NOT = { is_in_faction_with = GER } }
+			}
+			give_guarantee = BEL
+		}
+		if = {
+			limit = {
+				country_exists = HOL
+				NOT = { has_guaranteed = HOL }
+				HOL = { NOT = { is_in_faction_with = GER } }
+			}
+			give_guarantee = HOL
+		}
+		if = {
+			limit = { has_guaranteed = POL }
+			diplomatic_relation = { country = POL relation = guarantee active = no }
+		}
+		news_event = { id = jmf_news.8 hours = 6 }
+	}
+}
+
+# ドイツのポーランド侵攻の2日後: フランスは対ポーランド義務を履行して単独で対独宣戦する
+country_event = {
+	id = jmf_europe.6
+	title = jmf_europe.6.t
+	desc = jmf_europe.6.d
+	picture = GFX_report_event_french_tanks
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = FRA
+		NOT = { has_war_with = GER }
+		is_subject = no
+		NOT = { is_in_faction_with = GER }
+		POL = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.6.a
+		ai_chance = { base = 100 }
+		JMF_FRA_enter_war_for_poland = yes
+	}
+
+	# 仮定ルート（プレイヤー向け）。AI は選ばない
+	option = {
+		name = jmf_europe.6.b
+		ai_chance = { base = 0 }
+		add_political_power = -100
+		add_stability = -0.10
+		POL = { add_opinion_modifier = { target = FRA modifier = western_betrayal } }
+		set_global_flag = JMF_FRA_abandoned_poland
+	}
+}
+
+# 1939-09-20 予備: ドイツ（AI）がまだポーランドを攻めていなければ侵攻させる
+country_event = {
+	id = jmf_europe.7
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		is_ai = yes
+		has_government = fascism
+		country_exists = POL
+		NOT = { has_war_with = POL }
+		NOT = { is_in_faction_with = POL }
+		85 = { is_owned_by = POL }
+		has_completed_focus = GER_fate_of_czechoslovakia
+	}
+
+	option = {
+		name = jmf_europe.7.a
+		declare_war_on = { target = POL type = annex_everything }
+	}
+}
+
+############################################################
+# 冬戦争
+############################################################
+
+# 1939-11-30 ソ連のフィンランド侵攻
+country_event = {
+	id = jmf_europe.8
+	title = jmf_europe.8.t
+	desc = jmf_europe.8.d
+	picture = GFX_report_event_soviet_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_government = communism
+		country_exists = FIN
+		NOT = { has_war_with = FIN }
+		FIN = {
+			is_subject = no
+			NOT = { is_in_faction = yes }
+		}
+	}
+
+	option = {
+		name = jmf_europe.8.a
+		ai_chance = { base = 100 }
+		set_global_flag = JMF_winter_war_started
+		declare_war_on = { target = FIN type = annex_everything }
+		add_ideas = JMF_SOV_winter_war_friction
+		FIN = { add_ideas = JMF_FIN_winter_war_resistance }
+		news_event = { id = jmf_news.10 hours = 6 }
+	}
+
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.8.b
+		ai_chance = { base = 0 }
+		set_global_flag = JMF_winter_war_avoided
+	}
+}
+
+# 1940-08-15 ペツァモ（リーナハマリ）がソ連軍の占領下に入る
+country_event = {
+	id = jmf_europe.9
+	title = jmf_europe.9.t
+	desc = jmf_europe.9.d
+	picture = GFX_report_event_soviet_soldiers_tank
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_global_flag = JMF_winter_war_started
+		NOT = { has_global_flag = JMF_winter_war_peace }
+	}
+
+	option = {
+		name = jmf_europe.9.a
+		set_global_flag = JMF_petsamo_occupied	# 観戦試験2回目: 既にソ連が占領していても連鎖を追えるよう、フラグは必ず立てる
+		if = {
+			limit = {
+				has_war_with = FIN
+				NOT = { has_global_flag = JMF_winter_war_ceasefire }
+				722 = {
+					is_owned_by = FIN
+					is_controlled_by = FIN
+				}
+			}
+			722 = { set_state_controller_to = SOV }
+		}
+	}
+}
+
+# 1940-11-20 ソ連・フィンランドの14日間の暫定停戦
+country_event = {
+	id = jmf_europe.23
+	title = jmf_europe.23.t
+	desc = jmf_europe.23.d
+	picture = GFX_report_event_soviet_finnish_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_war_with = FIN
+		FIN = { has_capitulated = no }
+	}
+
+	option = {
+		name = jmf_europe.23.a
+		ai_chance = { base = 100 }
+		set_global_flag = JMF_winter_war_ceasefire
+		news_event = { id = jmf_news.16 hours = 6 }
+	}
+
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.23.b
+		ai_chance = { base = 0 }
+		set_global_flag = JMF_winter_war_ceasefire_refused
+	}
+}
+
+# 1940-12-04 暫定停戦を12月18日まで切れ目なく延長
+country_event = {
+	id = jmf_europe.24
+	title = jmf_europe.24.t
+	desc = jmf_europe.24.d
+	picture = GFX_report_event_soviet_finnish_pact
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_war_with = FIN
+		has_global_flag = JMF_winter_war_ceasefire
+	}
+
+	option = {
+		name = jmf_europe.24.a
+		news_event = { id = jmf_news.17 hours = 6 }
+	}
+}
+
+# 1940-12-19 講和［MOD独自: wiki は1940-12-04までで、条約は未署名］
+# 12月4日時点の共通交渉基準（ヴィープリはフィンランドに残り、ペツァモは返還）を白紙講和で近似する
+country_event = {
+	id = jmf_europe.25
+	title = jmf_europe.25.t
+	desc = jmf_europe.25.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_war_with = FIN
+		has_global_flag = JMF_winter_war_ceasefire
+	}
+
+	option = {
+		name = jmf_europe.25.a
+		ai_chance = { base = 90 }
+		set_global_flag = JMF_winter_war_peace
+		white_peace = FIN
+	}
+
+	option = {
+		name = jmf_europe.25.b
+		ai_chance = { base = 10 }
+		clr_global_flag = JMF_winter_war_ceasefire
+		set_global_flag = JMF_winter_war_resumed
+	}
+}
+
+############################################################
+# 1940年: 独仏予備交渉と西方攻勢
+############################################################
+
+# 1940-05-15 ドイツの対仏停戦打診
+country_event = {
+	id = jmf_europe.10
+	title = jmf_europe.10.t
+	desc = jmf_europe.10.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = FRA
+		has_war_with = GER
+		has_capitulated = no
+		JMF_before_western_offensive = yes
+	}
+
+	option = {
+		name = jmf_europe.10.a
+		ai_chance = { base = 100 }
+		set_global_flag = JMF_FRA_GER_preliminary_talks
+		country_event = { id = jmf_europe.11 days = 28 }
+	}
+
+	option = {
+		name = jmf_europe.10.b
+		ai_chance = { base = 0 }
+		add_war_support = 0.05
+		GER = { country_event = { id = jmf_europe.12 days = 41 } }
+	}
+}
+
+# 1940-06-12 予備交渉の決裂（ポーランド問題と60日間休戦案）
+country_event = {
+	id = jmf_europe.11
+	title = jmf_europe.11.t
+	desc = jmf_europe.11.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = FRA
+		has_war_with = GER
+	}
+
+	option = {
+		name = jmf_europe.11.a
+		set_global_flag = JMF_FRA_GER_talks_failed
+		add_war_support = 0.05
+		news_event = { id = jmf_news.11 hours = 6 }
+		GER = { country_event = { id = jmf_europe.12 days = 13 } }
+	}
+}
+
+# 1940-06-25 ドイツが英国参戦の危険を承知で西方攻勢の最終準備を承認（主攻はベルギー中部）
+country_event = {
+	id = jmf_europe.12
+	title = jmf_europe.12.t
+	desc = jmf_europe.12.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_war_with = FRA
+		JMF_before_western_offensive = yes
+	}
+
+	option = {
+		name = jmf_europe.12.a
+		set_global_flag = JMF_GER_western_offensive_approved
+		add_war_support = 0.05
+	}
+}
+
+# 1940-09-10 ドイツのベルギー侵攻（オランダ・ルクセンブルクには侵攻しない）
+country_event = {
+	id = jmf_europe.13
+	title = jmf_europe.13.t
+	desc = jmf_europe.13.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_government = fascism
+		JMF_before_western_offensive = yes
+		country_exists = BEL
+		NOT = { has_war_with = BEL }
+	}
+
+	option = {
+		name = jmf_europe.13.a
+		ai_chance = { base = 100 }
+		JMF_GER_invade_belgium = yes
+	}
+
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.13.b
+		ai_chance = { base = 0 }
+		set_global_flag = JMF_GER_western_offensive_postponed
+	}
+}
+
+# ドイツのベルギー・オランダ侵攻の翌日: 英国の対独宣戦（既定 1940-09-11）
+country_event = {
+	id = jmf_europe.14
+	title = jmf_europe.14.t
+	desc = jmf_europe.14.d
+	picture = GFX_report_event_chamberlain_announce
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		NOT = { has_global_flag = JMF_UK_at_war_with_GER }	# 観戦試験1回目: 交戦中でも後続処理を行うため、交戦の有無ではなくフラグで判定
+		NOT = { is_in_faction_with = GER }
+		is_subject = no
+	}
+
+	option = {
+		name = jmf_europe.14.a
+		ai_chance = { base = 100 }
+		JMF_UK_declare_war_on_germany = yes
+	}
+
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.14.b
+		ai_chance = { base = 0 }
+		set_global_flag = JMF_UK_declined_war
+		add_stability = -0.10
+		FRA = { add_opinion_modifier = { target = ENG modifier = western_betrayal } }
+		BEL = { add_opinion_modifier = { target = ENG modifier = western_betrayal } }
+	}
+}
+
+# 自治領の参戦: 豪州（英国参戦の翌日、既定 09-12）
+country_event = {
+	id = jmf_europe.15
+	title = jmf_europe.15.t
+	desc = jmf_europe.15.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = AST
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.15.a
+		ai_chance = { base = 100 }
+		JMF_dominion_enter_war_with_germany = yes
+	}
+	option = {
+		name = jmf_europe.15.b
+		ai_chance = { base = 0 }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = western_betrayal } }
+	}
+}
+
+# 自治領の参戦: カナダ（既定 09-18）
+country_event = {
+	id = jmf_europe.16
+	title = jmf_europe.16.t
+	desc = jmf_europe.16.d
+	picture = GFX_report_event_british_inspect_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = CAN
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.16.a
+		ai_chance = { base = 100 }
+		JMF_dominion_enter_war_with_germany = yes
+	}
+	option = {
+		name = jmf_europe.16.b
+		ai_chance = { base = 0 }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = western_betrayal } }
+	}
+}
+
+# 自治領の参戦: 南アフリカ（既定 09-20）
+country_event = {
+	id = jmf_europe.17
+	title = jmf_europe.17.t
+	desc = jmf_europe.17.d
+	picture = GFX_report_event_british_inspect_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = SAF
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.17.a
+		ai_chance = { base = 100 }
+		JMF_dominion_enter_war_with_germany = yes
+	}
+	option = {
+		name = jmf_europe.17.b
+		ai_chance = { base = 0 }
+		ENG = { add_opinion_modifier = { target = ROOT modifier = western_betrayal } }
+	}
+}
+
+# NZは英国の圧力を退けて非交戦にとどまる（既定 09-13）
+country_event = {
+	id = jmf_europe.18
+	title = jmf_europe.18.t
+	desc = jmf_europe.18.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = NZL
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_europe.18.a
+		ai_chance = { base = 100 }
+		set_country_flag = JMF_NZL_non_belligerent
+		ENG = { add_opinion_modifier = { target = ROOT modifier = western_betrayal } }
+	}
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.18.b
+		ai_chance = { base = 0 }
+		JMF_dominion_enter_war_with_germany = yes
+	}
+}
+
+# ベルギー侵攻の2日後: フランスがベルギー中部への前進を決める
+country_event = {
+	id = jmf_europe.19
+	title = jmf_europe.19.t
+	desc = jmf_europe.19.d
+	picture = GFX_report_event_french_tanks
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = FRA
+		has_war_with = GER
+		BEL = { has_war_with = GER has_capitulated = no }
+	}
+
+	option = {
+		name = jmf_europe.19.a
+		add_to_war = { targeted_alliance = BEL enemy = GER hostility_reason = guarantee }
+		BEL = { give_military_access = FRA }
+	}
+}
+
+# 1940-11-23 第一次ミューズ渡河の失敗
+country_event = {
+	id = jmf_europe.20
+	title = jmf_europe.20.t
+	desc = jmf_europe.20.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_global_flag = JMF_GER_western_offensive_launched
+		OR = {
+			has_war_with = FRA
+			has_war_with = BEL
+		}
+		FRA = { has_capitulated = no }
+	}
+
+	option = {
+		name = jmf_europe.20.a
+		set_global_flag = JMF_meuse_crossing_1_failed
+		add_ideas = JMF_GER_meuse_setback
+		add_war_support = -0.03
+	}
+}
+
+# 1940-11-30 第二次ミューズ渡河の失敗。橋頭堡は得られない
+country_event = {
+	id = jmf_europe.21
+	title = jmf_europe.21.t
+	desc = jmf_europe.21.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_global_flag = JMF_GER_western_offensive_launched
+		OR = {
+			has_war_with = FRA
+			has_war_with = BEL
+		}
+		FRA = { has_capitulated = no }
+	}
+
+	option = {
+		name = jmf_europe.21.a
+		set_global_flag = JMF_meuse_crossing_2_failed
+		if = {
+			limit = { NOT = { has_idea = JMF_GER_meuse_setback } }
+			add_ideas = JMF_GER_meuse_setback
+		}
+		add_war_support = -0.03
+	}
+}
+
+# 1940-12-01 ドイツが大規模攻勢を停止し冬季防御に移る
+country_event = {
+	id = jmf_europe.22
+	title = jmf_europe.22.t
+	desc = jmf_europe.22.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		has_global_flag = JMF_GER_western_offensive_launched
+		OR = {
+			has_war_with = FRA
+			has_war_with = BEL
+		}
+	}
+
+	option = {
+		name = jmf_europe.22.a
+		ai_chance = { base = 100 }
+		set_global_flag = JMF_GER_winter_defence
+		add_ideas = JMF_GER_winter_defence
+		news_event = { id = jmf_news.18 hours = 6 }
+	}
+
+	# 仮定ルート（プレイヤー向け）
+	option = {
+		name = jmf_europe.22.b
+		ai_chance = { base = 0 }
+		add_war_support = -0.05
+		add_stability = -0.05
+	}
+}
+
+############################################################
+# イタリア・ドイツの対外関係
+############################################################
+
+# 英国はイタリアのエチオピア併合を承認しない（日本も承認しない）
+country_event = {
+	id = jmf_europe.26
+	title = jmf_europe.26.t
+	desc = jmf_europe.26.d
+	picture = GFX_report_event_journalists_speech
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+		country_exists = ITA
+		OR = {
+			NOT = { country_exists = ETH }
+			ETH = { has_capitulated = yes }
+		}
+	}
+
+	mean_time_to_happen = { days = 3 }
+
+	option = {
+		name = jmf_europe.26.a
+		add_opinion_modifier = { target = ITA modifier = JMF_ethiopia_non_recognition }
+		if = {
+			limit = { country_exists = JAP }
+			JAP = { add_opinion_modifier = { target = ITA modifier = JMF_ethiopia_non_recognition } }
+		}
+		news_event = { id = jmf_news.3 hours = 6 }
+	}
+}
+
+# 1938-06-01 ドイツは中華民国（広州）への軍事顧問団を引き揚げず、支援を強める
+country_event = {
+	id = jmf_europe.27
+	title = jmf_europe.27.t
+	desc = jmf_europe.27.d
+	picture = GFX_report_event_hitler_china
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		country_exists = ROC
+		NOT = { has_war_with = ROC }
+	}
+
+	option = {
+		name = jmf_europe.27.a
+		set_global_flag = JMF_GER_advisers_in_ROC_strengthened
+		add_opinion_modifier = { target = ROC modifier = JMF_supports_roc }
+		reverse_add_opinion_modifier = { target = ROC modifier = JMF_supports_roc }
+		if = {
+			limit = { country_exists = JAP }
+			JAP = { add_opinion_modifier = { target = GER modifier = JMF_china_rivalry } }
+		}
+	}
+}
+
+############################################################
+# 海軍軍縮条約の崩壊（世界全体の処理。英国に置く）
+############################################################
+
+# 1936-03-25 第二次ロンドン海軍軍縮会議の全面決裂［日付はMOD独自。wiki は「1936年春」］
+country_event = {
+	id = jmf_europe.28
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = { tag = ENG }
+
+	option = {
+		name = jmf_europe.28.a
+		set_global_flag = JMF_second_london_conference_failed
+		clr_global_flag = MTG_second_london_conference
+		news_event = { id = jmf_news.1 hours = 6 }
+	}
+}
+
+# 1937-01-01 海軍軍縮条約の失効（1936-12-31 限り）
+country_event = {
+	id = jmf_europe.29
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = { tag = ENG }
+
+	option = {
+		name = jmf_europe.29.a
+		set_global_flag = JMF_naval_treaties_expired
+		every_country = {
+			limit = { has_naval_treaty_trigger = yes }
+			remove_naval_treaty_effect = yes
+		}
+		news_event = { id = jmf_news.2 hours = 6 }
+	}
+}
+
+############################################################
+# 安全弁［MOD独自］（観戦試験1回目の修正）
+############################################################
+
+# フランスの降伏進行度が30%を超えた（1941-04-01まで）: ドイツの45日間の作戦休止
+country_event = {
+	id = jmf_europe.40
+	title = jmf_europe.40.t
+	desc = jmf_europe.40.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+
+	trigger = {
+		tag = GER
+		has_war_with = FRA
+		NOT = { has_global_flag = JMF_GER_operational_pause }
+	}
+
+	option = {
+		name = jmf_europe.40.a
+		set_global_flag = { flag = JMF_GER_operational_pause value = 1 days = 45 }
+		add_timed_idea = { idea = JMF_GER_operational_pause days = 45 }
+	}
+}
+
+# フィンランドの降伏進行度が20%を超えた（暫定停戦まで）: ソ連の45日間の作戦休止
+country_event = {
+	id = jmf_europe.41
+	title = jmf_europe.41.t
+	desc = jmf_europe.41.d
+	picture = GFX_report_event_soviet_soldiers
+	is_triggered_only = yes
+
+	trigger = {
+		tag = SOV
+		has_war_with = FIN
+		NOT = { has_global_flag = JMF_SOV_operational_pause }
+	}
+
+	option = {
+		name = jmf_europe.41.a
+		set_global_flag = { flag = JMF_SOV_operational_pause value = 1 days = 45 }
+		add_timed_idea = { idea = JMF_SOV_operational_pause days = 45 }
+	}
+}

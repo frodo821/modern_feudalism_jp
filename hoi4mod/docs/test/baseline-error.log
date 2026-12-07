@@ -1,0 +1,11 @@
+[17:14:24][no_game_date]: Error: "Unexpected token: skip_account_link, near line: 80" in file: "settings.txt" near line: 80
+[17:14:27][no_game_date]: Invalid supported_version in  file: mod/ugc_3382293355.mod line: 8
+[17:15:14][no_game_date]: Failed to find entity "ITA_mechanized_vehicle_1_entity" for attachment in vehicle
+[17:15:16][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_aa_chassis
+[17:15:16][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_chassis
+[17:15:16][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_destroyer_chassis
+[17:15:16][no_game_date]: Entity referenced in equipment graphic database does not exist: "GER_super_heavy_armor_entity", associated with GER super_heavy_tank_artillery_chassis
+[17:15:16][no_game_date]: Entity referenced in equipment graphic database does not exist: "SOV_super_heavy_armor_entity", associated with SOV super_heavy_tank_chassis
+[17:15:30][1936.01.01.12]: Invalid effect 'IRQ_kamil_shabib' in history/countries/IRQ - Iraq.txt line : 116
+[17:15:30][1936.01.01.12]: Error: "Unknown effect-type: IRQ_kamil_shabib, near line: 116" in file: "history/countries/IRQ - Iraq.txt" near line: 127
+[17:15:31][1936.01.01.12]: 'history/countries/GER - Germany.txt:1547: create_equipment_variant': 'Hs 123' - Invalid icon 'GFX_GER_cv_fighter1_medium'.

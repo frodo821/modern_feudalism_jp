@@ -1,0 +1,49 @@
+﻿# JMF: 黒竜江（在地の軍人の政権。親露派ではない）。典拠：wiki/diplomacy/chinese-warlords.md（n7）。指導者は MOD で馬占山とした
+capital = 714
+
+set_variable = { CHI_warlord_army_political_power_gain = 0 }
+set_variable = { CHI_warlord_army_army_core_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_core_defence_factor = 0 }
+set_variable = { CHI_warlord_army_production_speed_buildings_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_defence_factor = 0 }
+set_variable = { CHI_warlord_army_special_forces_cap = 0 }
+set_variable = { CHI_warlord_army_special_forces_out_of_supply_factor = 0 }
+set_variable = { warlord_faction_influence_war_score_factor = 0 }
+set_variable = { warlord_faction_influence_contribution_factor = 0 }
+
+set_oob = "jmf_HLJ_1936"
+
+set_stability = 0.45
+set_war_support = 0.3
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+}
+set_grand_doctrine = mass_assault
+set_convoys = 5
+
+add_ideas = {
+	PRC_government_corruption
+	CHI_ineffective_bureaucracy_warlord
+	CHI_warlord_state_idea
+}
+
+714 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+761 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 85
+	fascism = 5
+	democratic = 5
+	communism = 5
+}
+
+recruit_character = JMF_HLJ_ma_zhanshan

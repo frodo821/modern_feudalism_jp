@@ -1,0 +1,98 @@
+﻿# JMF: 日本の対外・軍事の世界向けニュース（担当 2b-external、名前空間 jmf_news の 100〜149）
+# C（欧米）は jmf_news.1〜19 を events/jmf_news.txt で使う。同盟の署名（jmf_news.5）・発効（jmf_news.6）のニュースは C の効果が出すので、ここには置かない。
+# 典拠: 各イベントの発火元（events/jmf_japan_foreign.txt, common/national_focus/jmf_japan_external_shared.txt,
+#       common/decisions/jmf_japan_external.txt）
+
+add_namespace = jmf_news
+
+# 1936-11-20 日英同盟条約案の仮調印
+news_event = {
+	id = jmf_news.100
+	title = jmf_news.100.t
+	desc = jmf_news.100.d
+	picture = GFX_news_event_generic_sign_treaty2
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.100.a
+	}
+}
+
+# 1940-03 日本の対フィンランド援助の到着
+news_event = {
+	id = jmf_news.101
+	title = jmf_news.101.t
+	desc = jmf_news.101.d
+	picture = GFX_news_event_FIN_heimosodat_volunteers
+	is_triggered_only = yes
+
+	option = {
+		name = jmf_news.101.a
+	}
+}
+
+# 1940-09-26 日本の対独宣戦
+news_event = {
+	id = jmf_news.102
+	title = jmf_news.102.t
+	desc = jmf_news.102.d
+	picture = GFX_news_event_japanese_army_parade
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.102.a
+		trigger = { NOT = { tag = JAP } NOT = { tag = GER } }
+	}
+	option = {
+		name = jmf_news.102.b
+		trigger = { tag = JAP }
+	}
+	option = {
+		name = jmf_news.102.c
+		trigger = { tag = GER }
+	}
+}
+
+# ［仮定ルート］日本、日英同盟を結ばず独自の海洋路線へ
+news_event = {
+	id = jmf_news.103
+	title = jmf_news.103.t
+	desc = jmf_news.103.d
+	picture = GFX_news_event_generic_naval_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.103.a
+	}
+}
+
+# ［仮定ルート］日米の太平洋の現状維持協定
+news_event = {
+	id = jmf_news.104
+	title = jmf_news.104.t
+	desc = jmf_news.104.d
+	picture = GFX_news_event_generic_usa_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.104.a
+	}
+}
+
+# 日英の限定海軍示威の実施
+news_event = {
+	id = jmf_news.105
+	title = jmf_news.105.t
+	desc = jmf_news.105.d
+	picture = GFX_news_event_ast_navy
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.105.a
+	}
+}

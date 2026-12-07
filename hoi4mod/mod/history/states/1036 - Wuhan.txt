@@ -1,0 +1,24 @@
+# JMF: vanilla history/states/1036 - Wuhan.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1036
+	name = "STATE_1036"
+	history = {
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+			industrial_complex = 1
+			air_base = 1
+		}
+		victory_points = { 4619 10 }
+		victory_points = { 12467 1 }
+	}
+	provinces = { 4619 7167 12467 }
+	manpower = 5108320
+	buildings_max_level_factor = 1.000
+	state_category = city
+	local_supplies = 2.0
+}

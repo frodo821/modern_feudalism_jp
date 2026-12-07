@@ -1,0 +1,244 @@
+# JMF: 日本の内政のディシジョン（担当 2a: japan-domestic）
+# 典拠（wiki/ からの相対パス）：institutions/danjodai.md, institutions/lordship-surrender.md,
+#   economy/fief-finance-1937.md, economy/lord-financial-spheres.md, concepts/yorioya-yoriko.md,
+#   economy/minor-lords.md, politics/genroin-clubs.md, politics/cabinet-1936.md, regions/hokkaido.md, economy/energy-1937.md
+# 値は［MOD独自］。AI は主線（勢力均衡をやや領国寄りに保つ）に寄せる
+
+#####################################################################
+# 領主権と勢力均衡
+#####################################################################
+JMF_JAP_lordship_decisions = {
+
+	# 弾正台の監察：領主家の家臣と領主本人を監察し、刑部省か領主権裁定院へ送る
+	JMF_JAP_dec_danjodai_audit = {
+		icon = GFX_decision_generic_police_action
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 90
+		available = { has_power_balance = { id = JMF_JAP_bop } }
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = -0.04 tooltip_side = JMF_JAP_bop_imperial }
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value < 0.1 } }
+		}
+	}
+
+	# 財政調整交付金の特定交付金：開発の遅れた領国に交通・電力の投資を回す
+	JMF_JAP_dec_equalization_allotment = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 120
+		available = {
+			has_power_balance = { id = JMF_JAP_bop }
+			any_owned_state = {
+				JMF_JAP_is_home_state = yes
+				infrastructure < 5
+			}
+		}
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = -0.03 tooltip_side = JMF_JAP_bop_imperial }
+			random_owned_controlled_state = {
+				limit = {
+					JMF_JAP_is_home_state = yes
+					infrastructure < 5
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value < 0.1 } }
+		}
+	}
+
+	# 寄親圏の投資：寄親の大領主が寄子の領国に工場を建てる
+	JMF_JAP_dec_yorioya_investment = {
+		icon = GFX_decision_generic_factory
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_completed_focus = JMF_JAP_lord_financial_spheres }
+		available = { has_power_balance = { id = JMF_JAP_bop } }
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = 0.05 tooltip_side = JMF_JAP_bop_fief }
+			JMF_JAP_build_civ_in_home_state = yes
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value > 0.35 } }
+		}
+	}
+
+	# 領主金融圏の信用供与：14の大領主系金融圏が建設資金を融通する
+	JMF_JAP_dec_lord_finance_credit = {
+		icon = GFX_decision_generic_fundraising
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_completed_focus = JMF_JAP_lord_financial_spheres }
+		available = {
+			has_power_balance = { id = JMF_JAP_bop }
+			NOT = { has_idea = JMF_JAP_lord_finance_credit }
+		}
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = 0.04 tooltip_side = JMF_JAP_bop_fief }
+			add_timed_idea = { idea = JMF_JAP_lord_finance_credit days = 180 }
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value > 0.35 } }
+		}
+	}
+
+	# 奉還の勧奨と補償公債：年金・公債で補償し、奉還地は帝国直轄の郡役所が治める
+	JMF_JAP_dec_encourage_surrender = {
+		icon = GFX_decision_generic_political_address
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_completed_focus = JMF_JAP_encourage_lordship_surrender }
+		available = { has_power_balance = { id = JMF_JAP_bop } }
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = -0.06 tooltip_side = JMF_JAP_bop_imperial }
+			add_manpower = 5000
+			add_stability = -0.01
+		}
+		ai_will_do = { base = 1 }
+	}
+
+	# 法定拠出金の減免：諸侯協同会（諸侯共済会系の中小領主）の要求に応じる
+	JMF_JAP_dec_contribution_relief = {
+		icon = GFX_decision_generic_civil_support
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		visible = { has_completed_focus = JMF_JAP_minor_lords_relief }
+		available = { has_power_balance = { id = JMF_JAP_bop } }
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = 0.03 tooltip_side = JMF_JAP_bop_fief }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value > 0.35 } }
+		}
+	}
+}
+
+#####################################################################
+# 元老院の倶楽部への個別説明
+#####################################################################
+JMF_JAP_genroin_club_decisions = {
+
+	# 宗交会（徳川系・旧来の大領主。領主制・家門自治・憲政・国防・財政規律）
+	JMF_JAP_dec_brief_sokokai = {
+		icon = GFX_decision_generic_speech
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = 0.02 tooltip_side = JMF_JAP_bop_fief }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value > 0.35 } }
+		}
+	}
+
+	# 興業会（工業系領主・実業家・技術者華族。工業化・国防産業）
+	JMF_JAP_dec_brief_kogyokai = {
+		icon = GFX_decision_generic_industry
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 180
+		available = { NOT = { has_idea = JMF_JAP_kogyokai_support } }
+		complete_effect = {
+			add_timed_idea = { idea = JMF_JAP_kogyokai_support days = 120 }
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	# 諸侯協同会（キャスティングボートを握る中小領主の会派。最も組織的）
+	JMF_JAP_dec_brief_shoko_kyodokai = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = 0.03 tooltip_side = JMF_JAP_bop_fief }
+			add_political_power = 15
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value > 0.35 } }
+		}
+	}
+
+	# 同文会（旧公家・学者・法曹・官僚。憲法秩序・改革）
+	JMF_JAP_dec_brief_dobunkai = {
+		icon = GFX_decision_generic_political_rally
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		complete_effect = {
+			add_power_balance_value = { id = JMF_JAP_bop value = -0.02 tooltip_side = JMF_JAP_bop_imperial }
+			add_popularity = { ideology = democratic popularity = 0.02 }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 power_balance_value = { id = JMF_JAP_bop value < 0.1 } }
+		}
+	}
+}
+
+#####################################################################
+# 北海道の開発
+#####################################################################
+JMF_JAP_hokkaido_decisions = {
+
+	# 石狩炭田の機械化（北海道の石炭は国内の36%。機械化の遅れで生産性が低い）
+	JMF_JAP_dec_ishikari_mechanisation = {
+		icon = GFX_decision_steel
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			536 = {
+				add_resource = { type = steel amount = 3 }
+			}
+		}
+		ai_will_do = { base = 3 }
+	}
+
+	# 開拓地への入植（北海道開拓領国35家の農地と漁村）
+	JMF_JAP_dec_hokkaido_settlement = {
+		icon = GFX_decision_generic_civil_support
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 15000
+			536 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 2 }
+	}
+
+	# 千島の帝国直轄開発（千島は帝国直轄）
+	JMF_JAP_dec_kuril_development = {
+		icon = GFX_decision_generic_construction
+		cost = 30
+		fire_only_once = yes
+		complete_effect = {
+			555 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 1 }
+	}
+}

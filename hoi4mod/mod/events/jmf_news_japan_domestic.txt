@@ -1,0 +1,103 @@
+﻿# JMF: 日本の内政の世界向けニュース（担当 2a: japan-domestic、名前空間 jmf_news、番号 150〜199）
+# 名前空間の宣言は担当 C の events/jmf_news.txt にあるが、ファイルごとに宣言しても問題ないので重ねて書く
+# 発火元：events/jmf_japan.txt
+
+add_namespace = jmf_news
+
+# 1936年の両院同時改選（jmf_japan.1）
+news_event = {
+	id = jmf_news.150
+	title = jmf_news.150.t
+	desc = jmf_news.150.d
+	picture = GFX_news_event_election_vote
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.150.a
+	}
+}
+
+# 進歩・改進少数与党連立内閣の成立（jmf_japan.3）
+news_event = {
+	id = jmf_news.151
+	title = jmf_news.151.t
+	desc = jmf_news.151.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.151.a
+	}
+}
+
+# 1940年の第17回総選挙（jmf_japan.20）
+news_event = {
+	id = jmf_news.152
+	title = jmf_news.152.t
+	desc = jmf_news.152.d
+	picture = GFX_news_event_election_vote
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.152.a
+	}
+}
+
+# 仮定ルート：元老院の挙国内閣（jmf_japan.31）
+news_event = {
+	id = jmf_news.153
+	title = jmf_news.153.t
+	desc = jmf_news.153.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.153.a
+	}
+}
+
+# 仮定ルート：国家改造内閣の成立（jmf_japan.40）
+news_event = {
+	id = jmf_news.154
+	title = jmf_news.154.t
+	desc = jmf_news.154.d
+	picture = GFX_news_event_japanese_parade
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.154.a
+	}
+}
+
+# 仮定ルート：労農政権の成立（jmf_japan.50）
+news_event = {
+	id = jmf_news.155
+	title = jmf_news.155.t
+	desc = jmf_news.155.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.155.a
+	}
+}
+
+# 仮定ルート：領主権の全面奉還（jmf_japan.41）
+news_event = {
+	id = jmf_news.156
+	title = jmf_news.156.t
+	desc = jmf_news.156.d
+	picture = GFX_news_event_generic_read_write
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.156.a
+	}
+}

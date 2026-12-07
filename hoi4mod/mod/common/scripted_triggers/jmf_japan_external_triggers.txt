@@ -1,0 +1,14 @@
+# JMF: 日本の対外・軍事の条件（担当 2b-external）
+# 観戦試験1回目（2026-12-07）で、C の JMF_AJ_alliance_active（has_faction_template で判定）が陣営の成立後も偽になった
+# （セーブでは陣営のテンプレートが original_generic_faction_template として保存される）。
+# 2b は陣営のテンプレートに頼らず、発効のフラグと陣営の所属で判定する。どのスコープから呼んでもよい。
+
+# 日本が日英同盟の陣営にいる（発効済み・不成立でない・離脱していない）
+JMF_JAP_in_anglo_japanese_alliance = {
+	has_global_flag = JMF_AJ_alliance_in_force
+	NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	NOT = { has_global_flag = JMF_JAP_left_anglo_japanese_alliance }
+	country_exists = ENG
+	country_exists = JAP
+	JAP = { is_in_faction_with = ENG }
+}

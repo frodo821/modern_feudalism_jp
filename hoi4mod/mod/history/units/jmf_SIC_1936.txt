@@ -1,0 +1,119 @@
+﻿# JMF: 四川（第1波 B）。兵力は wiki の推計（diplomacy/chinese-warlords.md ほか）を目安に MOD で配分
+
+division_template = {
+	name = "師"
+	division_names_group = CHI_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+division_template = {
+	name = "混成旅"
+	division_names_group = CHI_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "川軍第1師"
+		location = 6999
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第2師"
+		location = 11972
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第3師"
+		location = 4431
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第4師"
+		location = 6999
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第5師"
+		location = 11972
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第6師"
+		location = 4925
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第7師"
+		location = 1367
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第8師"
+		location = 1395
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第9師"
+		location = 4925
+		division_template = "師"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第1混成旅"
+		location = 11865
+		division_template = "混成旅"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第2混成旅"
+		location = 1893
+		division_template = "混成旅"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第3混成旅"
+		location = 10841
+		division_template = "混成旅"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+	division = {
+		name = "川軍第4混成旅"
+		location = 12724
+		division_template = "混成旅"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.5
+	}
+}

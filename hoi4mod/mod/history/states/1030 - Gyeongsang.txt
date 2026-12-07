@@ -1,0 +1,23 @@
+# JMF: vanilla history/states/1030 - Gyeongsang.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1030
+	name = "STATE_1030"
+	manpower = 4761368
+	state_category = town
+	resources = { }
+	history = {
+		owner = KOR
+		add_core_of = KOR
+		buildings = {
+			infrastructure = 2
+			dockyard = 1
+			4056 = {
+				naval_base = 4
+			}
+		}
+		victory_points = { 4056 5 }
+		victory_points = { 12089 1 }
+	}
+	provinces = { 1054 1081 4056 4086 7121 10085 12060 12089 }
+	local_supplies = 0.0
+}

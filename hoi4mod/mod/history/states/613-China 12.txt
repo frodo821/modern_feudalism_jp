@@ -1,0 +1,27 @@
+# JMF: vanilla history/states/613-China 12.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 613
+	name = "STATE_613"
+	manpower = 6180392
+	state_category = large_city
+	history = {
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 3
+			air_base = 6
+			dockyard = 1
+			arms_factory = 2
+			7014 = {
+				naval_base = 6
+				coastal_bunker = 1
+				bunker = 1
+			}
+		}
+		victory_points = { 7014 5 }
+	}
+	provinces = { 7014 10034 12052 12076 }
+	local_supplies = 0.0
+}

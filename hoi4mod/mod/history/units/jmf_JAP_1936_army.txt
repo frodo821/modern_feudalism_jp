@@ -1,0 +1,314 @@
+﻿# 帝国陸軍の1936-01-01 の編制（NSB）。担当A：japan-setup
+# 典拠：wiki/military/imperial-army.md（近衛と12個師団＝本土10・北海道1・台湾1、平時約1.2万人。独立混成旅団は琉球・対馬など。
+#       要塞・沿岸砲兵約1.5万人）、hoi4mod/docs/research/japan-military-economy.md §1
+# 大陸に部隊は置かない（中国諸省聯合の警備部隊は本土の師団から交代で出し、その兵力に含まれる）
+# 師団の衛戍地と旅団・守備隊の配置は wiki に無く［MOD独自］。江戸（東京ではない）
+
+division_template = {
+	name = "師団" # 平時編制（約1.2万人）。歩兵3個連隊・野砲兵連隊
+	division_names_group = JAP_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+division_template = {
+	name = "近衛師団"
+	division_names_group = JAP_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "独立混成旅団" # 歩兵5個大隊相当・砲兵
+	division_names_group = JAP_IMB_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+division_template = {
+	name = "要塞守備隊" # 要塞・沿岸砲兵（海軍の軍港と海峡）
+	division_names_group = JAP_GAR_01
+	role = garrison
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+	priority = 0
+}
+
+units = {
+	division = { # 近衛師団：京都（首都）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 168
+		}
+		location = 11960
+		division_template = "近衛師団"
+		start_experience_factor = 0.4
+	}
+	division = { # 第1師団：江戸（関東）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 1182
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第2師団：仙台（南東北）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 7169
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第3師団：名古屋（東海）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 10125
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第4師団：大阪（関西）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 7072
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第5師団：広島（山陽）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 5
+		}
+		location = 1092
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第6師団：熊本（北九州の州）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 6
+		}
+		location = 11925
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第8師団：青森（北東北）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 8
+		}
+		location = 6994
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第9師団：金沢（北陸）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 9
+		}
+		location = 10032
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第10師団：松山（四国）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 10
+		}
+		location = 4179
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第12師団：小倉（北九州）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 12
+		}
+		location = 1025
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第7師団：旭川（北海道）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 7
+		}
+		location = 12421
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 第11師団：台北（台湾）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 11
+		}
+		location = 7186
+		division_template = "師団"
+		start_experience_factor = 0.3
+	}
+	division = { # 独立混成第1旅団：琉球（那覇）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 11932
+		division_template = "独立混成旅団"
+		start_experience_factor = 0.2
+	}
+	division = { # 独立混成第2旅団：対馬（州としては長崎に置く）
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 9950
+		division_template = "独立混成旅団"
+		start_experience_factor = 0.2
+	}
+	division = {
+		name = "江戸湾要塞守備隊"
+		location = 9998
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "広島湾要塞守備隊"
+		location = 1092
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "佐世保要塞守備隊"
+		location = 9950
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "舞鶴要塞守備隊"
+		location = 1136
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "陸奥湾要塞守備隊"
+		location = 9859
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "津軽海峡要塞守備隊"
+		location = 3962
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "下関要塞守備隊"
+		location = 11985
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "高雄要塞守備隊"
+		location = 12068
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+	division = {
+		name = "千島守備隊"
+		location = 1399
+		division_template = "要塞守備隊"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.8
+	}
+}
+
+#########################
+## 生産（陸軍は軍需工場6）
+#########################
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_1 creator = JAP }
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_kokura_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_1 creator = JAP }
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_nagoya_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_1 creator = JAP }
+		requested_factories = 1
+		progress = 0.4
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_osaka_army_arsenal_artillery_organization
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = JAP }
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = train_equipment_1 creator = JAP }
+		requested_factories = 1
+		progress = 0.6
+		efficiency = 50
+	}
+}

@@ -1,0 +1,60 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 529
+	name = "STATE_529" # San'yo, formerly Chugoku
+	manpower = 4431000 # was 5341000
+	state_category = large_city
+
+	history = { 
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+
+			infrastructure = 4 #was: 7
+			air_base = 3
+			dockyard = 3 # 呉、浅野家の造船・海運
+			arms_factory = 1
+			industrial_complex = 2
+
+			1092 = {
+				naval_base = 10
+				naval_headquarters = {
+					level = 1
+					allowed = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+				}
+				# Kure Naval Arsenal
+				naval_facility = 1
+			}
+
+			# Taishakugawa Dam
+			9968 = { dam = 1 }
+
+		}
+		
+		victory_points = {
+			1092 20 # Hiroshima
+		}
+
+		victory_points = {
+			7212 10 # Okayama
+		}
+
+		victory_points = {
+			11985 2 # Shimonoseki
+		}
+
+
+	}
+
+	provinces = {
+		1092 4197 7212 9968 10052 11946 11985 
+	}
+
+	local_supplies = 0.0 
+}

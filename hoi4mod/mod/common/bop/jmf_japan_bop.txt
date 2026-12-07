@@ -1,0 +1,113 @@
+# JMF: 日本の勢力均衡「帝国（中央集権）⇔ 領国（領国自治）」（担当 2a: japan-domestic）
+# 典拠: wiki/concepts/centralization-dilemma.md, wiki/concepts/modern-feudalism.md,
+#       wiki/institutions/lordship-rights.md, wiki/institutions/lordship-surrender.md,
+#       wiki/economy/fief-finance-1937.md, wiki/economy/lord-financial-spheres.md
+# 設計: hoi4mod/docs/design.md §2.1
+# 値は［MOD独自］。負の値が左（帝国）、正の値が右（領国）。開始値 +0.2（やや領国寄り）
+# 初期化は common/on_actions/jmf_on_actions_japan_domestic.txt の on_startup（set_power_balance）
+# 両端の帯（±0.4 より外）で仮定ルートの国家方針が開く（common/national_focus/japan.txt）
+# 画像はバニラのスイスの BOP（連邦参事会・州）を流用
+
+JMF_JAP_bop = {
+	initial_value = 0.2
+	left_side = JMF_JAP_bop_imperial
+	right_side = JMF_JAP_bop_fief
+	decision_category = JMF_JAP_lordship_decisions
+
+	# 均衡（-0.1〜0.1）
+	range = {
+		id = JMF_JAP_bop_balanced
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0.02
+		}
+	}
+
+	# 左：帝国（中央集権）。政治力・徴兵・動員が伸び、領主層の反発で安定度が下がる
+	side = {
+		id = JMF_JAP_bop_imperial
+		icon = GFX_bop_SWI_centralization_council_side
+
+		range = {
+			id = JMF_JAP_bop_imperial_leaning
+			min = -0.4
+			max = -0.1
+			modifier = {
+				political_power_factor = 0.05
+				conscription_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+		range = {
+			id = JMF_JAP_bop_imperial_strong
+			min = -0.75
+			max = -0.4
+			modifier = {
+				political_power_factor = 0.10
+				conscription_factor = 0.10
+				mobilization_speed = 0.10
+				stability_factor = -0.06
+			}
+		}
+		range = {
+			id = JMF_JAP_bop_imperial_dominant
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.15
+				conscription_factor = 0.15
+				mobilization_speed = 0.20
+				stability_factor = -0.10
+			}
+			on_activate = {
+				set_country_flag = JMF_JAP_bop_reached_imperial_end
+			}
+		}
+	}
+
+	# 右：領国（領国自治）。安定度と領主系資本の投資（民需の建設）が伸び、徴兵・政治力が下がる
+	side = {
+		id = JMF_JAP_bop_fief
+		icon = GFX_bop_SWI_centralization_canton_side
+
+		range = {
+			id = JMF_JAP_bop_fief_leaning
+			min = 0.1
+			max = 0.4
+			modifier = {
+				stability_factor = 0.03
+				production_speed_industrial_complex_factor = 0.05
+				conscription_factor = -0.05
+				political_power_factor = -0.05
+			}
+		}
+		range = {
+			id = JMF_JAP_bop_fief_strong
+			min = 0.4
+			max = 0.75
+			modifier = {
+				stability_factor = 0.06
+				production_speed_industrial_complex_factor = 0.10
+				conscription_factor = -0.10
+				political_power_factor = -0.10
+				mobilization_speed = -0.10
+			}
+		}
+		range = {
+			id = JMF_JAP_bop_fief_dominant
+			min = 0.75
+			max = 1
+			modifier = {
+				stability_factor = 0.10
+				production_speed_industrial_complex_factor = 0.15
+				conscription_factor = -0.15
+				political_power_factor = -0.15
+				mobilization_speed = -0.20
+			}
+			on_activate = {
+				set_country_flag = JMF_JAP_bop_reached_fief_end
+			}
+		}
+	}
+}

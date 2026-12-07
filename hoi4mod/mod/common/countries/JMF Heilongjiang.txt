@@ -1,0 +1,5 @@
+# JMF: 黒竜江 HLJ
+graphical_culture = asian_gfx
+graphical_culture_2d = asian_2d
+
+color = { 85 115 140 }

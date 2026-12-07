@@ -1,0 +1,16 @@
+# JMF: 東アジアの国家指導者特性（第1波 B）
+leader_traits = {
+
+	# 大韓帝国の皇帝：立憲的な国制のもとの君主（wiki: diplomacy/korea-1889-1926.md）
+	JMF_constitutional_emperor = {
+		random = no
+		stability_factor = 0.05
+	}
+
+	# 中国諸省聯合：共通の指導者を持たない暫定集団指導（wiki: diplomacy/china-federation.md）
+	JMF_collective_leadership = {
+		random = no
+		political_power_factor = -0.1
+		command_power_gain_mult = -0.1
+	}
+}

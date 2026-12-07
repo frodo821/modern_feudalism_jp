@@ -1,0 +1,113 @@
+# JMF: バニラ 1.20 の common/ai_strategy/JAP.txt を全面上書き（担当 2b-external）
+# バニラの内容（日中戦争・南進・北進・枢軸寄りの外交・中国戦線の部隊配分）はすべて取り除いた。
+# 典拠: wiki/military/containment-strategy.md（対米の封じ込め）, wiki/diplomacy/anglo-japanese-alliance-1937.md,
+#       wiki/diplomacy/korea-strategy.md, wiki/diplomacy/china-1937-1940.md
+# C（欧米）の common/ai_strategy/jmf_europe_usa.txt にも日本の AI 戦略（英国の参戦の呼びかけを拒む JMF_JAP_no_automatic_war_entry）がある。重複してよい。
+# 仮定ルート（2a のファシズム・共産主義の分岐）では主線の戦略を外す（has_government で判定）。
+
+# 主線：日英同盟と朝鮮の独立保障、聯合の支援。中国（聯合・中華民国）とは戦争しない
+JMF_JAP_main_line_diplomacy = {
+	allowed = { original_tag = JAP }
+	enable = {
+		OR = {
+			has_government = democratic
+			has_government = neutrality
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = protect id = KOR value = 200 }
+	ai_strategy = { type = befriend id = KOR value = 50 }
+	ai_strategy = { type = declare_war id = KOR value = -99999 }
+
+	ai_strategy = { type = support id = CHI value = 50 }
+	ai_strategy = { type = befriend id = CHI value = 50 }
+	ai_strategy = { type = declare_war id = CHI value = -99999 }
+	ai_strategy = { type = declare_war id = ROC value = -99999 }
+	ai_strategy = { type = declare_war id = GXC value = -99999 }
+	ai_strategy = { type = declare_war id = FNG value = -99999 }
+	ai_strategy = { type = declare_war id = JLN value = -99999 }
+	ai_strategy = { type = declare_war id = HLJ value = -99999 }
+	ai_strategy = { type = declare_war id = SHX value = -99999 }
+	ai_strategy = { type = declare_war id = YUN value = -99999 }
+	ai_strategy = { type = declare_war id = SIC value = -99999 }
+	ai_strategy = { type = declare_war id = XIC value = -99999 }
+	ai_strategy = { type = declare_war id = GZH value = -99999 }
+	ai_strategy = { type = declare_war id = FUJ value = -99999 }
+	ai_strategy = { type = declare_war id = XSM value = -99999 }
+	ai_strategy = { type = declare_war id = SIK value = -99999 }
+
+	# 独伊とは組まない（防共協定・三国同盟なし）
+	ai_strategy = { type = alliance id = GER value = -1000 }
+	ai_strategy = { type = alliance id = ITA value = -1000 }
+	ai_strategy = { type = befriend id = GER value = -50 }
+
+	# 南進しない（英・蘭・仏の植民地、タイ、フィリピンに宣戦しない）
+	ai_strategy = { type = declare_war id = HOL value = -99999 }
+	ai_strategy = { type = declare_war id = FRA value = -99999 }
+	ai_strategy = { type = declare_war id = SIA value = -99999 }
+	ai_strategy = { type = declare_war id = PHI value = -99999 }
+}
+
+# 主線：英国との同盟（仮定ルートで同盟を結ばない場合は外す）
+JMF_JAP_anglo_japanese_alliance = {
+	allowed = { original_tag = JAP }
+	enable = {
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		OR = {
+			has_government = democratic
+			has_government = neutrality
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = ENG value = 150 }
+	ai_strategy = { type = alliance id = ENG value = 200 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = AST value = -99999 }
+	ai_strategy = { type = declare_war id = NZL value = -99999 }
+	ai_strategy = { type = declare_war id = RAJ value = -99999 }
+	ai_strategy = { type = declare_war id = MAL value = -99999 }
+}
+
+# 主線：米国を仮想敵として太平洋で封じ込める（1941年まで開戦はしない。wiki は1940-12-04 までを扱う）
+JMF_JAP_containment_of_usa = {
+	allowed = { original_tag = JAP }
+	enable = {
+		NOT = { has_country_flag = JMF_JAP_independent_course }
+		OR = {
+			has_government = democratic
+			has_government = neutrality
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = contain id = USA value = 100 }
+	ai_strategy = { type = antagonize id = USA value = 30 }
+	ai_strategy = { type = befriend id = USA value = -50 }
+}
+
+# 1941年までは米国・ソ連と開戦しない（wiki の世界線：対米・対ソ開戦は無い）
+JMF_JAP_no_war_with_usa_sov_before_1941 = {
+	allowed = { original_tag = JAP }
+	enable = {
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = USA value = -99999 }
+	ai_strategy = { type = declare_war id = SOV value = -99999 }
+	ai_strategy = { type = declare_war id = MON value = -99999 }
+}
+
+# ［仮定ルート］独自の海洋路線と米国との和解
+JMF_JAP_independent_course = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_country_flag = JMF_JAP_independent_course
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = befriend id = USA value = 50 }
+	ai_strategy = { type = alliance id = ENG value = -200 }
+}

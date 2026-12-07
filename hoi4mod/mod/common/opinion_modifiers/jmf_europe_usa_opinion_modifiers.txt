@@ -1,0 +1,34 @@
+# JMF: 欧州・米国の関係（担当 C: europe-usa）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/diplomacy/us-germany-relations.md,
+#       wiki/diplomacy/us-politics-1937-1940.md, wiki/events/second-italo-ethiopian-war.md
+opinion_modifiers = {
+	# 日英同盟（1937）
+	JMF_anglo_japanese_alliance = {
+		value = 50
+	}
+	# 米国と日英の海軍競争・相互の仮想敵視（オレンジ・レッド計画）
+	JMF_naval_rivalry = {
+		value = -30
+	}
+	# 日英のイタリアによるエチオピア併合の不承認
+	JMF_ethiopia_non_recognition = {
+		value = -20
+	}
+	# 米国はラインラント再武装を容認せず、米独接近が止まる
+	JMF_rhineland_rejected = {
+		value = -25
+		decay = 0.5
+	}
+	# 中国での日独の経済競争（ドイツは中華民国を支援）
+	JMF_china_rivalry = {
+		value = -20
+	}
+	# 仏波同盟（1921）
+	JMF_franco_polish_alliance = {
+		value = 30
+	}
+	# 中華民国への支援（米国の資金・外交、ドイツの軍事顧問・武器）
+	JMF_supports_roc = {
+		value = 25
+	}
+}

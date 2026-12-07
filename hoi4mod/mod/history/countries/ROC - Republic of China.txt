@@ -1,0 +1,62 @@
+﻿# JMF: 中華民国（広州）。国民党と地方軍閥の連合政権。最高指導者は蒋介石（地位は不安定）
+# 典拠：wiki/diplomacy/republic-of-china-canton.md, chinese-warlords.md, events/northern-expedition.md
+# 領域：広東・広西（新桂系 GXC は準加盟勢力として自治領）・湖南の大部分・江西。1928年以来、聯合と事実上の停戦（戦争状態ではない）
+capital = 592 # 広州
+
+set_oob = "jmf_ROC_1936"
+
+set_stability = 0.4
+set_war_support = 0.45
+set_convoys = 20
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	tech_trucks = 1
+}
+set_grand_doctrine = mass_assault
+
+# 新桂系は中華民国に参加するが、独自の軍と財政を保つ「準加盟勢力」
+set_autonomy = {
+	target = GXC
+	autonomous_state = autonomy_dominion
+}
+
+add_ideas = {
+	JMF_ROC_kmt_warlord_coalition
+	JMF_ROC_foreign_advisers
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 55
+	fascism = 15
+	democratic = 15
+	communism = 15
+}
+
+# 蒋介石を先に登用（国家指導者）。汪兆銘（国民党左派）はバニラの人物
+recruit_character = CHI_chiang_kaishek
+recruit_character = CHI_wang_jingwei
+recruit_character = CHI_hsueh_yueh
+recruit_character = CHI_zhang_fakui
+recruit_character = CHI_hu_zongnan
+recruit_character = CHI_cai_tingkai
+recruit_character = CHI_jiang_guangnai
+recruit_character = CHI_wei_lihuang
+recruit_character = CHI_gu_zhutong
+recruit_character = CHI_he_yingqin
+recruit_character = JMF_ROC_tang_shengzhi
+
+# 1928年以来の事実上の停戦（講和なし）。第2波のイベントで参照する
+set_global_flag = JMF_CHI_ROC_ceasefire
+add_opinion_modifier = { target = CHI modifier = hostile_status }
+CHI = {
+	add_opinion_modifier = { target = ROC modifier = hostile_status }
+}

@@ -1,0 +1,60 @@
+# 日本の国家指導者・顧問用の特性（担当A：japan-setup）
+# 典拠：wiki/politics/party-cabinets.md, wiki/politics/cabinet-1936.md,
+#       wiki/politics/genroin-clubs.md, wiki/politics/political-parties.md,
+#       wiki/politics/politics-1930s-currents.md
+# 値は［MOD独自］。docs/decisions.md（日本）参照
+
+leader_traits = {
+
+	# 国民進歩党出身の連立首相（1930〜36年の進歩・民権連立）。首相の調整力が政権の安定を左右する
+	JMF_JAP_coalition_premier = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		political_power_factor = 0.05
+		democratic_drift = 0.02
+	}
+
+	# 衆議院主導型政権の首相（1936年の進歩・改進少数与党連立）。協同党の閣外協力に依存
+	JMF_JAP_minority_premier = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.10
+		stability_factor = -0.05
+		production_speed_infrastructure_factor = 0.10
+	}
+
+	# 元老院の寡頭的権力（首班指名権を持つ世襲領主の院）
+	JMF_JAP_genroin_grandee = {
+		random = no
+		sprite = 13
+		drift_defence_factor = 0.20
+		stability_factor = 0.05
+		political_power_factor = 0.05
+	}
+
+	# 議会主義の合法共産主義政党の指導者（日本労農党）
+	JMF_JAP_parliamentary_marxist = {
+		random = no
+		sprite = 13
+		communism_drift = 0.03
+		war_support_factor = -0.05
+	}
+
+	# 国家改造論の青年団体の指導者（wiki の世界線から外れる仮定のルート）
+	JMF_JAP_state_reformist_agitator = {
+		random = no
+		sprite = 13
+		fascism_drift = 0.02
+		war_support_factor = 0.05
+		stability_factor = -0.05
+	}
+
+	# 立憲君主としての天皇（統帥大権を持たない）
+	JMF_JAP_constitutional_sovereign = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		drift_defence_factor = 0.10
+	}
+}

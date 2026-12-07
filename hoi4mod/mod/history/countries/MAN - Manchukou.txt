@@ -1,0 +1,13 @@
+﻿# JMF: バニラを置き換え。満洲国は成立しない（満洲事変・関東軍がない）。MAN は開始時に存在せず、部隊・人物・従属関係を置かない
+# 典拠：wiki/diplomacy/chinese-warlords.md, people/puyi.md
+capital = 716
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}

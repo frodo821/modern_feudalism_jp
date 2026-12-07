@@ -1,0 +1,119 @@
+# JMF: 日本の対外・軍事のディシジョン（担当 2b-external）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md「1940年11月」, wiki/events/winter-war.md,
+#       wiki/diplomacy/china-1937-1940.md, wiki/military/imperial-army.md
+JMF_JAP_external_decisions = {
+
+	# 日英の限定海軍示威の実施（商船への接触・臨検・封鎖を伴わない）。wiki は1940-12-04 時点で計画作成中
+	JMF_JAP_hold_naval_demonstration = {
+		icon = GFX_decision_generic_naval
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_global_flag = JMF_AJ_naval_demonstration_planning
+			NOT = { has_global_flag = JMF_AJ_naval_demonstration_held }
+		}
+		available = {
+			OR = {
+				has_country_flag = JMF_JAP_demonstration_plan_ready
+				has_global_flag = { flag = JMF_AJ_naval_demonstration_planning days > 20 }
+			}
+			NOT = { has_war_with = USA }
+			JMF_JAP_in_anglo_japanese_alliance = yes
+		}
+		complete_effect = {
+			set_global_flag = JMF_AJ_naval_demonstration_held
+			navy_experience = 15
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = JAP modifier = JMF_naval_demonstration } }
+			}
+			if = {
+				limit = { country_exists = ROC }
+				ROC = { add_opinion_modifier = { target = JAP modifier = JMF_naval_demonstration } }
+			}
+			if = {
+				limit = { country_exists = CHI }
+				CHI = { add_opinion_modifier = { target = JAP modifier = JMF_federation_support } }
+			}
+			news_event = { id = jmf_news.105 hours = 6 }
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# 対フィンランドの追加援助（援助枠の承認の後、冬戦争が続く間）
+	JMF_JAP_additional_finland_aid = {
+		icon = GFX_decision_generic_civil_support
+		cost = 25
+		days_re_enable = 60
+		visible = {
+			has_country_flag = JMF_JAP_finland_aid_approved
+		}
+		available = {
+			country_exists = FIN
+			FIN = { has_war_with = SOV }
+			NOT = { has_war_with = FIN }
+		}
+		complete_effect = {
+			send_equipment = { target = FIN type = infantry_equipment amount = 1000 }
+			send_equipment = { target = FIN type = support_equipment amount = 50 }
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	# 聯合の共同防衛部隊への装備の供与
+	JMF_JAP_equipment_to_federation = {
+		icon = GFX_decision_generic_army_support
+		cost = 25
+		days_re_enable = 90
+		visible = {
+			has_completed_focus = JMF_JAP_joint_defence_units
+			country_exists = CHI
+		}
+		available = {
+			NOT = { has_war_with = CHI }
+			CHI = { is_subject = no }
+		}
+		complete_effect = {
+			send_equipment = { target = CHI type = infantry_equipment amount = 1000 }
+			send_equipment = { target = CHI type = artillery_equipment amount = 50 }
+			CHI = { add_opinion_modifier = { target = JAP modifier = JMF_federation_support } }
+		}
+		ai_will_do = {
+			base = 1
+		}
+	}
+
+	# 予備役の召集（動員計画の発動。戦時のみ）
+	JMF_JAP_call_up_reserves = {
+		icon = GFX_decision_generic_military
+		cost = 50
+		fire_only_once = yes
+		visible = {
+			has_country_flag = JMF_JAP_reserve_divisions_planned
+		}
+		available = {
+			has_war = yes
+		}
+		complete_effect = {
+			add_manpower = 150000
+			if = {
+				limit = {
+					OR = {
+						has_idea = disarmed_nation
+						has_idea = volunteer_only
+						has_idea = limited_conscription
+					}
+				}
+				add_ideas = extensive_conscription
+			}
+			army_experience = 20
+		}
+		ai_will_do = {
+			base = 10
+		}
+	}
+}

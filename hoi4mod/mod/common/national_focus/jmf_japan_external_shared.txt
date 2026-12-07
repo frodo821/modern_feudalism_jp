@@ -1,0 +1,1867 @@
+﻿# JMF: 日本の国家方針ツリーのうち対外・軍事の枝（担当 2b-external）
+# 2a（common/national_focus/japan.txt）が次の4つの根を shared_focus で取り込む。子の国家方針は前提条件で自動的に入る。
+#   外交・日英同盟：JMF_JAP_second_london_conference
+#   大陸・朝鮮　　：JMF_JAP_federation_joint_management
+#   海軍（海軍航空を含む）：JMF_JAP_aviation_first_doctrine
+#   陸軍（陸軍航空を含む）：JMF_JAP_selective_conscription_expansion
+# 位置はすべて絶対座標で x >= 36（2a は x 0〜34 を使う）。relative_position_id は使わない。
+# 史実の日付の出来事（同盟の各段階・豪州NZの同意・対フィンランド援助・参戦・基地の完成・緊急整備）は
+# AI でも起きるようにイベント（events/jmf_japan_foreign.txt, jmf_japan_navy.txt）で起こす。国家方針はその上に乗る強化。
+# 典拠：wiki/diplomacy/anglo-japanese-*.md, china-*.md, korea-*.md, wiki/military/*.md,
+#       wiki/history/1938-1940-european-war.md（各国家方針の直前のコメントも参照）
+# BOM付き（艦型名の文字列を含むため。docs/conventions.md）
+
+# 外交の枝の根（2a の japan.txt が shared_focus で取り込む）。典拠：wiki/history/1938-1940-european-war.md
+shared_focus = {
+	id = JMF_JAP_second_london_conference
+	icon = GFX_goal_generic_forceful_treaty
+	x = 40
+	y = 0
+	cost = 5
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+		has_global_flag = JMF_second_london_conference_failed
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_political_power = 50
+		navy_experience = 15
+		if = {
+			limit = { country_exists = ENG }
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_AJ_naval_consultation }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_AJ_naval_consultation }
+			}
+		}
+	}
+}
+
+# 典拠：wiki/diplomacy/anglo-japanese-alliance-1937.md「交渉日程」
+shared_focus = {
+	id = JMF_JAP_open_alliance_negotiations
+	icon = GFX_goal_generic_alliance
+	prerequisite = { focus = JMF_JAP_second_london_conference }
+	mutually_exclusive = { focus = JMF_JAP_independent_maritime_course }
+	x = 39
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 30
+	}
+	available = {
+		date > 1936.5.31
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	bypass = {
+		has_global_flag = JMF_AJ_treaty_signed
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_political_power = 25
+		set_country_flag = JMF_JAP_alliance_course
+		if = {
+			limit = {
+				country_exists = ENG
+				NOT = { has_opinion_modifier = JMF_AJ_negotiations }
+			}
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_AJ_negotiations }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_AJ_negotiations }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_initial_treaty_text
+	icon = GFX_goal_generic_major_alliance
+	prerequisite = { focus = JMF_JAP_open_alliance_negotiations }
+	x = 39
+	y = 2
+	cost = 5
+	ai_will_do = {
+		factor = 30
+	}
+	available = {
+		date > 1936.11.19
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	bypass = {
+		has_global_flag = JMF_AJ_treaty_signed
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_political_power = 30
+		add_stability = 0.02
+	}
+}
+
+# 署名の効果（C の JMF_sign_anglo_japanese_alliance）は二重に呼んでも安全。ニュースは C の効果が出す
+shared_focus = {
+	id = JMF_JAP_sign_alliance_treaty
+	icon = GFX_goal_generic_major_alliance
+	prerequisite = { focus = JMF_JAP_initial_treaty_text }
+	x = 39
+	y = 3
+	cost = 5
+	ai_will_do = {
+		factor = 30
+	}
+	available = {
+		OR = {
+			date > 1937.1.21
+			has_global_flag = JMF_AJ_treaty_signed
+		}
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	bypass = {
+		has_global_flag = JMF_AJ_alliance_in_force
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		JMF_sign_anglo_japanese_alliance = yes
+		add_war_support = 0.03
+		navy_experience = 10
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_alliance_in_force
+	icon = GFX_goal_generic_alliance
+	prerequisite = { focus = JMF_JAP_sign_alliance_treaty }
+	x = 39
+	y = 4
+	cost = 5
+	ai_will_do = {
+		factor = 30
+	}
+	available = {
+		OR = {
+			has_global_flag = JMF_AJ_alliance_in_force
+			date > 1937.3.31
+		}
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		JMF_form_anglo_japanese_alliance = yes
+		if = {
+			limit = {
+				has_global_flag = JMF_AJ_alliance_in_force
+				NOT = { has_idea = JMF_JAP_anglo_japanese_alliance_idea }
+			}
+			add_ideas = JMF_JAP_anglo_japanese_alliance_idea
+		}
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_alliance_council
+	icon = GFX_goal_generic_military_deal
+	prerequisite = { focus = JMF_JAP_alliance_in_force }
+	x = 38
+	y = 5
+	cost = 10
+	ai_will_do = {
+		factor = 8
+	}
+	available = {
+		JMF_JAP_in_anglo_japanese_alliance = yes
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_doctrine_cost_reduction = {
+			name = JMF_JAP_alliance_council
+			cost_reduction = 0.5
+			uses = 2
+			category = naval_doctrine
+		}
+		add_political_power = 35
+	}
+}
+
+# 基地使用の同意そのものは日付のイベント jmf_japan_foreign.5・.6（AI でも起きる）
+shared_focus = {
+	id = JMF_JAP_dominion_base_access
+	icon = GFX_goal_tfv_strengthen_commonwealth_ties
+	prerequisite = { focus = JMF_JAP_alliance_in_force }
+	x = 40
+	y = 5
+	cost = 5
+	ai_will_do = {
+		factor = 6
+	}
+	available = {
+		OR = {
+			has_country_flag = JMF_JAP_AST_base_consent
+			has_country_flag = JMF_JAP_NZL_base_consent
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		if = {
+			limit = { has_country_flag = JMF_JAP_AST_base_consent country_exists = AST }
+			diplomatic_relation = { country = AST relation = air_base_access active = yes }
+		}
+		if = {
+			limit = { has_country_flag = JMF_JAP_NZL_base_consent country_exists = NZL }
+			diplomatic_relation = { country = NZL relation = air_base_access active = yes }
+		}
+		navy_experience = 20
+		air_experience = 10
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_joint_regional_plans
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	prerequisite = { focus = JMF_JAP_alliance_council }
+	x = 38
+	y = 6
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		navy_experience = 25
+		add_tech_bonus = {
+			name = JMF_JAP_joint_regional_plans
+			bonus = 0.5
+			uses = 2
+			category = asw_tech
+		}
+	}
+}
+
+# 援助枠の承認（1939-12）と第一回到着（1940-03）は jmf_japan_foreign.12・.13。典拠：wiki/events/winter-war.md
+shared_focus = {
+	id = JMF_JAP_finland_aid
+	icon = GFX_focus_FIN_foreign_anti_air
+	prerequisite = { focus = JMF_JAP_alliance_council focus = JMF_JAP_dominion_base_access }
+	x = 40
+	y = 6
+	cost = 5
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		has_country_flag = JMF_JAP_finland_aid_approved
+		country_exists = FIN
+		FIN = { has_war_with = SOV }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		FIN = {
+			add_opinion_modifier = { target = JAP modifier = JMF_finland_aid }
+		}
+		send_equipment = { target = FIN type = infantry_equipment amount = 2000 }
+		send_equipment = { target = FIN type = support_equipment amount = 150 }
+		send_equipment = { target = FIN type = artillery_equipment amount = 100 }
+	}
+}
+
+# 参戦そのものは英国の参戦の14日後・15日後のイベント jmf_japan_foreign.14・.15
+shared_focus = {
+	id = JMF_JAP_eastern_duties
+	icon = GFX_goal_generic_major_war
+	prerequisite = { focus = JMF_JAP_joint_regional_plans focus = JMF_JAP_finland_aid }
+	x = 38
+	y = 7
+	cost = 5
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+		has_global_flag = JMF_AJ_joint_war_agreed
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_war_support = 0.05
+		add_stability = 0.03
+		add_political_power = 50
+		navy_experience = 25
+	}
+}
+
+# 示威計画の協議は jmf_japan_foreign.16〜.18。典拠：wiki/diplomacy/china-1937-1940.md「米華民生借款の予備折衝」
+shared_focus = {
+	id = JMF_JAP_us_loan_response
+	icon = GFX_goal_generic_dangerous_deal
+	prerequisite = { focus = JMF_JAP_joint_regional_plans focus = JMF_JAP_finland_aid }
+	x = 40
+	y = 7
+	cost = 5
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		has_global_flag = JMF_USA_ROC_credit_offered
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		if = {
+			limit = { country_exists = CHI }
+			send_equipment = { target = CHI type = infantry_equipment amount = 1500 }
+			CHI = { add_political_power = 50 }
+		}
+		add_political_power = 25
+	}
+}
+
+# ［仮定ルート］日英同盟と排他。1937-03-18（日本の批准）より前に JMF_AJ_alliance_blocked を立て、C の同盟の処理を止める
+shared_focus = {
+	id = JMF_JAP_independent_maritime_course
+	icon = GFX_goal_generic_neutrality_focus
+	prerequisite = { focus = JMF_JAP_second_london_conference }
+	mutually_exclusive = { focus = JMF_JAP_open_alliance_negotiations }
+	x = 43
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 0
+	}
+	available = {
+		date < 1937.3.18
+		NOT = { has_global_flag = JMF_AJ_alliance_in_force }
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_global_flag = JMF_AJ_alliance_blocked
+		set_country_flag = JMF_JAP_independent_course
+		add_ideas = JMF_JAP_independent_maritime_course_idea
+		if = {
+			limit = { country_exists = ENG }
+			ENG = {
+				if = {
+					limit = { has_opinion_modifier = JMF_AJ_negotiations }
+					remove_opinion_modifier = { target = JAP modifier = JMF_AJ_negotiations }
+				}
+				add_opinion_modifier = { target = JAP modifier = JMF_independent_course }
+			}
+		}
+		news_event = { id = jmf_news.103 hours = 6 }
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_armed_neutrality
+	icon = GFX_goal_generic_build_navy
+	prerequisite = { focus = JMF_JAP_independent_maritime_course }
+	x = 42
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 0
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_coastal = yes
+				free_building_slots = { building = dockyard size > 0 include_locked = yes }
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+		navy_experience = 25
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_approach_washington
+	icon = GFX_focus_generic_befriend_usa
+	prerequisite = { focus = JMF_JAP_independent_maritime_course }
+	x = 44
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 0
+	}
+	available = {
+		country_exists = USA
+		NOT = { has_war_with = USA }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		USA = {
+			if = {
+				limit = { has_opinion_modifier = JMF_naval_rivalry }
+				remove_opinion_modifier = { target = JAP modifier = JMF_naval_rivalry }
+			}
+			add_opinion_modifier = { target = JAP modifier = JMF_us_japanese_rapprochement }
+		}
+		if = {
+			limit = { has_opinion_modifier = JMF_naval_rivalry }
+			remove_opinion_modifier = { target = USA modifier = JMF_naval_rivalry }
+		}
+		add_opinion_modifier = { target = USA modifier = JMF_us_japanese_rapprochement }
+		add_political_power = -25
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_pacific_status_quo_agreement
+	icon = GFX_goal_generic_positive_trade_relations
+	prerequisite = { focus = JMF_JAP_armed_neutrality }
+	prerequisite = { focus = JMF_JAP_approach_washington }
+	x = 43
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 0
+	}
+	available = {
+		country_exists = USA
+		NOT = { has_war_with = USA }
+		USA = { is_in_faction = no }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	completion_reward = {
+		diplomatic_relation = { country = USA relation = non_aggression_pact active = yes }
+		add_stability = 0.05
+		news_event = { id = jmf_news.104 hours = 6 }
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_us_japanese_trade_treaty
+	icon = GFX_goal_generic_trade
+	prerequisite = { focus = JMF_JAP_approach_washington }
+	x = 45
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 0
+	}
+	available = {
+		country_exists = USA
+		NOT = { has_war_with = USA }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+	completion_reward = {
+		add_ideas = JMF_JAP_us_japanese_trade_idea
+	}
+}
+
+# 大陸・朝鮮の枝の根（2a が shared_focus で取り込む）。典拠：wiki/diplomacy/china-federation.md, china-1937-1940.md
+shared_focus = {
+	id = JMF_JAP_federation_joint_management
+	icon = GFX_focus_generic_china1
+	x = 49
+	y = 0
+	cost = 10
+	ai_will_do = {
+		factor = 6
+	}
+	available = {
+		country_exists = CHI
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		CHI = {
+			add_opinion_modifier = { target = JAP modifier = JMF_federation_support }
+			reverse_add_opinion_modifier = { target = JAP modifier = JMF_federation_support }
+			add_political_power = 25
+		}
+		add_political_power = 25
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_federation_railway_loans
+	icon = GFX_goal_generic_construct_infrastructure
+	prerequisite = { focus = JMF_JAP_federation_joint_management }
+	x = 47
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		country_exists = CHI
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		CHI = {
+			random_owned_controlled_state = {
+				limit = { infrastructure < 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+
+# 典拠：wiki/diplomacy/korea-independence-guarantee-1884.md, korea-strategy.md
+shared_focus = {
+	id = JMF_JAP_reaffirm_korea_guarantee
+	icon = GFX_goal_generic_improve_relations
+	prerequisite = { focus = JMF_JAP_federation_joint_management }
+	x = 51
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 8
+	}
+	available = {
+		country_exists = KOR
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_guaranteed = KOR } }
+			give_guarantee = KOR
+		}
+		KOR = {
+			add_opinion_modifier = { target = JAP modifier = JMF_korea_guarantee_reaffirmed }
+			reverse_add_opinion_modifier = { target = JAP modifier = JMF_korea_guarantee_reaffirmed }
+			add_stability = 0.03
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_joint_defence_units
+	icon = GFX_goal_generic_allies_build_infantry
+	prerequisite = { focus = JMF_JAP_federation_railway_loans }
+	x = 47
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		date > 1936.12.31
+		country_exists = CHI
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		CHI = {
+			if = {
+				limit = { NOT = { has_idea = JMF_CHI_joint_defence_programme } }
+				add_ideas = JMF_CHI_joint_defence_programme
+			}
+		}
+		send_equipment = { target = CHI type = infantry_equipment amount = 1000 }
+		send_equipment = { target = CHI type = artillery_equipment amount = 100 }
+	}
+}
+
+# 鉄鉱石の輸入（朝鮮280万トン）：wiki/economy/resource-strategy.md
+shared_focus = {
+	id = JMF_JAP_korea_economic_cooperation
+	icon = GFX_goal_generic_trade
+	prerequisite = { focus = JMF_JAP_reaffirm_korea_guarantee }
+	x = 51
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	available = {
+		country_exists = KOR
+		KOR = { owns_state = 1028 }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+	completion_reward = {
+		KOR = {
+			give_resource_rights = { receiver = JAP state = 1028 resources = { steel } }
+			add_political_power = 25
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_military_transport_network
+	icon = GFX_goal_generic_construct_infrastructure
+	prerequisite = { focus = JMF_JAP_joint_defence_units }
+	x = 46
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	available = {
+		country_exists = CHI
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		CHI = {
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = CHI
+					infrastructure < 3
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_procurement_repair_base
+	icon = GFX_goal_generic_construct_mil_factory
+	prerequisite = { focus = JMF_JAP_joint_defence_units }
+	x = 48
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	available = {
+		country_exists = CHI
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		CHI = {
+			add_offsite_building = { type = arms_factory level = 2 }
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_korean_navy_assistance
+	icon = GFX_goal_generic_navy_cruiser
+	prerequisite = { focus = JMF_JAP_korea_economic_cooperation }
+	x = 51
+	y = 3
+	cost = 5
+	ai_will_do = {
+		factor = 2
+	}
+	available = {
+		country_exists = KOR
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		KOR = { navy_experience = 25 }
+		diplomatic_relation = { country = KOR relation = docking_rights active = yes }
+		navy_experience = 10
+	}
+}
+
+# 主線では英国が合意せず不成立（wiki）。AI の英国は拒否する。プレイヤーの英国は合意できる
+shared_focus = {
+	id = JMF_JAP_china_guard_consultation
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	prerequisite = { focus = JMF_JAP_military_transport_network focus = JMF_JAP_procurement_repair_base }
+	x = 47
+	y = 4
+	cost = 5
+	ai_will_do = {
+		factor = 2
+	}
+	available = {
+		date > 1939.9.30
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		NOT = { has_global_flag = JMF_JAP_extra_deployment_proposed }
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		custom_effect_tooltip = JMF_JAP_china_guard_consultation_tt
+		hidden_effect = {
+			set_global_flag = JMF_JAP_extra_deployment_proposed
+			ENG = { country_event = { id = jmf_japan_foreign.9 days = 3 } }
+		}
+	}
+}
+
+# 実施はディシジョン JMF_JAP_hold_naval_demonstration。典拠：wiki/diplomacy/anglo-japanese-alliance-1937.md「1940年11月」
+shared_focus = {
+	id = JMF_JAP_limited_naval_demonstration
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	prerequisite = { focus = JMF_JAP_china_guard_consultation }
+	x = 47
+	y = 5
+	cost = 5
+	ai_will_do = {
+		factor = 3
+	}
+	available = {
+		has_global_flag = JMF_AJ_naval_demonstration_planning
+	}
+	bypass = {
+		has_global_flag = JMF_AJ_naval_demonstration_held
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 20
+		set_country_flag = JMF_JAP_demonstration_plan_ready
+	}
+}
+
+# 海軍の枝の根（2a が shared_focus で取り込む）。航空の枝もここから下げる。典拠：wiki/military/naval-aviation-1935.md
+shared_focus = {
+	id = JMF_JAP_aviation_first_doctrine
+	icon = GFX_goal_generic_navy_carrier
+	x = 60
+	y = 0
+	cost = 10
+	ai_will_do = {
+		factor = 8
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_ideas = JMF_JAP_aviation_first_doctrine_idea
+		navy_experience = 25
+		add_doctrine_cost_reduction = {
+			name = JMF_JAP_aviation_first_doctrine
+			cost_reduction = 0.5
+			uses = 1
+			category = naval_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_common_carrier_standards
+	icon = GFX_goal_generic_air_naval_bomber
+	prerequisite = { focus = JMF_JAP_aviation_first_doctrine }
+	x = 56
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_common_carrier_standards
+			bonus = 0.5
+			uses = 2
+			category = naval_air
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = JAP modifier = JMF_AJ_naval_consultation } }
+		}
+	}
+}
+
+# 2a の経済の枝の「艦艇建造公債」とは別（財源ではなく建艦計画そのもの）。典拠：wiki/military/containment-strategy.md「建艦中核案」
+shared_focus = {
+	id = JMF_JAP_core_construction_plan
+	icon = GFX_goal_generic_build_navy
+	prerequisite = { focus = JMF_JAP_aviation_first_doctrine }
+	x = 60
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 12
+	}
+	available = {
+		OR = {
+			has_global_flag = JMF_naval_treaties_expired
+			date > 1936.12.31
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_ideas = JMF_JAP_core_construction_programme
+		navy_experience = 15
+	}
+}
+
+# 典拠：wiki/military/naval-buildup-1937.md、wiki/economy/manufacturing-1937.md（効果は1937年以降）
+shared_focus = {
+	id = JMF_JAP_engine_cooperation
+	icon = GFX_goal_generic_air_production
+	prerequisite = { focus = JMF_JAP_common_carrier_standards }
+	x = 55
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 6
+	}
+	available = {
+		has_global_flag = JMF_AJ_treaty_signed
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_engine_cooperation
+			bonus = 1.0
+			uses = 2
+			category = cat_air_engine
+		}
+		air_experience = 15
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_aircrew_training
+	icon = GFX_goal_generic_air_doctrine
+	prerequisite = { focus = JMF_JAP_common_carrier_standards }
+	x = 57
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 6
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_ideas = JMF_JAP_aircrew_training_idea
+		air_experience = 25
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_large_fleet_carriers
+	icon = GFX_goal_generic_navy_carrier
+	prerequisite = { focus = JMF_JAP_core_construction_plan }
+	x = 59
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 10
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		create_equipment_variant = { # 大型艦隊空母（約3.2万トン、84機）
+			name = "紅鶴型"
+			type = ship_hull_carrier_1
+			name_group = JAP_CV_HISTORICAL
+			design_team = mio:JAP_yokosuka_naval_arsenal_organization
+			parent_version = 0
+			modules = {
+				fixed_ship_deck_slot_1 = ship_deck_space
+				fixed_ship_deck_slot_2 = ship_deck_space
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = carrier_ship_engine_2
+				fixed_ship_secondaries_slot = ship_secondaries_1
+				fixed_ship_armor_slot = ship_armor_cruiser_3
+				front_1_custom_slot = ship_deck_space
+				mid_1_custom_slot = ship_deck_space
+			}
+		}
+		add_equipment_production = {
+			equipment = { type = ship_hull_carrier_1 creator = JAP version_name = "紅鶴型" }
+			requested_factories = 2
+			progress = 0.1
+			amount = 4
+		}
+		add_tech_bonus = {
+			name = JMF_JAP_large_fleet_carriers
+			bonus = 0.5
+			uses = 1
+			category = cv_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_aa_battleships
+	icon = GFX_goal_generic_navy_battleship
+	prerequisite = { focus = JMF_JAP_core_construction_plan }
+	x = 61
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 8
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		create_equipment_variant = { # 防空戦艦（約4万トン）。主砲を減らし対空火器を積む
+			name = "大雪型"
+			type = ship_hull_heavy_2
+			name_group = JAP_BB_HISTORICAL
+			design_team = mio:JAP_kure_naval_arsenal_organization
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = ship_heavy_battery_1
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = heavy_ship_engine_2
+				fixed_ship_secondaries_slot = ship_secondaries_1
+				fixed_ship_armor_slot = ship_armor_bb_2
+				front_1_custom_slot = ship_anti_air_1
+				mid_1_custom_slot = ship_anti_air_1
+				mid_2_custom_slot = ship_anti_air_1
+				rear_1_custom_slot = ship_heavy_battery_1
+			}
+		}
+		add_equipment_production = {
+			equipment = { type = ship_hull_heavy_2 creator = JAP version_name = "大雪型" }
+			requested_factories = 1
+			progress = 0.05
+			amount = 2
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_escort_carriers
+	icon = GFX_goal_generic_air_naval_bomber
+	prerequisite = { focus = JMF_JAP_core_construction_plan }
+	x = 63
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 8
+	}
+	available = {
+		date > 1936.12.31
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		create_equipment_variant = { # 護衛空母（約1.2万トン、24機）。通商保護用
+			name = "春燕型"
+			type = ship_hull_carrier_1
+			name_group = JAP_CVL_HISTORICAL
+			design_team = mio:JAP_kawasaki_dockyards_organization
+			parent_version = 0
+			modules = {
+				fixed_ship_deck_slot_1 = ship_deck_space
+				fixed_ship_deck_slot_2 = empty
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = carrier_ship_engine_1
+				fixed_ship_secondaries_slot = empty
+				fixed_ship_armor_slot = empty
+				front_1_custom_slot = empty
+				mid_1_custom_slot = empty
+			}
+		}
+		add_equipment_production = {
+			equipment = { type = ship_hull_carrier_1 creator = JAP version_name = "春燕型" }
+			requested_factories = 1
+			progress = 0.1
+			amount = 2
+		}
+	}
+}
+
+# 典拠：wiki/military/containment-strategy.md「三任務論と沿岸基盤攻撃」
+shared_focus = {
+	id = JMF_JAP_three_missions
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	prerequisite = { focus = JMF_JAP_large_fleet_carriers focus = JMF_JAP_aa_battleships focus = JMF_JAP_escort_carriers }
+	x = 59
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 6
+	}
+	available = {
+		OR = {
+			JMF_JAP_in_anglo_japanese_alliance = yes
+			has_country_flag = JMF_JAP_independent_course
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		navy_experience = 30
+		add_doctrine_cost_reduction = {
+			name = JMF_JAP_three_missions
+			cost_reduction = 0.5
+			uses = 1
+			category = naval_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_fleet_air_defence
+	icon = GFX_goal_generic_air_fighter
+	prerequisite = { focus = JMF_JAP_aa_battleships }
+	x = 61
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_fleet_air_defence
+			bonus = 1.0
+			uses = 1
+			category = cat_anti_air
+		}
+		add_tech_bonus = {
+			name = JMF_JAP_fleet_air_defence
+			bonus = 0.5
+			uses = 1
+			category = ship_modules_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_escort_fleet_expansion
+	icon = GFX_goal_generic_navy_anti_submarine
+	prerequisite = { focus = JMF_JAP_escort_carriers }
+	x = 63
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_equipment_production = {
+			equipment = { type = ship_hull_light_1 creator = JAP version_name = "乙型護衛駆逐艦" }
+			requested_factories = 2
+			progress = 0.2
+			amount = 8
+		}
+		add_tech_bonus = {
+			name = JMF_JAP_escort_fleet_expansion
+			bonus = 0.5
+			uses = 2
+			category = dd_tech
+		}
+	}
+}
+
+# 典拠：wiki/economy/manufacturing-1937.md（無線・精密機器は米国の40%）
+shared_focus = {
+	id = JMF_JAP_radio_cooperation
+	icon = GFX_goal_generic_radar
+	prerequisite = { focus = JMF_JAP_engine_cooperation }
+	x = 55
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		JMF_JAP_in_anglo_japanese_alliance = yes
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_radio_cooperation
+			bonus = 1.0
+			uses = 2
+			category = radar_tech
+			category = electronics
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_island_base_survey
+	icon = GFX_goal_generic_construct_naval_dockyard
+	prerequisite = { focus = JMF_JAP_three_missions }
+	x = 58
+	y = 4
+	cost = 5
+	ai_will_do = {
+		factor = 6
+	}
+	available = {
+		date > 1937.3.31
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		set_country_flag = JMF_JAP_island_base_survey_done
+		555 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT infrastructure < 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		645 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT infrastructure < 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		navy_experience = 10
+	}
+}
+
+# 緊急整備の承認そのものはアンシュルス後のイベント jmf_japan_navy.1（AI でも起きる）
+shared_focus = {
+	id = JMF_JAP_emergency_programme
+	icon = GFX_goal_generic_construct_naval_dockyard
+	prerequisite = { focus = JMF_JAP_three_missions focus = JMF_JAP_fleet_air_defence focus = JMF_JAP_escort_fleet_expansion }
+	x = 61
+	y = 4
+	cost = 10
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+		OR = {
+			has_global_flag = JMF_anschluss_occurred
+			has_country_flag = JMF_JAP_emergency_programme_approved
+			has_country_flag = JMF_JAP_emergency_rearmament_1938
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_idea = JMF_JAP_emergency_programme_idea } }
+			add_ideas = JMF_JAP_emergency_programme_idea
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_coastal = yes
+				free_building_slots = { building = dockyard size > 0 include_locked = yes }
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_coastal = yes
+				free_building_slots = { building = dockyard size > 0 include_locked = yes }
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+	}
+}
+
+# 典拠：wiki/military/containment-strategy.md「六海域の護衛部隊」
+shared_focus = {
+	id = JMF_JAP_regional_escort_commands
+	icon = GFX_goal_generic_navy_anti_submarine
+	prerequisite = { focus = JMF_JAP_escort_fleet_expansion }
+	x = 63
+	y = 4
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_ideas = JMF_JAP_regional_escort_commands_idea
+	}
+}
+
+# 完成の日付（1940-03-31）は jmf_japan_navy.2。典拠：wiki/military/rearmament-progress-1937-1940.md
+shared_focus = {
+	id = JMF_JAP_kuril_bonin_bases
+	icon = GFX_goal_generic_construct_naval_dockyard
+	prerequisite = { focus = JMF_JAP_island_base_survey }
+	x = 58
+	y = 5
+	cost = 10
+	ai_will_do = {
+		factor = 6
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		set_country_flag = JMF_JAP_kuril_bonin_bases_started
+		555 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT }
+				add_building_construction = { type = naval_base level = 2 province = 1399 }
+				add_building_construction = { type = air_base level = 2 }
+			}
+		}
+		645 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT }
+				add_building_construction = { type = naval_base level = 2 province = 13025 }
+				add_building_construction = { type = air_base level = 2 }
+			}
+		}
+	}
+}
+
+# 典拠：wiki/military/containment-strategy.md「二つの打撃艦隊」
+shared_focus = {
+	id = JMF_JAP_strike_fleets
+	icon = GFX_goal_generic_navy_carrier
+	prerequisite = { focus = JMF_JAP_emergency_programme }
+	x = 61
+	y = 5
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		navy_experience = 50
+		add_tech_bonus = {
+			name = JMF_JAP_strike_fleets
+			bonus = 1.0
+			uses = 1
+			category = cv_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_sealane_defence_takeover
+	icon = GFX_focus_generic_escort_efficiency
+	prerequisite = { focus = JMF_JAP_regional_escort_commands }
+	x = 63
+	y = 5
+	cost = 10
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+		has_war_with = GER
+		OR = {
+			date > 1940.9.30
+			has_country_flag = JMF_JAP_eastern_duties_started
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+	completion_reward = {
+		add_ideas = JMF_JAP_sealane_defence_idea
+		navy_experience = 25
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = JAP modifier = JMF_JAP_joint_belligerent } }
+		}
+	}
+}
+
+# 航空の枝（独立空軍は無い）。典拠：wiki/military/naval-buildup-1937.md
+shared_focus = {
+	id = JMF_JAP_naval_land_based_air
+	icon = GFX_goal_generic_build_airforce
+	prerequisite = { focus = JMF_JAP_aviation_first_doctrine }
+	x = 66
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		air_experience = 20
+		528 = { add_building_construction = { type = air_base level = 1 } }
+		524 = { add_building_construction = { type = air_base level = 1 } }
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_land_based_attack_aircraft
+	icon = GFX_goal_generic_air_bomber
+	prerequisite = { focus = JMF_JAP_naval_land_based_air }
+	x = 65
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_land_based_attack_aircraft
+			bonus = 1.0
+			uses = 1
+			category = naval_bomber
+			category = tactical_bomber
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_island_air_groups
+	icon = GFX_goal_generic_air_production
+	prerequisite = { focus = JMF_JAP_naval_land_based_air }
+	x = 67
+	y = 2
+	cost = 5
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		526 = { add_building_construction = { type = air_base level = 2 } }
+		645 = { add_building_construction = { type = air_base level = 1 } }
+		air_experience = 10
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_maritime_patrol
+	icon = GFX_goal_generic_air_naval_bomber
+	prerequisite = { focus = JMF_JAP_land_based_attack_aircraft focus = JMF_JAP_island_air_groups }
+	x = 66
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_maritime_patrol
+			bonus = 1.0
+			uses = 1
+			category = cat_maritime_patrol
+		}
+		add_tech_bonus = {
+			name = JMF_JAP_maritime_patrol
+			bonus = 0.5
+			uses = 1
+			category = asw_tech
+		}
+	}
+}
+
+# 典拠：wiki/military/containment-strategy.md「離島基地（不沈空母）政策」
+shared_focus = {
+	id = JMF_JAP_unsinkable_carriers
+	icon = GFX_goal_generic_air_fighter2
+	prerequisite = { focus = JMF_JAP_island_air_groups focus = JMF_JAP_maritime_patrol }
+	x = 66
+	y = 4
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		OR = {
+			JMF_JAP_in_anglo_japanese_alliance = yes
+			has_country_flag = JMF_JAP_independent_course
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		555 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT }
+				add_building_construction = { type = air_base level = 2 }
+				add_building_construction = { type = anti_air_building level = 1 }
+			}
+		}
+		645 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT }
+				add_building_construction = { type = air_base level = 1 }
+				add_building_construction = { type = anti_air_building level = 1 }
+			}
+		}
+		air_experience = 15
+	}
+}
+
+# 陸軍の枝の根（2a が shared_focus で取り込む）。陸軍航空の枝もここから下げる。典拠：wiki/military/imperial-army.md
+shared_focus = {
+	id = JMF_JAP_selective_conscription_expansion
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 73
+	y = 0
+	cost = 10
+	ai_will_do = {
+		factor = 5
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_ideas = JMF_JAP_selective_conscription_idea
+		army_experience = 15
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_mobilisation_plan
+	icon = GFX_goal_generic_position_armies
+	prerequisite = { focus = JMF_JAP_selective_conscription_expansion }
+	x = 71
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_ideas = JMF_JAP_mobilisation_plan_idea
+		army_experience = 15
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_coastal_defence
+	icon = GFX_focus_generic_coastal_fort
+	prerequisite = { focus = JMF_JAP_selective_conscription_expansion }
+	x = 75
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		282 = { add_building_construction = { type = coastal_bunker level = 1 province = 9998 } }
+		528 = { add_building_construction = { type = coastal_bunker level = 1 province = 9950 } }
+		524 = { add_building_construction = { type = coastal_bunker level = 1 province = 12068 } }
+		536 = { add_building_construction = { type = coastal_bunker level = 1 province = 3962 } }
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_reserve_training
+	icon = GFX_goal_generic_army_doctrines
+	prerequisite = { focus = JMF_JAP_mobilisation_plan }
+	x = 70
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_manpower = 50000
+		army_experience = 20
+	}
+}
+
+# 典拠：wiki/economy/manufacturing-1937.md（自動車の年産30万台）
+shared_focus = {
+	id = JMF_JAP_army_motorisation
+	icon = GFX_goal_generic_army_motorized
+	prerequisite = { focus = JMF_JAP_mobilisation_plan }
+	x = 72
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_army_motorisation
+			bonus = 1.0
+			uses = 1
+			category = motorized_equipment
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_hokkaido_garrison
+	icon = GFX_goal_generic_fortify_city
+	prerequisite = { focus = JMF_JAP_coastal_defence }
+	x = 74
+	y = 2
+	cost = 5
+	ai_will_do = {
+		factor = 2
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		536 = {
+			add_building_construction = { type = coastal_bunker level = 1 province = 3962 }
+			add_building_construction = { type = anti_air_building level = 1 }
+		}
+		army_experience = 10
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_taiwan_garrison
+	icon = GFX_goal_generic_fortify_city
+	prerequisite = { focus = JMF_JAP_coastal_defence }
+	x = 76
+	y = 2
+	cost = 5
+	ai_will_do = {
+		factor = 2
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		524 = {
+			add_building_construction = { type = coastal_bunker level = 1 province = 12068 }
+			add_building_construction = { type = anti_air_building level = 1 }
+		}
+		army_experience = 10
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_reserve_divisions
+	icon = GFX_goal_generic_army_artillery
+	prerequisite = { focus = JMF_JAP_reserve_training }
+	x = 70
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 2
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		set_country_flag = JMF_JAP_reserve_divisions_planned
+		custom_effect_tooltip = JMF_JAP_reserve_divisions_tt
+		army_experience = 15
+	}
+}
+
+# 典拠：wiki/economy/manufacturing-1937.md（帝国工業規格）
+shared_focus = {
+	id = JMF_JAP_industrial_standard_arms
+	icon = GFX_goal_generic_small_arms
+	prerequisite = { focus = JMF_JAP_army_motorisation }
+	x = 72
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_industrial_standard_arms
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+			category = artillery
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_strait_fortresses
+	icon = GFX_focus_generic_coastal_fort
+	prerequisite = { focus = JMF_JAP_hokkaido_garrison focus = JMF_JAP_taiwan_garrison }
+	x = 75
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 2
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		528 = {
+			add_building_construction = {
+				type = coastal_bunker
+				level = 1
+				province = { all_provinces = yes limit_to_coastal = yes }
+			}
+		}
+		1019 = {
+			if = {
+				limit = { is_owned_and_controlled_by = ROOT }
+				add_building_construction = {
+					type = coastal_bunker
+					level = 1
+					province = { all_provinces = yes limit_to_coastal = yes }
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_wartime_army_expansion
+	icon = GFX_goal_generic_axis_build_infantry
+	prerequisite = { focus = JMF_JAP_reserve_divisions }
+	x = 70
+	y = 4
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	available = {
+		has_war = yes
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_manpower = 100000
+		army_experience = 30
+		add_doctrine_cost_reduction = {
+			name = JMF_JAP_wartime_army_expansion
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+	}
+}
+
+# 陸軍航空の枝（陸軍の根から下げる）。典拠：wiki/military/imperial-army.md
+shared_focus = {
+	id = JMF_JAP_army_aviation
+	icon = GFX_goal_generic_build_airforce
+	prerequisite = { focus = JMF_JAP_selective_conscription_expansion }
+	x = 78
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 4
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		air_experience = 15
+		add_tech_bonus = {
+			name = JMF_JAP_army_aviation
+			bonus = 0.5
+			uses = 1
+			category = light_fighter
+			category = cas_bomber
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_army_fighters
+	icon = GFX_goal_generic_air_fighter
+	prerequisite = { focus = JMF_JAP_army_aviation }
+	x = 77
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_army_fighters
+			bonus = 1.0
+			uses = 1
+			category = light_fighter
+		}
+	}
+}
+
+shared_focus = {
+	id = JMF_JAP_homeland_air_defence
+	icon = GFX_goal_generic_air_fighter2
+	prerequisite = { focus = JMF_JAP_army_aviation }
+	x = 79
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 2
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		282 = { add_building_construction = { type = anti_air_building level = 1 } }
+		531 = { add_building_construction = { type = anti_air_building level = 1 } }
+		532 = { add_building_construction = { type = anti_air_building level = 1 } }
+		add_tech_bonus = {
+			name = JMF_JAP_homeland_air_defence
+			bonus = 0.5
+			uses = 1
+			category = radar_tech
+		}
+	}
+}
+
+# 典拠：wiki/military/containment-strategy.md「航空機と人員の所要」、wiki/economy/manufacturing-1937.md
+shared_focus = {
+	id = JMF_JAP_aircraft_production
+	icon = GFX_goal_generic_air_production
+	prerequisite = { focus = JMF_JAP_army_fighters focus = JMF_JAP_homeland_air_defence }
+	x = 78
+	y = 3
+	cost = 10
+	ai_will_do = {
+		factor = 3
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	available_if_capitulated = no
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = JMF_JAP_aircraft_production
+			bonus = 1.0
+			uses = 2
+			category = air_equipment
+		}
+		air_experience = 20
+	}
+}

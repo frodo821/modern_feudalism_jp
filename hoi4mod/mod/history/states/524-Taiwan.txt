@@ -1,0 +1,51 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 524
+	name = "STATE_524"
+	manpower = 5291537 # was 4592537
+	
+	state_category = large_town
+
+	resources = {
+		coal = 8 # 200,000 metric tons produced 
+		oil = 1 # 台湾ほかの原油は計3万トン
+	}
+
+	history = {
+
+		owner = JAP
+		# 帝国特別領（文官の総督が統治、住民は帝国臣民だが衆議院の選挙権は無い）。
+		# 生産は国内生産として扱われるので日本の中核州とする［MOD独自］（wiki/regions/taiwan.md）
+		add_core_of = JAP
+		add_core_of = FOR
+
+		buildings = {
+			dockyard = 1 # 高雄・基隆
+			industrial_complex = 1 # 製糖・食品
+			infrastructure = 3 #was: 5
+			air_base = 6
+			12068 = {
+				naval_base = 10
+				naval_supply_hub = 1
+			}
+			7186 = {
+				naval_base = 2
+			}
+		}
+
+		victory_points = {
+			7186 5 # Taipei
+		}
+		victory_points = {
+			12068 1 # Gaoxiong
+		}
+
+	}
+	provinces = {
+		1091 1175 4096 7186 7214 9955 11914 11959 12027 12068
+	}
+
+	local_supplies = 0.0 
+}

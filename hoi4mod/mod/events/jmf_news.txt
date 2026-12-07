@@ -1,0 +1,271 @@
+# JMF: 世界向けニュースイベント（担当 C: europe-usa、名前空間 jmf_news）
+# 典拠: 各イベントの発火元（events/jmf_europe.txt, events/jmf_usa.txt, events/USA.txt, common/scripted_effects/jmf_europe_usa_effects.txt）を参照
+# 番号は jmf_news.1〜19 をこの担当が使う。第2波が追加する場合は 100 以降を使うこと。
+
+add_namespace = jmf_news
+
+# 第二次ロンドン会議の決裂
+news_event = {
+	id = jmf_news.1
+	title = jmf_news.1.t
+	desc = jmf_news.1.d
+	picture = GFX_news_event_generic_naval_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.1.a
+	}
+}
+
+# 海軍軍縮条約の失効
+news_event = {
+	id = jmf_news.2
+	title = jmf_news.2.t
+	desc = jmf_news.2.d
+	picture = GFX_news_event_generic_naval_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.2.a
+	}
+}
+
+# エチオピア併合の不承認
+news_event = {
+	id = jmf_news.3
+	title = jmf_news.3.t
+	desc = jmf_news.3.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.3.a
+	}
+}
+
+# ローマ＝ベルリン枢軸
+news_event = {
+	id = jmf_news.4
+	title = jmf_news.4.t
+	desc = jmf_news.4.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.4.a
+	}
+}
+
+# 日英同盟条約の署名
+news_event = {
+	id = jmf_news.5
+	title = jmf_news.5.t
+	desc = jmf_news.5.d
+	picture = GFX_news_event_generic_sign_treaty2
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.5.a
+	}
+}
+
+# 日英同盟条約の発効
+news_event = {
+	id = jmf_news.6
+	title = jmf_news.6.t
+	desc = jmf_news.6.d
+	picture = GFX_news_event_generic_sign_treaty3
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.6.a
+	}
+}
+
+# 1937年海軍拡張法
+news_event = {
+	id = jmf_news.7
+	title = jmf_news.7.t
+	desc = jmf_news.7.d
+	picture = GFX_news_event_generic_usa_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.7.a
+	}
+}
+
+# 英国の対独警告
+news_event = {
+	id = jmf_news.8
+	title = jmf_news.8.t
+	desc = jmf_news.8.d
+	picture = GFX_news_event_generic_parliament
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.8.a
+	}
+}
+
+# フランスの単独参戦
+news_event = {
+	id = jmf_news.9
+	title = jmf_news.9.t
+	desc = jmf_news.9.d
+	picture = GFX_news_event_french_parade
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.9.a
+	}
+}
+
+# 冬戦争の開始
+news_event = {
+	id = jmf_news.10
+	title = jmf_news.10.t
+	desc = jmf_news.10.d
+	picture = GFX_news_event_soviet_soldiers_ruins
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.10.a
+	}
+}
+
+# 独仏予備交渉の決裂
+news_event = {
+	id = jmf_news.11
+	title = jmf_news.11.t
+	desc = jmf_news.11.d
+	picture = GFX_news_event_generic_handshake
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.11.a
+	}
+}
+
+# ベルギー侵攻
+news_event = {
+	id = jmf_news.12
+	title = jmf_news.12.t
+	desc = jmf_news.12.d
+	picture = GFX_news_event_generic_panzer_attack
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.12.a
+	}
+}
+
+# 英国の対独宣戦
+news_event = {
+	id = jmf_news.13
+	title = jmf_news.13.t
+	desc = jmf_news.13.d
+	picture = GFX_news_event_eng_churchill_sign_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.13.a
+	}
+}
+
+# 自治領の参戦
+news_event = {
+	id = jmf_news.14
+	title = jmf_news.14.t
+	desc = jmf_news.14.d
+	picture = GFX_news_event_soldiers_marching
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.14.a
+	}
+}
+
+# 1940年米国大統領選挙
+news_event = {
+	id = jmf_news.15
+	title = jmf_news.15.t
+	desc = jmf_news.15.d
+	picture = GFX_news_event_election_vote
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.15.a
+	}
+}
+
+# 冬戦争の暫定停戦
+news_event = {
+	id = jmf_news.16
+	title = jmf_news.16.t
+	desc = jmf_news.16.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.16.a
+	}
+}
+
+# 停戦の延長
+news_event = {
+	id = jmf_news.17
+	title = jmf_news.17.t
+	desc = jmf_news.17.d
+	picture = GFX_news_event_generic_sign_treaty2
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.17.a
+	}
+}
+
+# ドイツの攻勢停止
+news_event = {
+	id = jmf_news.18
+	title = jmf_news.18.t
+	desc = jmf_news.18.d
+	picture = GFX_news_event_german_soldiers
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.18.a
+	}
+}
+
+# 中華民国への借款打診
+news_event = {
+	id = jmf_news.19
+	title = jmf_news.19.t
+	desc = jmf_news.19.d
+	picture = GFX_news_event_generic_usa_treaty
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_news.19.a
+	}
+}

@@ -1,0 +1,113 @@
+# JMF: 日本の内政のスクリプト効果（担当 2a: japan-domestic）。日本（JAP）のスコープで呼ぶ
+# 典拠：wiki/politics/cabinet-1936.md, wiki/institutions/lordship-surrender.md, wiki/concepts/modern-feudalism.md
+
+# ---- 勢力均衡（JMF_JAP_bop）を動かす。負は帝国（中央）、正は領国 ----
+JMF_JAP_bop_to_imperial_small = {
+	add_power_balance_value = { id = JMF_JAP_bop value = -0.05 tooltip_side = JMF_JAP_bop_imperial }
+}
+JMF_JAP_bop_to_imperial_medium = {
+	add_power_balance_value = { id = JMF_JAP_bop value = -0.10 tooltip_side = JMF_JAP_bop_imperial }
+}
+JMF_JAP_bop_to_fief_small = {
+	add_power_balance_value = { id = JMF_JAP_bop value = 0.05 tooltip_side = JMF_JAP_bop_fief }
+}
+JMF_JAP_bop_to_fief_medium = {
+	add_power_balance_value = { id = JMF_JAP_bop value = 0.10 tooltip_side = JMF_JAP_bop_fief }
+}
+
+# ---- 1936年の政変：進歩・改進少数与党連立内閣の成立（イベント jmf_japan.3） ----
+# 首相を宇佐美恒正から芳賀直義へ交代し、党名と内閣のフラグを替える（docs/handoff.md の A の指示どおり）
+JMF_JAP_form_progressive_kaishin_cabinet = {
+	if = {
+		limit = { NOT = { has_country_flag = JMF_JAP_cabinet_progressive_kaishin } }
+		# JMF: recruit_character は history 専用（error.log で警告）。バニラと同じく promote_character だけで登用・就任させる
+		promote_character = JMF_JAP_haga_naoyoshi
+		retire_character = JMF_JAP_usami_tsunemasa
+		set_party_name = {
+			ideology = democratic
+			name = JMF_JAP_democratic_party_progressive_kaishin
+			long_name = JMF_JAP_democratic_party_progressive_kaishin_long
+		}
+		clr_country_flag = JMF_JAP_cabinet_progressive_minken
+		set_country_flag = JMF_JAP_cabinet_progressive_kaishin
+	}
+}
+
+# ---- 仮定ルートに入った印 ----
+JMF_JAP_enter_hypothetical_route = {
+	set_country_flag = JMF_JAP_hypothetical_route
+	clr_country_flag = JMF_JAP_cabinet_progressive_kaishin
+}
+
+# ---- 領主制の終わり（全面奉還・領主権の廃止）。国家精神「近代封建制」と勢力均衡を外す ----
+# new_idea は呼び出し側で add_ideas する（府県制／領主制の廃止）
+JMF_JAP_end_lordship_system = {
+	if = {
+		limit = { has_idea = JMF_JAP_modern_feudalism }
+		remove_ideas = JMF_JAP_modern_feudalism
+	}
+	if = {
+		limit = { has_idea = JMF_JAP_fief_autonomy_respected }
+		remove_ideas = JMF_JAP_fief_autonomy_respected
+	}
+	if = {
+		limit = { has_idea = JMF_JAP_surrender_encouraged }
+		remove_ideas = JMF_JAP_surrender_encouraged
+	}
+	if = {
+		limit = { has_power_balance = { id = JMF_JAP_bop } }
+		remove_power_balance = { id = JMF_JAP_bop }
+	}
+	set_country_flag = JMF_JAP_lordship_ended
+}
+
+# ---- 華族資産の国家管理・接収。国家精神「華族の資産支配」を外し、資産を工場に振り向ける ----
+JMF_JAP_seize_kazoku_assets = {
+	if = {
+		limit = { has_idea = JMF_JAP_kazoku_asset_dominance }
+		remove_ideas = JMF_JAP_kazoku_asset_dominance
+	}
+	random_owned_controlled_state = {
+		limit = { JMF_JAP_is_home_state = yes free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+	random_owned_controlled_state = {
+		limit = { JMF_JAP_is_home_state = yes free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+# ---- 本土の州に民需工場を1つ（空きが無ければ枠を足す） ----
+JMF_JAP_build_civ_in_home_state = {
+	if = {
+		limit = {
+			any_owned_state = {
+				JMF_JAP_is_home_state = yes
+				is_controlled_by = ROOT
+				free_building_slots = { building = industrial_complex size > 0 include_locked = no }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				JMF_JAP_is_home_state = yes
+				free_building_slots = { building = industrial_complex size > 0 include_locked = no }
+			}
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			limit = { JMF_JAP_is_home_state = yes }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+
+# ---- 仮定ルートの政権交代（イベントから呼ぶ）。日英同盟がまだ発効していなければ止める ----
+JMF_JAP_block_alliance_if_pending = {
+	if = {
+		limit = { NOT = { has_global_flag = JMF_AJ_alliance_in_force } }
+		set_global_flag = JMF_AJ_alliance_blocked
+	}
+}

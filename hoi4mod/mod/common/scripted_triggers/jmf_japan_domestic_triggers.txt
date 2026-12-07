@@ -1,0 +1,40 @@
+# JMF: 日本の内政のスクリプト条件（担当 2a: japan-domestic）
+
+# 州のスコープ：日本の本土・北海道の州（台湾・琉球・南洋を除く）
+# 282 関東（江戸）・528 北九州・529 中国・530 四国・531 関西（京都）・532 東海・533 北東北・534 北陸・535 中部・
+# 536 北海道・1018 南九州・1019 南東北・1020 山陰
+JMF_JAP_is_home_state = {
+	OR = {
+		state = 282
+		state = 528
+		state = 529
+		state = 530
+		state = 531
+		state = 532
+		state = 533
+		state = 534
+		state = 535
+		state = 536
+		state = 1018
+		state = 1019
+		state = 1020
+	}
+}
+
+# 国のスコープ：議会主導の主線にいる（仮定ルートに入っていない民主主義の政府）
+JMF_JAP_on_parliamentary_line = {
+	has_government = democratic
+	NOT = { has_country_flag = JMF_JAP_hypothetical_route }
+}
+
+# 国のスコープ：勢力均衡が領国寄り（元老院の寡頭政の条件）
+JMF_JAP_bop_fief_leaning = {
+	has_power_balance = { id = JMF_JAP_bop }
+	power_balance_value = { id = JMF_JAP_bop value > 0.4 }
+}
+
+# 国のスコープ：勢力均衡が帝国（中央）寄り（全面奉還と国家改造の条件）
+JMF_JAP_bop_imperial_leaning = {
+	has_power_balance = { id = JMF_JAP_bop }
+	power_balance_value = { id = JMF_JAP_bop value < -0.3 }
+}

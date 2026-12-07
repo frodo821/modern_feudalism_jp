@@ -1,0 +1,6 @@
+# JMF: 日英同盟の加盟規則のグループ（担当 C: europe-usa）
+rule_group_jmf_treaty = {
+	rules = {
+		joining_rule_jmf_treaty_parties_only
+	}
+}

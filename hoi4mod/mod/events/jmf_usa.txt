@@ -1,0 +1,139 @@
+# JMF: 米国の分岐イベント（担当 C: europe-usa、名前空間 jmf_usa）
+# 典拠: wiki/diplomacy/us-politics-1937-1940.md, wiki/diplomacy/us-germany-relations.md,
+#       wiki/economy/us-economic-strategy.md, wiki/events/us-election-1940.md, wiki/events/winter-war.md,
+#       wiki/military/containment-strategy.md
+# 1940年の大統領選挙そのものはバニラの usa.7 を上書きした events/USA.txt で扱う（デューイ対ローズヴェルト）。
+
+add_namespace = jmf_usa
+
+# ラインラント再武装: 米国はこれを容認せず、米独の接近が止まる
+country_event = {
+	id = jmf_usa.1
+	title = jmf_usa.1.t
+	desc = jmf_usa.1.d
+	picture = GFX_report_event_FDR_speech
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		has_global_flag = rhineland_remilitarized
+		country_exists = GER
+	}
+
+	mean_time_to_happen = { days = 2 }
+
+	option = {
+		name = jmf_usa.1.a
+		add_opinion_modifier = { target = GER modifier = JMF_rhineland_rejected }
+		reverse_add_opinion_modifier = { target = GER modifier = JMF_rhineland_rejected }
+	}
+}
+
+# 1937年海軍拡張法（両洋で同時に主要な作戦を遂行できる海軍への転換）
+# 成立日は wiki で未決（1月の日英同盟条約の公表と4月の発効の間）。MOD では 1937-03-15 とする
+country_event = {
+	id = jmf_usa.2
+	title = jmf_usa.2.t
+	desc = jmf_usa.2.d
+	picture = GFX_report_event_usa_heavy_cruiser
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		NOT = { has_completed_focus = USA_two_ocean_navy_act }
+	}
+
+	option = {
+		name = jmf_usa.2.a
+		set_global_flag = JMF_USA_naval_expansion_act_1937
+		complete_national_focus = USA_two_ocean_navy_act
+		news_event = { id = jmf_news.7 hours = 6 }
+	}
+}
+
+# 1940-06-28 共和党大会: デューイを大統領候補、ヴァンデンバーグを副大統領候補に指名
+country_event = {
+	id = jmf_usa.3
+	title = jmf_usa.3.t
+	desc = jmf_usa.3.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		has_government = democratic
+	}
+
+	option = {
+		name = jmf_usa.3.a
+		set_country_flag = JMF_USA_dewey_nominated
+	}
+}
+
+# 1940-07-18 民主党大会: ローズヴェルトを三選に向け指名、副大統領候補はウォレス
+country_event = {
+	id = jmf_usa.4
+	title = jmf_usa.4.t
+	desc = jmf_usa.4.d
+	picture = GFX_report_event_FDR_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		has_government = democratic
+	}
+
+	option = {
+		name = jmf_usa.4.a
+		set_country_flag = JMF_USA_fdr_third_term_nominated
+	}
+}
+
+# 1940-11-06 中華民国（広州）への2,500万ドルの民間向け借款の打診
+# 中華民国が条件の変更を求め、省・供給者ごとの個別交渉に分かれた。12月4日時点で支払いは0ドル
+country_event = {
+	id = jmf_usa.5
+	title = jmf_usa.5.t
+	desc = jmf_usa.5.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		country_exists = ROC
+		NOT = { has_war_with = ROC }
+	}
+
+	option = {
+		name = jmf_usa.5.a
+		set_global_flag = JMF_USA_ROC_credit_offered
+		add_opinion_modifier = { target = ROC modifier = JMF_supports_roc }
+		reverse_add_opinion_modifier = { target = ROC modifier = JMF_supports_roc }
+		news_event = { id = jmf_news.19 hours = 6 }
+	}
+}
+
+# 1939-12-12 米国はフィンランドへの追加援助を承認しない
+country_event = {
+	id = jmf_usa.6
+	title = jmf_usa.6.t
+	desc = jmf_usa.6.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		country_exists = FIN
+		FIN = { has_war_with = SOV }
+	}
+
+	option = {
+		name = jmf_usa.6.a
+		set_country_flag = JMF_USA_no_aid_to_finland
+	}
+}

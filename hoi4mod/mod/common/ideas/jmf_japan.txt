@@ -1,0 +1,144 @@
+# 日本の国家精神（担当A：japan-setup）。バニラ common/ideas/japan.txt は上書きしない
+# 値はすべて［MOD独自］。docs/decisions.md（日本）参照
+# 典拠は各精神の直前のコメント
+
+ideas = {
+	country = {
+
+		# 近代封建制：世襲領主249家が行政・徴税・警察・司法を保持。人口7,800万のうち約5,500万が領国
+		# 典拠：wiki/concepts/modern-feudalism.md, wiki/economy/fief-finance-1937.md, wiki/institutions/lordship-rights.md
+		JMF_JAP_modern_feudalism = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = -0.10
+				mobilization_laws_cost_factor = 0.25
+				economy_cost_factor = 0.15
+			}
+		}
+
+		# 元老院の首班指名：首班指名は元老院の専権。単一会派の過半数は無く、三会派以上の連合が要る
+		# 典拠：wiki/institutions/cabinet-system.md, wiki/politics/genroin-clubs.md, wiki/politics/party-cabinets.md
+		JMF_JAP_genroin_nomination = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = AFG_parliament_building
+			modifier = {
+				drift_defence_factor = 0.15
+				political_advisor_cost_factor = 0.20
+				stability_factor = 0.05
+			}
+		}
+
+		# 開戦には元老院の同意：対外戦争の開始には元老院の同意が要る。戦時公債は両院の議決
+		# 典拠：wiki/institutions/imperial-constitution.md（原則#3）, wiki/military/imperial-army.md
+		JMF_JAP_war_requires_genroin_consent = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				justify_war_goal_time = 0.50
+				generate_wargoal_tension = 0.25
+			}
+		}
+
+		# 文民統制：天皇に固有の統帥大権は無く、軍は議会内の利益集団としてのみ政治に関わる
+		# 典拠：wiki/institutions/supreme-command.md
+		JMF_JAP_civilian_control = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+				command_power_gain_mult = -0.10
+				stability_factor = 0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		# 華族の資産支配：華族770家が民間純資産の約50%を持つ。恒常的な資産保有税は無い
+		# 典拠：wiki/economy/lord-houses-economy.md, wiki/economy/national-wealth-1937.md
+		JMF_JAP_kazoku_asset_dominance = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = ETH_taxed_nobility
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		# 1925年財政原則：資本予算は建設公債、経常予算は租税で均衡。艦艇建造は建設公債の対象。
+		# 増税・中央銀行の直接引受は無い
+		# 典拠：wiki/economy/fiscal-principles-1925.md, wiki/politics/cabinet-1936.md
+		JMF_JAP_fiscal_principles_1925 = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_economic_recovery
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				production_speed_dockyard_factor = 0.10
+				conversion_cost_civ_to_mil_factor = 0.25
+			}
+		}
+
+		# 社会的協調主義：独立労組と中央労働協議会、労災・疾病・老齢・失業保険
+		# 典拠：wiki/politics/labor-social-policy.md
+		JMF_JAP_social_concertation = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = FIN_finnish_federation_of_trade_unions_light
+			modifier = {
+				stability_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		# 海上通商防衛協定：1930年の日英協定と1932年の追加議定書（1937年の同盟の前段階）
+		# 典拠：wiki/diplomacy/anglo-japanese-maritime-defense-agreement.md, wiki/military/navy-strategy.md, docs/research/world.md §4.3
+		JMF_JAP_maritime_trade_defence_agreement = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_convoys
+			modifier = {
+				convoy_escort_efficiency = 0.10
+				trade_opinion_factor = 0.20
+			}
+		}
+
+		# 官民共同備蓄：1929〜31年の価格低落期に積んだ石油・石炭・鉄鉱石・米などの戦略備蓄
+		# 典拠：wiki/economy/strategic-stockpile.md
+		JMF_JAP_strategic_stockpile = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fuel_reserves
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.15
+				max_fuel_factor = 0.25
+			}
+		}
+
+		# 昭和天皇（立憲君主）：形式は欽定・実態は協約の憲法。統帥大権は無い
+		# 典拠：wiki/institutions/imperial-house-law.md, wiki/institutions/imperial-constitution.md
+		JMF_JAP_showa_emperor = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_political_support
+			modifier = {
+				stability_factor = 0.05
+				drift_defence_factor = 0.10
+			}
+		}
+	}
+}

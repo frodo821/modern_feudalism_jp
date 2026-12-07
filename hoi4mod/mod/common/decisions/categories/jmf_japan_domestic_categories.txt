@@ -1,0 +1,31 @@
+# JMF: 日本の内政のディシジョンの分類（担当 2a: japan-domestic）
+
+# 領主権と勢力均衡（BOP JMF_JAP_bop の decision_category。勢力均衡の画面にも出る）
+JMF_JAP_lordship_decisions = {
+	icon = GFX_decision_category_generic_political_actions
+	picture = GFX_decision_cat_picture_JAP_imperial_influence_diet
+	priority = 60
+	allowed = { original_tag = JAP }
+	visible = { has_power_balance = { id = JMF_JAP_bop } }
+}
+
+# 元老院の倶楽部への個別説明（進歩・改進内閣は公式の与党会派を持たない）
+JMF_JAP_genroin_club_decisions = {
+	icon = GFX_decision_category_generic_democracy
+	picture = GFX_decision_cat_picture_JAP_imperial_influence_hirohito
+	priority = 55
+	allowed = { original_tag = JAP }
+	visible = {
+		has_country_flag = JMF_JAP_cabinet_progressive_kaishin
+		JMF_JAP_on_parliamentary_line = yes
+	}
+}
+
+# 北海道の開発
+JMF_JAP_hokkaido_decisions = {
+	icon = GFX_decision_category_generic_industry
+	picture = GFX_decision_cat_picture_JAP_workers_celebrating
+	priority = 50
+	allowed = { original_tag = JAP }
+	visible = { has_completed_focus = JMF_JAP_hokkaido_development_capital }
+}

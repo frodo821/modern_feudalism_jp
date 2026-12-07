@@ -1,0 +1,23 @@
+# JMF: vanilla history/states/750-Changde.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 750
+	name = "STATE_750"
+	provinces = { 4896 5030 7101 7201 7279 7434 10006 10757 12086 12414 }
+	manpower = 8000000
+	buildings_max_level_factor = 1.000
+	state_category = town
+	history = {
+		owner = ROC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
+			air_base = 2
+		}
+		victory_points = { 7101 10 }
+	}
+	local_supplies = 0.0
+}

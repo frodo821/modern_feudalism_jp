@@ -1,0 +1,23 @@
+# JMF: 日英同盟の加盟規則（担当 C: europe-usa）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md（同盟の当事国は日英。豪州・NZは1937年に第1・2条に加入。
+#       カナダ・南アフリカ・アイルランドは加入しない）
+# 加盟できるのは条約当事国として JMF_AJ_treaty_party フラグを持つ国のみ。フラグはスクリプトが付ける。
+
+joining_rule_jmf_treaty_parties_only = {
+	type = joining_rules
+	visible = {
+		has_country_flag = JMF_AJ_treaty_party
+	}
+	can_remove = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
+	}
+	trigger = {
+		custom_trigger_tooltip = {
+			tooltip = JMF_joining_rule_treaty_parties_only_tt
+			has_country_flag = JMF_AJ_treaty_party
+		}
+	}
+}

@@ -1,0 +1,26 @@
+# JMF: vanilla history/states/621-China 18.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 621
+	name = "STATE_621"
+	manpower = 1582100
+	state_category = pastoral
+	resources = {
+		coal = 7
+	}
+	history = {
+		owner = SHX
+		add_core_of = SHX
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 7158 1 }
+		victory_points = { 7631 1 }
+		buildings = {
+			infrastructure = 1
+			industrial_complex = 1
+		}
+	}
+	provinces = { 2087 4525 7158 7631 10424 10629 12403 12609 12880 }
+	buildings_max_level_factor = 1.000
+	local_supplies = 4.0
+}

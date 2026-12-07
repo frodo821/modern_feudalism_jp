@@ -1,0 +1,71 @@
+﻿# JMF: 大韓帝国陸軍（第1波 B）。兵力は wiki の推計（diplomacy/chinese-warlords.md ほか）を目安に MOD で配分
+
+division_template = {
+	name = "近衛師団"
+	division_names_group = KOR_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "歩兵師団"
+	division_names_group = KOR_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "近衛師団"
+		location = 7125
+		division_template = "近衛師団"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "第1師団"
+		location = 4052
+		division_template = "歩兵師団"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "第2師団"
+		location = 6928
+		division_template = "歩兵師団"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "第3師団"
+		location = 4056
+		division_template = "歩兵師団"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "第4師団"
+		location = 11977
+		division_template = "歩兵師団"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.9
+	}
+}

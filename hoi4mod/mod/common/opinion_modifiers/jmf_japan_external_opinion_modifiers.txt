@@ -1,0 +1,52 @@
+# JMF: 日本の対外関係の評価修正（担当 2b-external）。値は［MOD独自］
+# 典拠：wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/diplomacy/china-1937-1940.md,
+#       wiki/diplomacy/korea-strategy.md, wiki/history/1938-1940-european-war.md
+opinion_modifiers = {
+	# 第二次ロンドン会議の決裂後の日英海軍の協議
+	JMF_AJ_naval_consultation = {
+		value = 15
+	}
+	# 日英同盟の交渉（1936-06-01〜）
+	JMF_AJ_negotiations = {
+		value = 20
+	}
+	# 豪州・NZの日本海軍への基地使用の同意（1938）
+	JMF_dominion_base_consent = {
+		value = 20
+	}
+	# 朝鮮独立保障の再確認
+	JMF_korea_guarantee_reaffirmed = {
+		value = 30
+	}
+	# 日英による中国諸省聯合の財政・交通・借款の共同管理と支援
+	JMF_federation_support = {
+		value = 25
+	}
+	# 日本の対フィンランド援助
+	JMF_finland_aid = {
+		value = 30
+	}
+	# 聯合への追加警備派兵の不成立（1939年秋）
+	JMF_extra_deployment_refused = {
+		value = -10
+		decay = 0.5
+	}
+	# 日英の限定海軍示威（米華借款への対応）
+	JMF_naval_demonstration = {
+		value = -25
+		decay = 0.5
+	}
+	# 日本の対独参戦
+	JMF_JAP_joint_belligerent = {
+		value = 25
+	}
+	# ［仮定ルート］日英同盟を結ばない独自の海洋路線
+	JMF_independent_course = {
+		value = -30
+		decay = 0.5
+	}
+	# ［仮定ルート］日米の和解
+	JMF_us_japanese_rapprochement = {
+		value = 35
+	}
+}

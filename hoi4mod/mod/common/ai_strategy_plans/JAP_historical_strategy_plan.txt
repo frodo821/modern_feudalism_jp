@@ -1,0 +1,55 @@
+# JMF: バニラ 1.20 の common/ai_strategy_plans/JAP_historical_strategy_plan.txt を全面上書き（担当 2b-external）
+# バニラの計画（日中戦争・南進・枢軸の国家方針の順序）は本 MOD の国家方針ツリーに無いので、主線（wiki の世界線）の計画に置き換えた。
+# ここに並べるのは対外・軍事の枝（2b）の主線の国家方針だけ。内政・経済の枝（2a、common/national_focus/japan.txt）は各国家方針の ai_will_do に任せる。
+# 2a が主線の国家方針をここに加えたいときは docs/handoff.md で 2b に依頼する。
+# 史実の日付の出来事（同盟の各段階・参戦など）は国家方針ではなくイベントで起きるので、この順序に依存しない。
+
+JMF_JAP_main_line_plan = {
+	name = "JMF Japan main line plan"
+	desc = "Anglo-Japanese alliance, aviation-first navy, no war in China (wiki worldline)"
+
+	allowed = {
+		original_tag = JAP
+	}
+	enable = {
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+	abort = {
+		OR = {
+			has_government = fascism
+			has_government = communism
+		}
+	}
+
+	ai_national_focuses = {
+		JMF_JAP_aviation_first_doctrine
+		JMF_JAP_second_london_conference
+		JMF_JAP_open_alliance_negotiations
+		JMF_JAP_initial_treaty_text
+		JMF_JAP_core_construction_plan
+		JMF_JAP_sign_alliance_treaty
+		JMF_JAP_alliance_in_force
+		JMF_JAP_large_fleet_carriers
+		JMF_JAP_escort_carriers
+		JMF_JAP_aa_battleships
+		JMF_JAP_three_missions
+		JMF_JAP_island_base_survey
+		JMF_JAP_emergency_programme
+		JMF_JAP_kuril_bonin_bases
+		JMF_JAP_eastern_duties
+		JMF_JAP_sealane_defence_takeover
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

@@ -1,0 +1,26 @@
+# JMF: vanilla history/states/1037 - Chongqing.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1037
+	name = "STATE_1037"
+	resources = { }
+	history = {
+		owner = SIC
+		add_core_of = SIC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+			industrial_complex = 1
+			air_base = 2
+		}
+		victory_points = { 6999 20 }
+		victory_points = { 11972 1 }
+	}
+	provinces = { 4431 6999 7240 11972 12705 }
+	manpower = 31777980
+	buildings_max_level_factor = 1.000
+	state_category = city
+	local_supplies = 0.0
+}

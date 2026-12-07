@@ -1,0 +1,233 @@
+# JMF: 欧州・米国の国民精神（担当 C: europe-usa）
+# 典拠: wiki/events/franco-german-war-1939.md, wiki/events/western-campaign-1940.md, wiki/events/winter-war.md,
+#       wiki/events/american-civil-war-avoided.md, wiki/diplomacy/anglo-japanese-alliance-1937.md
+# 戦況を wiki の結果（1940-12-04 までフランス・ベルギーが降伏しない、冬戦争が年末まで続く）に寄せるための補正。
+# 数値は［MOD独自］。docs/decisions.md の欧米節を参照。
+
+ideas = {
+	country = {
+
+		# フランス: 英国抜きの単独参戦と持久構想（1939-09〜。終わりは JMF_france_protection_active）
+		JMF_FRA_war_alone = {
+			picture = generic_wall_line
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					JMF_france_protection_active = no
+					NOT = { has_war_with = GER }
+				}
+			}
+			modifier = {
+				army_core_defence_factor = 0.20
+				army_defence_factor = 0.10
+				max_dig_in = 5
+				surrender_limit = 0.30
+			}
+		}
+
+		# ベルギー: 国土防衛（1940-09-10〜。終わりは JMF_france_protection_active）
+		JMF_BEL_defence_of_the_realm = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					JMF_france_protection_active = no
+					has_war = no
+				}
+			}
+			modifier = {
+				army_core_defence_factor = 0.25
+				army_defence_factor = 0.15
+				max_dig_in = 5
+				surrender_limit = 0.35
+			}
+		}
+
+		# ドイツ: 英国参戦を承知の西方攻勢の負担（1940-09-10〜1941-03）
+		JMF_GER_western_offensive_strain = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				date > 1941.3.1
+			}
+			modifier = {
+				army_attack_factor = -0.10
+				war_support_weekly = -0.001
+			}
+		}
+
+		# ドイツ: ミューズ渡河の失敗（1940-11-23〜1941-03）
+		JMF_GER_meuse_setback = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				date > 1941.3.1
+			}
+			modifier = {
+				army_attack_factor = -0.10
+				army_org_factor = -0.05
+			}
+		}
+
+		# ドイツ: 大規模攻勢の停止と冬季防御（1940-12-01〜1941-03）
+		JMF_GER_winter_defence = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				date > 1941.3.1
+			}
+			modifier = {
+				army_defence_factor = 0.10
+				army_attack_factor = -0.15
+			}
+		}
+
+		# フィンランド: 冬戦争の抵抗（1939-11-30〜停戦・講和まで）
+		JMF_FIN_winter_war_resistance = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					NOT = { has_war_with = SOV }
+					date > 1941.6.1
+				}
+			}
+			modifier = {
+				army_core_defence_factor = 0.30
+				army_defence_factor = 0.10
+				surrender_limit = 0.50
+				max_dig_in = 5
+			}
+		}
+
+		# ソ連: 冬戦争の苦戦と再編（1939-11-30〜停戦・講和まで）
+		JMF_SOV_winter_war_friction = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					NOT = { has_war_with = FIN }
+					date > 1941.6.1
+				}
+			}
+			modifier = {
+				army_attack_factor = -0.25
+				army_org_factor = -0.10
+			}
+		}
+
+		# 自治領: 参戦は各自治領が自らの手続きで決める（英国の参戦に自動で加わらない）
+		JMF_dominion_own_war_decision = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			rule = {
+				can_decline_call_to_war = yes
+			}
+			modifier = {
+				ai_call_ally_desire_factor = -1000
+			}
+		}
+
+		# 米国: 州権の強い連邦制（内戦の回避）。軽い風味付けにとどめる
+		JMF_USA_states_rights_federation = {
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.05
+			}
+		}
+		# 観戦試験1回目の修正: 戦況の安全弁（フランスの降伏進行度が上がったときのドイツの作戦休止）
+		JMF_GER_operational_pause = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.50
+			}
+		}
+
+		# 同: フィンランドの降伏進行度が上がったときのソ連の作戦休止
+		JMF_SOV_operational_pause = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.50
+			}
+		}
+	}
+
+	# 観戦試験1回目の修正: 戦争への引き込みを止める隠し国民精神
+	hidden_ideas = {
+
+		# 日本: 同盟条約第3条（共同参戦には事前の合意）。英国の呼びかけを断れる。
+		# JMF_form_anglo_japanese_alliance で付け、JMF_JAP_enter_war_with_germany で外す
+		JMF_JAP_alliance_prior_agreement = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			rule = {
+				can_decline_call_to_war = yes
+			}
+			modifier = {
+				ai_join_ally_desire_factor = -10000
+			}
+		}
+
+		# 枢軸側の非交戦（イタリアは1941-01-01まで、ほかは1941-04-06まで）
+		JMF_axis_non_belligerence = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				OR = {
+					AND = {
+						original_tag = ITA
+						date > 1941.1.1
+					}
+					date > 1941.4.6
+				}
+			}
+			rule = {
+				can_decline_call_to_war = yes
+			}
+			modifier = {
+				ai_join_ally_desire_factor = -10000
+				ai_call_ally_desire_factor = -10000
+			}
+		}
+
+		# ドイツ: 枢軸の他国を戦争に呼ばない（1941-01-01まで）
+		JMF_GER_no_calls_to_allies = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = {
+				date > 1941.1.1
+			}
+			modifier = {
+				ai_call_ally_desire_factor = -10000
+			}
+		}
+	}
+}

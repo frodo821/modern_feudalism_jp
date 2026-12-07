@@ -1,0 +1,34 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 1020
+	name = "STATE_1020" # San'in
+	manpower = 1111000
+	state_category = rural
+
+	history = { 
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			arms_factory = 1 # 松江松平家の電気炉特殊鋼
+
+			infrastructure = 2
+			industrial_complex = 1 # 鳥取池田家の水力
+
+		}
+
+		victory_points = {
+			10055 1 # Tottori
+		}
+
+	}
+
+	provinces = {
+		1167 1191 7050 7145 10055 
+	}
+
+	local_supplies = 0.0 
+}

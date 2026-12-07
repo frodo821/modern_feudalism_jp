@@ -1,0 +1,7 @@
+# JMF: 東アジア再編（第1波 B）で新設する国タグ
+ROC = "countries/JMF Republic of China Canton.txt"	# 中華民国（広州）
+FNG = "countries/JMF Fengtian.txt"	# 奉天（奉天系の地方軍事政権）
+JLN = "countries/JMF Jilin.txt"	# 吉林
+HLJ = "countries/JMF Heilongjiang.txt"	# 黒竜江
+GZH = "countries/JMF Guizhou.txt"	# 貴州
+FUJ = "countries/JMF Fujian.txt"	# 福建

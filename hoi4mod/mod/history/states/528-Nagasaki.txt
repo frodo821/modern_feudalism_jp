@@ -1,0 +1,58 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 528
+	name = "STATE_528" # North Kyushu
+	manpower = 6046000 # was 9069000
+
+	state_category = large_city
+
+	resources = {
+		chromium = 5 # 国内産2万トン対需要20万トン
+		coal = 15 # initial distribution
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			infrastructure = 4 #was: 7
+			air_base = 3
+			dockyard = 4 # 佐世保・長崎、鍋島家の造船
+			arms_factory = 1
+			industrial_complex = 2 # 製鉄・石炭
+
+			9950 = {
+				naval_base = 6
+			}
+
+		}
+
+		victory_points = {
+			1025 10 # Kokura
+		}
+
+		victory_points = {
+			9950 15 # Nagasaki
+		}
+
+		victory_points = {
+			7110 5 # Fukuoka
+		}
+
+		victory_points = {
+			11925 5 # Kumamoto
+		}
+
+
+	}
+
+	provinces = {
+		1025 1158 4027 4164 7110 9950 10011 10020 10092 11925 
+	}
+
+	local_supplies = 10.0 
+}

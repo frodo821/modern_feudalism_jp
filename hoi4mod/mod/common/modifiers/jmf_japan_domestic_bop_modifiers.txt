@@ -1,0 +1,18 @@
+# JMF: 日本の勢力均衡（JMF_JAP_bop）に付ける静的修正（担当 2a: japan-domestic）
+# add_power_balance_modifier / remove_power_balance_modifier で付け外しする。値は［MOD独自］
+# 正の値は領国へ、負の値は帝国へ動かす
+
+# 領国自治の尊重（国家方針 JMF_JAP_respect_fief_autonomy）：領主層の自律が少しずつ強まる
+JMF_JAP_bop_fief_autonomy_drift = {
+	power_balance_weekly = 0.005
+}
+
+# 領主権奉還の奨励（国家方針 JMF_JAP_encourage_lordship_surrender）：奉還地が帝国直轄として広がる
+JMF_JAP_bop_surrender_drift = {
+	power_balance_weekly = -0.005
+}
+
+# 戦時の動員（国家方針 JMF_JAP_suspend_fiscal_principles）：中央の戦時統制が強まる
+JMF_JAP_bop_war_mobilisation_drift = {
+	power_balance_weekly = -0.004
+}

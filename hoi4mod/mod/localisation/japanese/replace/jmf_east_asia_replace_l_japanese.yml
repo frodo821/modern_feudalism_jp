@@ -1,0 +1,43 @@
+﻿l_japanese:
+ # JMF: 東アジア再編（第1波 B）でバニラのキーの文言を置き換える
+ ### 国名 ###
+ CHI:0 "中国諸省聯合"
+ CHI_DEF:0 "中国諸省聯合"
+ CHI_neutrality:0 "中国諸省聯合"
+ CHI_neutrality_DEF:0 "中国諸省聯合"
+ CHI_democratic:0 "中華聯邦共和国"
+ CHI_democratic_DEF:0 "中華聯邦共和国"
+ KOR:0 "大韓帝国"
+ KOR_DEF:0 "大韓帝国"
+ KOR_ADJ:0 "韓国"
+ KOR_democratic:0 "大韓帝国"
+ KOR_democratic_DEF:0 "大韓帝国"
+ KOR_neutrality:0 "大韓帝国"
+ KOR_neutrality_DEF:0 "大韓帝国"
+ KOR_neutrality_ADJ:0 "韓国"
+ KOR_fascism:0 "大韓帝国"
+ KOR_fascism_DEF:0 "大韓帝国"
+ KOR_fascism_ADJ:0 "韓国"
+ KOR_communism:0 "朝鮮人民共和国"
+ KOR_communism_DEF:0 "朝鮮人民共和国"
+ XIC:0 "陝西"
+ XIC_DEF:0 "陝西"
+ XIC_ADJ:0 "陝西"
+ XIC_neutrality:0 "陝西"
+ XIC_neutrality_DEF:0 "陝西"
+ XIC_neutrality_ADJ:0 "陝西"
+ SIC_neutrality:0 "四川"
+ SIC_neutrality_DEF:0 "四川"
+
+ ### 州名（北京は改称されず、奉天は遼寧と改称されず、樺太は日本領にならない）###
+ STATE_608:0 "北京"
+ STATE_716:0 "奉天"
+ STATE_609:0 "唐山"
+ STATE_537:0 "南サハリン"
+
+ ### 勝利点 ###
+ VICTORY_POINTS_9843:0 "北京"
+ VICTORY_POINTS_4572:0 "長春"
+ VICTORY_POINTS_7125:0 "漢城"
+ VICTORY_POINTS_12446:0 "ウラジーミロフカ"
+ VICTORY_POINTS_4205:0 "威海衛"

@@ -1,0 +1,392 @@
+# JMF: 東アジア（第1波 B）。1928年以来の停戦（wiki: diplomacy/china-federation.md）を保つため、1939年秋の中華民国の限定攻勢より前に、
+# 中国の諸勢力（is_literally_china）と朝鮮の AI が互いに戦争を始めないようにする。宣戦は国家方針やイベントで起こす（第2波）
+
+JMF_EA_no_war_on_CHI_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = CHI }
+		NOT = { has_war_with = CHI }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = CHI
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = CHI
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_ROC_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = ROC }
+		NOT = { has_war_with = ROC }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = ROC
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = ROC
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_GXC_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = GXC }
+		NOT = { has_war_with = GXC }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = GXC
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = GXC
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_FNG_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = FNG }
+		NOT = { has_war_with = FNG }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = FNG
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = FNG
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_JLN_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = JLN }
+		NOT = { has_war_with = JLN }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = JLN
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = JLN
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_HLJ_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = HLJ }
+		NOT = { has_war_with = HLJ }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = HLJ
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = HLJ
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_GZH_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = GZH }
+		NOT = { has_war_with = GZH }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = GZH
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = GZH
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_FUJ_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = FUJ }
+		NOT = { has_war_with = FUJ }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = FUJ
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = FUJ
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_SIC_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = SIC }
+		NOT = { has_war_with = SIC }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = SIC
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = SIC
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_XIC_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = XIC }
+		NOT = { has_war_with = XIC }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = XIC
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = XIC
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_XSM_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = XSM }
+		NOT = { has_war_with = XSM }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = XSM
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = XSM
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_SHX_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = SHX }
+		NOT = { has_war_with = SHX }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = SHX
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = SHX
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_YUN_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = YUN }
+		NOT = { has_war_with = YUN }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = YUN
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = YUN
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_SIK_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = SIK }
+		NOT = { has_war_with = SIK }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = SIK
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = SIK
+		value = -50
+	}
+}
+
+JMF_EA_no_war_on_KOR_before_1939 = {
+	allowed = {
+		OR = {
+			is_literally_china = yes
+			original_tag = KOR
+		}
+	}
+	enable = {
+		date < 1939.9.1
+		NOT = { original_tag = KOR }
+		NOT = { has_war_with = KOR }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = KOR
+		value = -2000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = KOR
+		value = -50
+	}
+}

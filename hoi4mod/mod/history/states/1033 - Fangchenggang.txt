@@ -1,0 +1,25 @@
+# JMF: vanilla history/states/1033 - Fangchenggang.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1033
+	name = "STATE_1033"
+	manpower = 4145000
+	state_category = town
+	resources = { }
+	history = {
+		owner = ROC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			10004 = {
+				naval_base = 1
+				coastal_bunker = 1
+			}
+		}
+		victory_points = { 10004 1 }
+	}
+	provinces = { 1018 4023 4160 7135 7192 10004 10105 11926 }
+	local_supplies = 1.0
+}

@@ -1,0 +1,574 @@
+# JMF: 欧州・米国のAI戦略（担当 C: europe-usa）
+# 典拠: wiki/events/europe-1937-1939.md, wiki/events/franco-german-war-1939.md, wiki/events/western-campaign-1940.md,
+#       wiki/events/winter-war.md, wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/diplomacy/us-politics-1937-1940.md
+# バニラのAI戦略は消さずに、値の大きな負の戦略を重ねて打ち消す（AI戦略は加算される）。
+# 1940-12-04 以後は wiki に記述がないため、多くの戦略は 1941 年初めに切れる（docs/decisions.md 参照）。
+
+############################################################
+# 英国
+############################################################
+
+# ポーランドに保障を与えず、同盟もしない
+JMF_ENG_no_poland_commitment = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_global_flag = JMF_no_uk_guarantee_to_poland
+		NOT = { has_war_with = GER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = protect id = POL value = -1000 }
+	ai_strategy = { type = alliance id = POL value = -1000 }
+	ai_strategy = { type = diplo_action_desire id = POL target = guarantee value = -99999 }
+}
+
+# ベルギー・オランダを守る（1939年春の警告以後）
+JMF_ENG_protect_low_countries = {
+	allowed = { original_tag = ENG }
+	enable = {
+		date > 1939.3.30
+		has_government = democratic
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = protect id = BEL value = 300 }
+	ai_strategy = { type = protect id = HOL value = 300 }
+}
+
+# 英国の参戦前はフランスと同じ陣営に入らず、ドイツに自ら宣戦しない
+JMF_ENG_armed_neutrality = {
+	allowed = { original_tag = ENG }
+	enable = {
+		NOT = { has_global_flag = JMF_UK_at_war_with_GER }
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = FRA value = -1000 }
+	ai_strategy = { type = declare_war id = GER value = -99999 }
+	ai_strategy = { type = send_volunteers_desire id = FIN value = -1000 }
+}
+
+# 参戦後もフランスとは陣営を組まず共同交戦にとどめる。自治領・日本は呼ばない（各自の手続きで参戦する）
+JMF_ENG_dont_call_partners = {
+	allowed = { original_tag = ENG }
+	enable = {
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = FRA value = -1000 }
+	ai_strategy = { type = diplo_action_desire id = AST target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = NZL target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = CAN target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = SAF target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_acceptance id = JAP target = call_allies value = -99999 }
+}
+
+# 日本の参戦は日英の事前の合意（条約第3条）による。合意（第2波がフラグを立てる）までは日本を呼ばない
+JMF_ENG_no_automatic_japanese_entry = {
+	allowed = { original_tag = ENG }
+	enable = {
+		NOT = { has_global_flag = JMF_AJ_joint_war_agreed }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = diplo_action_desire id = JAP target = call_allies value = -99999 }
+}
+
+# 米国とは戦争しない（相互に仮想敵視しつつ非交戦）
+JMF_ENG_no_war_with_usa = {
+	allowed = { original_tag = ENG }
+	enable = { date < 1941.1.1 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = USA value = -99999 }
+	ai_strategy = { type = befriend id = USA value = -50 }
+}
+
+# 日英同盟の陣営は条約当事国のみ。ほかの国を誘わない（観戦試験1回目: 加盟規則が効かなかった）。除外は on_daily_ENG
+JMF_ENG_treaty_parties_only = {
+	allowed = { original_tag = ENG }
+	enable = { has_global_flag = JMF_AJ_alliance_in_force }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = HOL value = -1000 }
+	ai_strategy = { type = alliance id = BEL value = -1000 }
+	ai_strategy = { type = alliance id = LUX value = -1000 }
+	ai_strategy = { type = alliance id = NOR value = -1000 }
+	ai_strategy = { type = alliance id = DEN value = -1000 }
+	ai_strategy = { type = alliance id = SWE value = -1000 }
+	ai_strategy = { type = alliance id = YUG value = -1000 }
+	ai_strategy = { type = alliance id = GRE value = -1000 }
+	ai_strategy = { type = alliance id = ETH value = -1000 }
+	ai_strategy = { type = alliance id = CAN value = -1000 }
+	ai_strategy = { type = alliance id = SAF value = -1000 }
+	ai_strategy = { type = alliance id = POL value = -1000 }
+	ai_strategy = { type = alliance id = TUR value = -1000 }
+}
+
+# 中立国は英仏の陣営に入らず、呼びかけにも応じない（1941-04-06まで）
+JMF_neutrals_stay_out = {
+	allowed = {
+		OR = {
+			original_tag = HOL
+			original_tag = BEL
+			original_tag = LUX
+			original_tag = NOR
+			original_tag = DEN
+			original_tag = SWE
+			original_tag = YUG
+			original_tag = GRE
+			original_tag = TUR
+		}
+	}
+	enable = { date < 1941.4.6 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = ENG value = -1000 }
+	ai_strategy = { type = alliance id = FRA value = -1000 }
+	ai_strategy = { type = diplo_action_acceptance id = ENG target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_acceptance id = FRA target = call_allies value = -99999 }
+}
+
+############################################################
+# 自治領・日本（英国の陣営の参戦手続き）
+############################################################
+
+# 自治領は英国の呼びかけに自動では応じない。参戦はイベント（jmf_europe.15〜18）で行う
+JMF_dominions_decide_own_war = {
+	allowed = {
+		OR = {
+			original_tag = AST
+			original_tag = NZL
+			original_tag = CAN
+			original_tag = SAF
+		}
+	}
+	enable = {
+		date < 1941.1.1
+		NOT = { has_war_with = GER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = diplo_action_acceptance id = ENG target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = ENG target = join_allies value = -99999 }
+}
+
+# 日本（AI）は英国の呼びかけに自動では応じない。日英の共同承認（JMF_AJ_joint_war_agreed）の後に第2波が参戦させる
+JMF_JAP_no_automatic_war_entry = {
+	allowed = { original_tag = JAP }
+	enable = {
+		NOT = { has_global_flag = JMF_AJ_joint_war_agreed }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = diplo_action_acceptance id = ENG target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = ENG target = join_allies value = -99999 }
+}
+
+############################################################
+# フランス
+############################################################
+
+# 仏波同盟。英国の陣営には入らない
+JMF_FRA_polish_alliance = {
+	allowed = { original_tag = FRA }
+	enable = {
+		date < 1941.1.1
+		has_government = democratic
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = protect id = POL value = 300 }
+	ai_strategy = { type = alliance id = ENG value = -1000 }
+	ai_strategy = { type = alliance id = JAP value = -1000 }
+}
+
+# 1939〜40年: 西部戦線では大規模な攻勢をしない（「限定的な軍事行動」）
+JMF_FRA_limited_action_in_the_west = {
+	allowed = { original_tag = FRA }
+	enable = {
+		has_war_with = GER
+		JMF_before_western_offensive = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		priority = 100
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+# 1940-09-10 以後: ベルギーの防衛に部隊を出す
+JMF_FRA_advance_into_belgium = {
+	allowed = { original_tag = FRA }
+	enable = {
+		has_global_flag = JMF_GER_western_offensive_launched
+		BEL = { has_war_with = GER has_capitulated = no }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_defend_ally_borders id = BEL value = 100 }
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		priority = 50
+		execution_type = careful
+	}
+}
+
+############################################################
+# ドイツ
+############################################################
+
+# 西方攻勢（1940-09-10）まで: 低地諸国・北欧に宣戦せず、フランスに大規模攻勢をかけない
+JMF_GER_no_western_offensive_yet = {
+	allowed = { original_tag = GER }
+	enable = {
+		JMF_before_western_offensive = yes
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = BEL value = -99999 }
+	ai_strategy = { type = declare_war id = HOL value = -99999 }
+	ai_strategy = { type = declare_war id = LUX value = -99999 }
+	ai_strategy = { type = declare_war id = DEN value = -99999 }
+	ai_strategy = { type = declare_war id = NOR value = -99999 }
+	ai_strategy = { type = declare_war id = SWE value = -99999 }
+	ai_strategy = { type = declare_war id = SWI value = -99999 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = YUG value = -99999 }
+	ai_strategy = { type = declare_war id = GRE value = -99999 }
+	ai_strategy = {
+		type = front_control
+		tag = FRA
+		priority = 100
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = { type = invasion_unit_request country_trigger = { always = yes } value = -100 }
+}
+
+# 西方攻勢の発動後（1941-04-06 まで）: 攻撃はベルギー経由のみ。オランダ・ルクセンブルク・北欧には侵攻しない。
+# フランス本土（マジノ線）は攻めない
+JMF_GER_belgium_only = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = JMF_GER_western_offensive_launched
+		date < 1941.4.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = HOL value = -99999 }
+	ai_strategy = { type = declare_war id = LUX value = -99999 }
+	ai_strategy = { type = declare_war id = DEN value = -99999 }
+	ai_strategy = { type = declare_war id = NOR value = -99999 }
+	ai_strategy = { type = declare_war id = SWE value = -99999 }
+	ai_strategy = { type = declare_war id = SWI value = -99999 }
+	ai_strategy = { type = declare_war id = YUG value = -99999 }
+	ai_strategy = { type = declare_war id = GRE value = -99999 }
+	ai_strategy = {
+		type = front_control
+		tag = FRA
+		priority = 50
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = { type = force_concentration_front_factor tag = FRA value = -80 }
+	ai_strategy = { type = force_concentration_target_weight tag = BEL value = 60 }
+	ai_strategy = { type = invasion_unit_request country_trigger = { always = yes } value = -100 }
+}
+
+# 1940-12-01 以後: 大規模攻勢を止めて冬季防御（1941-04-01 まで。観戦試験1回目で 03-01 から延長）
+JMF_GER_winter_halt = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = JMF_GER_winter_defence
+		date < 1941.4.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = BEL priority = 200 execute_order = no manual_attack = no }
+	ai_strategy = { type = front_control tag = FRA priority = 200 execute_order = no manual_attack = no }
+	ai_strategy = { type = front_control tag = ENG priority = 200 execute_order = no manual_attack = no }
+}
+
+# イタリアを戦争に呼ばない（イタリアの参戦は1940-12-04 時点で未確定）
+JMF_GER_dont_call_italy = {
+	allowed = { original_tag = GER }
+	enable = { date < 1941.1.1 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = diplo_action_desire id = ITA target = call_allies value = -99999 }
+}
+
+# 日本と接近しない（防共協定・三国同盟なし）。中国では中華民国を支援する
+JMF_GER_estranged_from_japan = {
+	allowed = { original_tag = GER }
+	enable = { has_global_flag = JMF_GER_JAP_estranged }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = JAP value = -1000 }
+	ai_strategy = { type = befriend id = JAP value = -100 }
+	ai_strategy = { type = declare_war id = JAP value = -1000 }
+}
+
+JMF_GER_support_canton_roc = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_government = fascism
+		country_exists = ROC
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = support id = ROC value = 100 }
+	ai_strategy = { type = befriend id = ROC value = 50 }
+}
+
+# 英国の参戦まで英国とは戦わない／日本とも戦わない（日本の参戦は第2波）
+JMF_GER_avoid_war_with_uk_and_japan = {
+	allowed = { original_tag = GER }
+	enable = {
+		NOT = { has_global_flag = JMF_UK_at_war_with_GER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = JAP value = -99999 }
+}
+
+# 西方攻勢の発動後もフランス本土（マジノ線）は攻めない。JMF_france_protection_active の間（1942-12-31 まで）
+# ［作者決定 2026-12-07］ベルギー経由の攻撃は 1941-04-01 以後はバニラのAIに任せる
+JMF_GER_restraint_toward_france = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = FRA
+		JMF_france_protection_active = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = FRA priority = 250 execute_order = no manual_attack = no }
+	ai_strategy = { type = force_concentration_front_factor tag = FRA value = -80 }
+}
+
+# 安全弁（jmf_europe.40）: 作戦休止中は西部で攻撃しない
+JMF_GER_operational_pause = {
+	allowed = { original_tag = GER }
+	enable = { has_global_flag = JMF_GER_operational_pause }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = FRA priority = 300 execute_order = no manual_attack = no }
+	ai_strategy = { type = front_control tag = BEL priority = 300 execute_order = no manual_attack = no }
+	ai_strategy = { type = front_control tag = ENG priority = 300 execute_order = no manual_attack = no }
+}
+
+# 枢軸陣営に他の独立国を誘わない（イタリアは1941-01-01、ほかは1941-04-06まで）。陣営からの除外は on_daily_GER
+JMF_GER_no_axis_allies = {
+	allowed = { original_tag = GER }
+	enable = { date < 1941.4.6 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = HUN value = -1000 }
+	ai_strategy = { type = alliance id = ROM value = -1000 }
+	ai_strategy = { type = alliance id = BUL value = -1000 }
+	ai_strategy = { type = alliance id = YUG value = -1000 }
+	ai_strategy = { type = diplo_action_desire id = HUN target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = ROM target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = BUL target = call_allies value = -99999 }
+}
+
+JMF_GER_no_axis_italy = {
+	allowed = { original_tag = GER }
+	enable = { date < 1941.1.1 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = ITA value = -1000 }
+}
+
+# ハンガリー・ルーマニア・ブルガリアは1941-04-06まで対仏英戦に加わらない［MOD独自: wiki に記述なし、史実の既定値］
+JMF_axis_minors_neutral = {
+	allowed = {
+		OR = {
+			original_tag = HUN
+			original_tag = ROM
+			original_tag = BUL
+		}
+	}
+	enable = { date < 1941.4.6 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = GER value = -1000 }
+	ai_strategy = { type = diplo_action_acceptance id = GER target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = GER target = join_allies value = -99999 }
+	ai_strategy = { type = declare_war id = FRA value = -99999 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = BEL value = -99999 }
+	ai_strategy = { type = declare_war id = YUG value = -99999 }
+	ai_strategy = { type = declare_war id = GRE value = -99999 }
+}
+
+############################################################
+# イタリア
+############################################################
+
+# イタリアの参戦は1940-12-04時点で未確定 → 1941年まで非交戦（AIのみ）
+JMF_ITA_non_belligerence = {
+	allowed = { original_tag = ITA }
+	enable = {
+		date > 1939.6.1
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = diplo_action_acceptance id = GER target = call_allies value = -99999 }
+	ai_strategy = { type = diplo_action_desire id = GER target = join_allies value = -99999 }
+	ai_strategy = { type = declare_war id = FRA value = -99999 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = BEL value = -99999 }
+	ai_strategy = { type = declare_war id = GRE value = -99999 }
+	ai_strategy = { type = declare_war id = YUG value = -99999 }
+	ai_strategy = { type = declare_war id = EGY value = -99999 }
+	ai_strategy = { type = declare_war id = JAP value = -99999 }
+	ai_strategy = { type = alliance id = GER value = -1000 }
+}
+
+############################################################
+# ソ連・フィンランド
+############################################################
+
+# 冬戦争（1939-11-30）より前にフィンランドを攻めない
+JMF_SOV_wait_for_winter_war = {
+	allowed = { original_tag = SOV }
+	enable = {
+		date < 1939.11.29
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = FIN value = -99999 }
+}
+
+# バルト三国・ベッサラビアへの進出は1941年まで起こさない［MOD独自: wiki は1940-12-04時点で未確定］
+JMF_SOV_no_baltic_bessarabia = {
+	allowed = { original_tag = SOV }
+	enable = {
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = EST value = -99999 }
+	ai_strategy = { type = declare_war id = LAT value = -99999 }
+	ai_strategy = { type = declare_war id = LIT value = -99999 }
+	ai_strategy = { type = declare_war id = ROM value = -99999 }
+}
+
+# 日ソ間に国境紛争・戦争はない（wiki）。ノモンハン・千島の国家方針の戦争目標があっても宣戦しない
+JMF_SOV_no_war_with_japan = {
+	allowed = { original_tag = SOV }
+	enable = { date < 1941.1.1 }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = declare_war id = JAP value = -99999 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+}
+
+# 冬戦争: 初期攻勢の後の再編（1939-12-20〜1940-06-01）は大攻勢をしない（wiki: 3月まで再編、4〜5月は突破できず、6月に初の重大突破）
+JMF_SOV_winter_war_reorganisation = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = FIN
+		date > 1939.12.20
+		date < 1940.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = FIN priority = 150 execute_order = no manual_attack = no }
+}
+
+# 安全弁（jmf_europe.41）: 作戦休止中はフィンランドを攻めない
+JMF_SOV_operational_pause = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = JMF_SOV_operational_pause
+		has_war_with = FIN
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = FIN priority = 300 execute_order = no manual_attack = no }
+}
+
+# 暫定停戦（1940-11-20〜）中は攻めない
+JMF_SOV_winter_war_ceasefire = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = JMF_winter_war_ceasefire
+		NOT = { has_global_flag = JMF_winter_war_peace }
+		has_war_with = FIN
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = FIN priority = 200 execute_order = no manual_attack = no }
+}
+
+JMF_FIN_winter_war_ceasefire = {
+	allowed = { original_tag = FIN }
+	enable = {
+		has_global_flag = JMF_winter_war_ceasefire
+		NOT = { has_global_flag = JMF_winter_war_peace }
+		has_war_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = front_control tag = SOV priority = 200 execute_order = no manual_attack = no }
+}
+
+############################################################
+# 米国
+############################################################
+
+# 日英仏・自治領・フィンランドに武器貸与・義勇軍を送らない。日英とは陣営を組まず、戦争もしない
+JMF_USA_no_aid_to_the_bloc = {
+	allowed = { original_tag = USA }
+	enable = {
+		has_global_flag = JMF_USA_no_aid_to_bloc
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = send_lend_lease_desire id = ENG value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = JAP value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = FRA value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = FIN value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = AST value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = CAN value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = SAF value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = NZL value = -99999 }
+	ai_strategy = { type = send_lend_lease_desire id = BEL value = -99999 }
+	ai_strategy = { type = send_volunteers_desire id = FIN value = -99999 }
+	ai_strategy = { type = support id = ENG value = -200 }
+	ai_strategy = { type = support id = JAP value = -200 }
+	ai_strategy = { type = support id = FRA value = -100 }
+	ai_strategy = { type = alliance id = ENG value = -1000 }
+	ai_strategy = { type = alliance id = JAP value = -1000 }
+	ai_strategy = { type = alliance id = GER value = -500 }
+	ai_strategy = { type = declare_war id = ENG value = -99999 }
+	ai_strategy = { type = declare_war id = JAP value = -99999 }
+	ai_strategy = { type = declare_war id = GER value = -99999 }
+}
+
+# 中華民国（広州）を資金・外交で支援する
+JMF_USA_support_canton_roc = {
+	allowed = { original_tag = USA }
+	enable = {
+		country_exists = ROC
+		has_government = democratic
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = support id = ROC value = 100 }
+	ai_strategy = { type = befriend id = ROC value = 50 }
+}

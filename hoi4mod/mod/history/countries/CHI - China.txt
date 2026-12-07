@@ -1,0 +1,165 @@
+﻿# JMF: バニラを置き換え。中国諸省聯合（北京・南京・武漢。共通の指導者を持たない暫定集団指導体制）
+# 典拠：wiki/diplomacy/china-federation.md, chinese-warlords.md, china-1937-1940.md
+# 加盟：直隷（河北・北京・天津）、江蘇、湖北、浙江、安徽。山東・河南・熱河・チャハルの扱いは docs/decisions.md（東アジア）
+capital = 608 # 北京
+
+set_oob = "jmf_CHI_1936"
+
+set_stability = 0.4
+set_war_support = 0.25
+set_convoys = 40
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	basic_train = 1
+	tech_trucks = 1
+	gwtank_chassis = 1
+	basic_naval_mines = 1
+	early_ship_hull_light = 1
+	early_ship_hull_cruiser = 1
+	basic_battery = 1
+	basic_torpedo = 1
+	coastal_defense_ships = 1
+}
+set_grand_doctrine = mass_assault
+set_grand_doctrine = new_fleet_in_being
+
+### 艦艇の型（バニラ CHI - China.txt の 1936 年の型を流用）###
+create_equipment_variant = {
+	name = "Chiang Feng Class"
+	type = ship_hull_light_1
+	name_group = CHI_DD_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+}
+create_equipment_variant = {
+	name = "Hai Yung Class"
+	type = ship_hull_cruiser_coastal_defense_ship
+	name_group = CHI_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		mid_1_custom_slot = empty
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+	obsolete = yes
+}
+create_equipment_variant = {
+	name = "Ninghai Class"
+	type = ship_hull_cruiser_1
+	name_group = CHI_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_medium_battery_1
+		fixed_ship_anti_air_slot = ship_anti_air_1
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		mid_1_custom_slot = ship_torpedo_1
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+	optional_assets = {
+		{
+			icon = "GFX_CHI_light_cruiser_ning_hai"
+			model = "CHI_light_cruiser_entity"
+		}
+	}
+}
+create_equipment_variant = {
+	name = "Chao Ho Class"
+	type = ship_hull_cruiser_coastal_defense_ship
+	name_group = CHI_CL_HISTORICAL
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_medium_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = cruiser_ship_engine_1
+		fixed_ship_secondaries_slot = ship_secondaries_1
+		fixed_ship_armor_slot = ship_armor_cruiser_1
+		mid_1_custom_slot = empty
+		mid_2_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+	obsolete = yes
+}
+# 上海を母港とするバニラの中国海軍の編制を聯合の艦隊として流用（清朝の艦隊を承継）
+set_naval_oob = "CHI_1936_naval_mtg"
+
+add_ideas = {
+	JMF_CHI_provincial_autonomy
+	JMF_CHI_anglo_japanese_support
+	free_trade
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 65
+	democratic = 20
+	communism = 10
+	fascism = 5
+}
+
+# 集団指導体制を先に登用（国家指導者）
+recruit_character = JMF_CHI_military_council
+recruit_character = JMF_CHI_duan_qirui
+recruit_character = CHI_feng_yuxiang
+
+# バニラの多くのトリガーが参照する「中国の代表政府」
+save_global_event_target_as = WTT_current_china_leader
+
+### 地方のインフラ（バニラ CHI - China.txt の dense_rural_infrastructure をそのまま適用。所有者を問わない）###
+600 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+749 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+606 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+607 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+620 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+602 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+750 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+748 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+603 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+615 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+325 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+747 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+283 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+753 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+1045 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+616 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+1044 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+# 744・605・622・1032・599 は各地方勢力の history で適用
+
+### MIO の所在地（バニラ CHI - China.txt と同じ配列。インデックスを変えない）###
+613 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 0 } }
+608 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 1 } }
+615 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 2 } }
+715 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 3 } }
+1036 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 4 } }
+716 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 5 } }
+1035 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 6 } }
+613 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 7 } }
+596 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 8 } }
+600 = { add_to_array = { array = ROOT.mio_locations value = THIS index = 9 } }

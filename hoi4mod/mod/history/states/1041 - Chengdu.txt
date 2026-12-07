@@ -1,0 +1,27 @@
+# JMF: vanilla history/states/1041 - Chengdu.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1041
+	name = "STATE_1041"
+	resources = {
+		steel = 4
+	}
+	history = {
+		owner = SIC
+		add_core_of = SIC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+			industrial_complex = 1
+		}
+		victory_points = { 4925 10 }
+		victory_points = { 1367 1 }
+	}
+	provinces = { 1367 1395 4925 8026 10132 12141 12767 12819 }
+	manpower = 5448874
+	buildings_max_level_factor = 1.000
+	state_category = town
+	local_supplies = 0.0
+}

@@ -1,0 +1,3 @@
+# JMF: バニラ 1.20 の common/ai_strategy_plans/JAP_alternate_strategy_plan.txt を空の内容で上書き（担当 2b-external）
+# バニラの代替計画（ファシズム・共産主義・民主主義の日本の別の道）は、本 MOD に無いバニラの国家方針を並べるため無効化した。
+# 本 MOD の主線の計画は JAP_historical_strategy_plan.txt（JMF_JAP_main_line_plan）。

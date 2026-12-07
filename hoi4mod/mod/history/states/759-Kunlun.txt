@@ -1,0 +1,21 @@
+# JMF: vanilla history/states/759-Kunlun.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 759
+	name = "STATE_759"
+	provinces = { 1698 2074 4947 5736 }
+	manpower = 70000
+	buildings_max_level_factor = 1.000
+	state_category = wasteland
+	history = {
+		owner = SIK
+		add_core_of = SIK
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 2074 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	local_supplies = 0.0
+}

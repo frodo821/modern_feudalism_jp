@@ -1,0 +1,163 @@
+# JMF: 日本の対外・軍事の国家方針・イベントが付ける国家精神（担当 2b-external）
+# 修正値はすべて［MOD独自］の見積もり。docs/decisions.md（2b 対外・軍事）参照
+# 典拠：wiki/military/naval-aviation-1935.md, wiki/military/containment-strategy.md,
+#       wiki/military/naval-buildup-1937.md, wiki/military/imperial-army.md,
+#       wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/diplomacy/china-1937-1940.md
+# このフォルダはBOMなし（docs/conventions.md）
+
+ideas = {
+	country = {
+
+		# 航空主兵論（1936年に日英両海軍が正式採択）。空母が艦隊の中核、戦艦は艦隊支援
+		# 典拠：wiki/military/naval-aviation-1935.md
+		JMF_JAP_aviation_first_doctrine_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_navy_carrier_bonus
+			modifier = {
+				navy_carrier_air_attack_factor = 0.05
+				navy_carrier_air_targetting_factor = 0.05
+				naval_doctrine_cost_factor = -0.10
+				navy_capital_ship_attack_factor = -0.05
+			}
+		}
+
+		# 建艦中核案（1937〜40年起工・1942年ごろ完成を目標とする新造計画）
+		# 典拠：wiki/military/containment-strategy.md「建艦中核案」
+		JMF_JAP_core_construction_programme = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				production_speed_dockyard_factor = 0.10
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		# 緊急整備（アンシュルス後、欧州での戦争を見越して完成目標を1942年末へ前倒し）
+		# 典拠：wiki/military/containment-strategy.md「1938年の前倒し（緊急整備）」
+		JMF_JAP_emergency_programme_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_navy_bonus
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				production_speed_naval_base_factor = 0.25
+				production_speed_air_base_factor = 0.15
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		# 搭乗員養成の拡充（海軍航空の要員 2,800〜3,400機分）
+		# 典拠：wiki/military/containment-strategy.md「航空機と人員の所要」、wiki/military/rearmament-progress-1937-1940.md
+		JMF_JAP_aircrew_training_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_air_bonus
+			modifier = {
+				air_training_xp_gain_factor = 0.15
+				experience_gain_air = 0.05
+				air_accidents_factor = -0.10
+			}
+		}
+
+		# 日英同盟（1937-04-01 発効。従来の海上通商防衛協定に代わる攻防同盟）
+		# 典拠：wiki/diplomacy/anglo-japanese-alliance-1937.md
+		JMF_JAP_anglo_japanese_alliance_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				faction_trade_opinion_factor = 0.20
+				navy_intel_factor = 0.10
+				naval_doctrine_cost_factor = -0.05
+			}
+		}
+
+		# 選抜徴兵の拡充（2年の選抜徴兵、同年齢男子の約15%を入営）
+		# 典拠：wiki/military/imperial-army.md「平時編制と兵役（1937年）」
+		JMF_JAP_selective_conscription_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription = 0.005
+				training_time_army_factor = -0.05
+			}
+		}
+
+		# 動員計画（予備役5年・後備役10年で30〜35個師団に動員）
+		# 典拠：wiki/military/imperial-army.md「人員規模」
+		JMF_JAP_mobilisation_plan_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_morale_bonus
+			modifier = {
+				mobilization_speed = 0.25
+				training_time_army_factor = -0.10
+			}
+		}
+
+		# 六海域の護衛部隊（北太平洋・中部太平洋・南太平洋・日本海・東シナ海と南シナ海・インド洋）
+		# 典拠：wiki/military/containment-strategy.md「六海域の護衛部隊」
+		JMF_JAP_regional_escort_commands_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_navy_anti_submarine_asian_2d
+			modifier = {
+				convoy_escort_efficiency = 0.10
+				navy_submarine_detection_factor = 0.10
+			}
+		}
+
+		# アジア・インド洋の海上交通路防衛の引き継ぎ（1940-09-26 の対独参戦後）
+		# 典拠：wiki/diplomacy/anglo-japanese-alliance-1937.md「東洋任務の引継ぎ準備」
+		JMF_JAP_sealane_defence_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_navy_anti_submarine_asian_2d
+			modifier = {
+				convoy_escort_efficiency = 0.15
+				navy_submarine_detection_factor = 0.10
+				naval_supply_consumption_factor = -0.10
+			}
+		}
+
+		# ［仮定ルート］日英同盟を結ばない独自の海洋路線
+		JMF_JAP_independent_maritime_course_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+			modifier = {
+				industrial_capacity_dockyard = 0.05
+				naval_doctrine_cost_factor = -0.10
+				stability_factor = -0.03
+			}
+		}
+
+		# ［仮定ルート］日米通商の拡大（米国の工作機械と石油）
+		JMF_JAP_us_japanese_trade_idea = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				research_speed_factor = 0.02
+			}
+		}
+
+		# 中国諸省聯合に付ける：日英の共同防衛支援（共同防衛部隊・軍用輸送基盤）
+		# 典拠：wiki/diplomacy/china-1937-1940.md「整備事業と進捗」
+		JMF_CHI_joint_defence_programme = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_army_asia_1
+			modifier = {
+				army_org_factor = 0.05
+				training_time_army_factor = -0.10
+				production_speed_infrastructure_factor = 0.20
+			}
+		}
+	}
+}

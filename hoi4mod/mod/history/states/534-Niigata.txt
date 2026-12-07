@@ -1,0 +1,45 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 534
+	name = "STATE_534" # was Hokuriku, is actually Kōshin'etsu
+	manpower = 2064402 # was 1933000
+	
+	state_category = city
+	resources = {
+		oil = 3 # 新潟の原油
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+			industrial_complex = 2
+			fuel_silo = 1
+		}
+		
+		victory_points = {
+			1117 10 # Niigata
+		}
+
+		victory_points = {
+			10128 1 # Toyama
+		}
+
+		victory_points = {
+			10015 10 # Nagano
+		}
+
+	}
+
+	provinces = {
+		1117 9952 10015 10128 11930 11989 12007 
+	}
+
+	local_supplies = 0.0 
+}

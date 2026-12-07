@@ -1,0 +1,50 @@
+﻿# JMF: 奉天（奉天系の地方軍事政権。奉天省のみを支配し、聯合に加盟しない）。典拠：wiki/diplomacy/chinese-warlords.md, people/puyi.md。指導者は MOD で張作霖とした
+capital = 716
+
+set_variable = { CHI_warlord_army_political_power_gain = 0 }
+set_variable = { CHI_warlord_army_army_core_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_core_defence_factor = 0 }
+set_variable = { CHI_warlord_army_production_speed_buildings_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_defence_factor = 0 }
+set_variable = { CHI_warlord_army_special_forces_cap = 0 }
+set_variable = { CHI_warlord_army_special_forces_out_of_supply_factor = 0 }
+set_variable = { warlord_faction_influence_war_score_factor = 0 }
+set_variable = { warlord_faction_influence_contribution_factor = 0 }
+
+set_oob = "jmf_FNG_1936"
+
+set_stability = 0.45
+set_war_support = 0.3
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+}
+set_grand_doctrine = mass_assault
+set_convoys = 5
+
+add_ideas = {
+	PRC_government_corruption
+	CHI_ineffective_bureaucracy_warlord
+	CHI_warlord_state_idea
+}
+
+716 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+715 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 80
+	fascism = 10
+	democratic = 5
+	communism = 5
+}
+
+recruit_character = JMF_FNG_zhang_zuolin
+recruit_character = JMF_FNG_zhang_xueliang

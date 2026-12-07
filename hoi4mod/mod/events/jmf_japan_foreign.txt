@@ -1,0 +1,501 @@
+﻿# JMF: 日本の外交イベント（担当 2b-external、名前空間 jmf_japan_foreign）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/history/1938-1940-european-war.md,
+#       wiki/diplomacy/china-1937-1940.md, wiki/events/winter-war.md, wiki/military/containment-strategy.md
+# 日付のイベントは common/on_actions/jmf_on_actions_japan_external.txt の on_startup から days で予約する
+# （HoI4 の暦は閏日がないので 365日/年で数える）。英国の参戦・冬戦争・米華借款に連動するものは on_daily_JAP で予約する。
+# C（欧米）の英国側イベント jmf_europe.1・.2 も同盟の署名・発効の効果を呼ぶ。効果は一度しか働かず、ニュースは C の効果が出す。
+
+add_namespace = jmf_japan_foreign
+
+############################################################
+# 日英同盟（1936〜1937）
+############################################################
+
+# 1936-06-01 日英同盟の正式交渉の開始（ロンドン）
+country_event = {
+	id = jmf_japan_foreign.1
+	title = jmf_japan_foreign.1.t
+	desc = jmf_japan_foreign.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		country_exists = ENG
+	}
+
+	option = {
+		name = jmf_japan_foreign.1.a
+		set_global_flag = JMF_AJ_negotiations_opened
+		if = {
+			limit = { NOT = { has_opinion_modifier = JMF_AJ_negotiations } }
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_AJ_negotiations }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_AJ_negotiations }
+			}
+		}
+	}
+}
+
+# 1936-11-20 条約案の仮調印
+country_event = {
+	id = jmf_japan_foreign.2
+	title = jmf_japan_foreign.2.t
+	desc = jmf_japan_foreign.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		country_exists = ENG
+	}
+
+	option = {
+		name = jmf_japan_foreign.2.a
+		set_global_flag = JMF_AJ_treaty_initialled
+		add_political_power = 25
+		news_event = { id = jmf_news.100 hours = 6 }
+	}
+}
+
+# 1937-01-22 日英同盟条約の署名（日本側。ニュースは C の効果が出す）
+country_event = {
+	id = jmf_japan_foreign.3
+	title = jmf_japan_foreign.3.t
+	desc = jmf_japan_foreign.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+		country_exists = ENG
+	}
+
+	option = {
+		name = jmf_japan_foreign.3.a
+		JMF_sign_anglo_japanese_alliance = yes
+		add_war_support = 0.02
+	}
+}
+
+# 1937-04-01 日英同盟条約の発効（日本側。陣営の処理は C の効果）
+country_event = {
+	id = jmf_japan_foreign.4
+	title = jmf_japan_foreign.4.t
+	desc = jmf_japan_foreign.4.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	}
+
+	option = {
+		name = jmf_japan_foreign.4.a
+		JMF_form_anglo_japanese_alliance = yes
+		if = {
+			limit = {
+				has_global_flag = JMF_AJ_alliance_in_force
+				NOT = { has_idea = JMF_JAP_anglo_japanese_alliance_idea }
+			}
+			add_ideas = JMF_JAP_anglo_japanese_alliance_idea
+		}
+	}
+}
+
+############################################################
+# 豪州・NZの基地使用の同意（1938）
+############################################################
+
+# 1938-06-14 オーストラリア
+country_event = {
+	id = jmf_japan_foreign.5
+	title = jmf_japan_foreign.5.t
+	desc = jmf_japan_foreign.5.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		country_exists = AST
+		NOT = { has_war_with = AST }
+	}
+
+	option = {
+		name = jmf_japan_foreign.5.a
+		set_country_flag = JMF_JAP_AST_base_consent
+		diplomatic_relation = { country = AST relation = docking_rights active = yes }
+		AST = {
+			add_opinion_modifier = { target = JAP modifier = JMF_dominion_base_consent }
+			reverse_add_opinion_modifier = { target = JAP modifier = JMF_dominion_base_consent }
+		}
+	}
+}
+
+# 1938-07-05 ニュージーランド
+country_event = {
+	id = jmf_japan_foreign.6
+	title = jmf_japan_foreign.6.t
+	desc = jmf_japan_foreign.6.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		country_exists = NZL
+		NOT = { has_war_with = NZL }
+	}
+
+	option = {
+		name = jmf_japan_foreign.6.a
+		set_country_flag = JMF_JAP_NZL_base_consent
+		diplomatic_relation = { country = NZL relation = docking_rights active = yes }
+		NZL = {
+			add_opinion_modifier = { target = JAP modifier = JMF_dominion_base_consent }
+			reverse_add_opinion_modifier = { target = JAP modifier = JMF_dominion_base_consent }
+		}
+	}
+}
+
+############################################################
+# 1939年：独仏戦争と日英の不参戦、中国の追加派兵の不成立
+############################################################
+
+# フランスの対独参戦（1939-09）。日英は参戦しない（C のフラグ JMF_FRA_at_war_with_GER で予約）
+country_event = {
+	id = jmf_japan_foreign.7
+	title = jmf_japan_foreign.7.t
+	desc = jmf_japan_foreign.7.d
+	picture = GFX_report_event_japanese_officers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_japan_foreign.7.a
+		add_political_power = 25
+	}
+}
+
+# 1939-10-20 聯合の交通・権益拠点への追加警備の協議（日本側の提案）
+country_event = {
+	id = jmf_japan_foreign.8
+	title = jmf_japan_foreign.8.t
+	desc = jmf_japan_foreign.8.d
+	picture = GFX_report_event_generic_china
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		is_in_faction_with = ENG
+		NOT = { has_global_flag = JMF_JAP_left_anglo_japanese_alliance }
+		country_exists = CHI
+		NOT = { has_global_flag = JMF_JAP_extra_deployment_proposed }
+		NOT = { has_war_with = CHI }
+	}
+
+	option = {
+		name = jmf_japan_foreign.8.a
+		ai_chance = { factor = 100 }
+		set_global_flag = JMF_JAP_extra_deployment_proposed
+		ENG = { country_event = { id = jmf_japan_foreign.9 days = 3 } }
+	}
+	option = {
+		name = jmf_japan_foreign.8.b
+		ai_chance = { factor = 0 }
+		set_global_flag = JMF_JAP_extra_deployment_proposed
+		add_political_power = 25
+	}
+}
+
+# 英国の回答：主線では合意しない（AI の英国は必ず拒否）
+country_event = {
+	id = jmf_japan_foreign.9
+	title = jmf_japan_foreign.9.t
+	desc = jmf_japan_foreign.9.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+	}
+
+	option = {
+		name = jmf_japan_foreign.9.a
+		ai_chance = { factor = 100 }
+		JAP = { country_event = { id = jmf_japan_foreign.10 days = 2 } }
+	}
+	option = {
+		name = jmf_japan_foreign.9.b
+		ai_chance = { factor = 0 }
+		JAP = { country_event = { id = jmf_japan_foreign.11 days = 2 } }
+	}
+}
+
+# 追加派兵の不成立（主線）
+country_event = {
+	id = jmf_japan_foreign.10
+	title = jmf_japan_foreign.10.t
+	desc = jmf_japan_foreign.10.d
+	picture = GFX_report_event_japanese_officers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = jmf_japan_foreign.10.a
+		set_global_flag = JMF_AJ_extra_deployment_failed
+		add_opinion_modifier = { target = ENG modifier = JMF_extra_deployment_refused }
+	}
+}
+
+# 追加派兵の合意（英国がプレイヤーで合意した場合のみ）［仮定ルート］
+country_event = {
+	id = jmf_japan_foreign.11
+	title = jmf_japan_foreign.11.t
+	desc = jmf_japan_foreign.11.d
+	picture = GFX_report_event_japanese_transport_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = jmf_japan_foreign.11.a
+		set_global_flag = JMF_AJ_extra_deployment_agreed
+		if = {
+			limit = { country_exists = CHI }
+			CHI = {
+				give_military_access = JAP
+				add_opinion_modifier = { target = JAP modifier = JMF_federation_support }
+			}
+		}
+		add_war_support = 0.03
+	}
+}
+
+############################################################
+# 冬戦争とフィンランド援助（1939-12〜1940-03）
+############################################################
+
+# 1939-12 対フィンランドの公的資金・軍需調達の支援枠（冬戦争の開始の14日後）
+country_event = {
+	id = jmf_japan_foreign.12
+	title = jmf_japan_foreign.12.t
+	desc = jmf_japan_foreign.12.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		country_exists = FIN
+		FIN = { has_war_with = SOV }
+		NOT = { has_war_with = FIN }
+	}
+
+	option = {
+		name = jmf_japan_foreign.12.a
+		ai_chance = { factor = 100 }
+		set_country_flag = JMF_JAP_finland_aid_approved
+		add_political_power = -25
+		FIN = { add_opinion_modifier = { target = JAP modifier = JMF_finland_aid } }
+		country_event = { id = jmf_japan_foreign.13 days = 91 }
+	}
+	option = {
+		name = jmf_japan_foreign.12.b
+		ai_chance = { factor = 0 }
+		add_political_power = 25
+	}
+}
+
+# 1940-03 第一回援助のフィンランド到着（北欧の中立国経由）
+country_event = {
+	id = jmf_japan_foreign.13
+	title = jmf_japan_foreign.13.t
+	desc = jmf_japan_foreign.13.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		country_exists = FIN
+	}
+
+	option = {
+		name = jmf_japan_foreign.13.a
+		send_equipment = { target = FIN type = infantry_equipment amount = 3000 }
+		send_equipment = { target = FIN type = support_equipment amount = 200 }
+		send_equipment = { target = FIN type = artillery_equipment amount = 150 }
+		news_event = { id = jmf_news.101 hours = 6 }
+	}
+}
+
+############################################################
+# 1940-09 日英の対独共同交戦の承認と日本の対独宣戦
+############################################################
+
+# 英国の対独参戦の14日後：日英同盟協議会で共同交戦を承認（既定 1940-09-25）
+# 日本が同盟の呼びかけなどで既に対独交戦中でも発火し、承認のフラグを立てて .15 で旗と精神を整える（宣戦は重ねない）
+country_event = {
+	id = jmf_japan_foreign.14
+	title = jmf_japan_foreign.14.t
+	desc = jmf_japan_foreign.14.d
+	picture = GFX_report_event_imperial_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		country_exists = GER
+		ENG = { has_war_with = GER }
+		NOT = { has_global_flag = JMF_AJ_joint_war_declined }
+	}
+
+	option = {
+		name = jmf_japan_foreign.14.a
+		ai_chance = { factor = 100 }
+		set_global_flag = JMF_AJ_joint_war_agreed
+		country_event = { id = jmf_japan_foreign.15 days = 1 }
+	}
+	option = {
+		name = jmf_japan_foreign.14.b
+		trigger = { NOT = { has_war_with = GER } }
+		ai_chance = { factor = 0 }
+		set_global_flag = JMF_AJ_joint_war_declined
+		ENG = { add_opinion_modifier = { target = JAP modifier = JMF_extra_deployment_refused } }
+	}
+}
+
+# 1940-09-26 日本の対独宣戦（C の効果 JMF_JAP_enter_war_with_germany）。既に交戦中なら宣戦もニュースも出さない
+country_event = {
+	id = jmf_japan_foreign.15
+	title = jmf_japan_foreign.15.t
+	desc = jmf_japan_foreign.15.d
+	picture = GFX_report_event_japanese_army_parade
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		country_exists = GER
+		ENG = { has_war_with = GER }
+	}
+
+	option = {
+		name = jmf_japan_foreign.15.a
+		if = {
+			limit = { NOT = { has_war_with = GER } }
+			JMF_JAP_enter_war_with_germany = yes
+			news_event = { id = jmf_news.102 hours = 6 }
+		}
+		else = {
+			set_global_flag = JMF_JAP_at_war_with_GER
+		}
+		set_country_flag = JMF_JAP_eastern_duties_started
+		if = {
+			limit = { NOT = { has_opinion_modifier = JMF_JAP_joint_belligerent } }
+			ENG = {
+				add_opinion_modifier = { target = JAP modifier = JMF_JAP_joint_belligerent }
+				reverse_add_opinion_modifier = { target = JAP modifier = JMF_JAP_joint_belligerent }
+			}
+		}
+		if = { # JMF: 既に参戦していた場合も、呼びかけを断れる隠し国民精神（C の JMF_form_anglo_japanese_alliance が付与）を外す（統括）
+			limit = { has_idea = JMF_JAP_alliance_prior_agreement }
+			remove_ideas = JMF_JAP_alliance_prior_agreement
+		}
+		country_event = { id = jmf_japan_navy.3 days = 35 }
+	}
+}
+
+############################################################
+# 1940-11 米国の対中華民国借款と日英の限定海軍示威
+############################################################
+
+# 借款の打診（C のフラグ JMF_USA_ROC_credit_offered、既定 1940-11-06）の12日後（1940-11-18）
+country_event = {
+	id = jmf_japan_foreign.16
+	title = jmf_japan_foreign.16.t
+	desc = jmf_japan_foreign.16.d
+	picture = GFX_report_event_generic_lend_lease
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		JMF_JAP_in_anglo_japanese_alliance = yes
+		is_in_faction_with = ENG
+		NOT = { has_global_flag = JMF_JAP_left_anglo_japanese_alliance }
+		NOT = { has_war_with = USA }
+	}
+
+	option = {
+		name = jmf_japan_foreign.16.a
+		ai_chance = { factor = 100 }
+		ENG = { country_event = { id = jmf_japan_foreign.17 days = 3 } }
+	}
+	option = {
+		name = jmf_japan_foreign.16.b
+		ai_chance = { factor = 0 }
+		add_political_power = 25
+	}
+}
+
+# 1940-11-21 英国の判断：限定示威の共同計画の作成に同意（AI の英国は同意）
+country_event = {
+	id = jmf_japan_foreign.17
+	title = jmf_japan_foreign.17.t
+	desc = jmf_japan_foreign.17.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = ENG
+	}
+
+	option = {
+		name = jmf_japan_foreign.17.a
+		ai_chance = { factor = 100 }
+		JAP = { country_event = { id = jmf_japan_foreign.18 days = 1 } }
+	}
+	option = {
+		name = jmf_japan_foreign.17.b
+		ai_chance = { factor = 0 }
+		JAP = { add_opinion_modifier = { target = ENG modifier = JMF_extra_deployment_refused } }
+	}
+}
+
+# 1940-11-22 示威計画の作成開始
+country_event = {
+	id = jmf_japan_foreign.18
+	title = jmf_japan_foreign.18.t
+	desc = jmf_japan_foreign.18.d
+	picture = GFX_report_event_destroyers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = jmf_japan_foreign.18.a
+		set_global_flag = JMF_AJ_naval_demonstration_planning
+		navy_experience = 10
+	}
+}

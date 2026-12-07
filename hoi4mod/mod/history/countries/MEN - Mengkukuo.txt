@@ -1,0 +1,13 @@
+﻿# JMF: バニラを置き換え。蒙疆は成立しない（関東軍がない）。MEN は開始時に存在せず、部隊・従属関係を置かない
+# 典拠：docs/research/world.md §1.3（wiki に記述なし）
+capital = 1043
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 100
+}

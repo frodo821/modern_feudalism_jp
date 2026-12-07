@@ -1,0 +1,20 @@
+# JMF: vanilla history/states/749-Huangshan.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 749
+	name = "STATE_749"
+	provinces = { 1125 1153 1171 4105 4173 7007 7104 10044 11937 12019 }
+	manpower = 5000000
+	buildings_max_level_factor = 1.000
+	state_category = town
+	history = {
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 12019 1 }
+	}
+	local_supplies = 0.0
+}

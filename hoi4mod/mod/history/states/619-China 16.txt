@@ -1,0 +1,25 @@
+# JMF: vanilla history/states/619-China 16.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 619
+	name = "STATE_619"
+	manpower = 1430700
+	state_category = pastoral
+	resources = {
+		aluminium = 2
+		chromium = 2
+	}
+	history = {
+		owner = SIK
+		add_core_of = SIK
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+		victory_points = { 2015 2 }
+	}
+	provinces = { 1766 2015 4828 5087 7949 12119 }
+	local_supplies = 0.0
+}

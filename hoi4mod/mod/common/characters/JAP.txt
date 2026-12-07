@@ -1,0 +1,631 @@
+﻿# 日本の人物（バニラ common/characters/JAP.txt を全面上書き。担当A：japan-setup）
+#
+# 方針
+# - 天皇は史実どおり昭和天皇（裕仁）。国家指導者にはせず、国家精神 JMF_JAP_showa_emperor と
+#   ブックマークの肖像（override_leader_portrait）で表す
+#   典拠：wiki/institutions/imperial-house-law.md, wiki/institutions/supreme-command.md
+# - 国家指導者は首相（民主主義）。首相・党首・閣僚・軍人の人名は wiki に無いので、すべて架空
+#   （docs/names.md の「日本」節に登録）。肖像は指定せず、ゲームの汎用肖像（アジア）に任せる
+# - 末尾に、バニラのスクリプトが参照し続けるバニラ人物IDの「空の定義」を置く（役割なし・登用しない）。
+#   読み込み時の未定義参照エラーを避けるためだけのもの。docs/handoff.md 参照
+
+characters = {
+
+	#####################################################################
+	# 天皇
+	#####################################################################
+
+	# 昭和天皇。役割は持たせない（統帥大権なし：wiki/institutions/supreme-command.md）
+	JAP_emperor_hirohito = {
+		name = JAP_emperor_hirohito
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_emperor_hirohito
+				small = GFX_portrait_JAP_emperor_hirohito_civilian_small
+			}
+		}
+	}
+
+	#####################################################################
+	# 国家指導者（各イデオロギー）
+	# 典拠：wiki/politics/party-cabinets.md, wiki/politics/cabinet-1936.md,
+	#       wiki/politics/political-parties.md, wiki/politics/genroin-clubs.md
+	#####################################################################
+
+	# 民主主義：1936-01-01 の首相。国民進歩党総裁。進歩・民権連立（開発・社会政策連立内閣）
+	JMF_JAP_usami_tsunemasa = {
+		name = JMF_JAP_usami_tsunemasa
+		country_leader = {
+			ideology = conservatism
+			traits = { JMF_JAP_coalition_premier }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# 民主主義：1936年の政変後の首相（国民進歩党、進歩・改進少数与党連立）。
+	# 第2波の選挙・組閣イベントで recruit_character / promote_character する。開始時は登用しない
+	JMF_JAP_haga_naoyoshi = {
+		name = JMF_JAP_haga_naoyoshi
+		country_leader = {
+			ideology = conservatism
+			traits = { JMF_JAP_minority_premier }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# 中道（neutrality）：元老院議長・宗交会会長。毛利家当主（名は架空）
+	JMF_JAP_mori_motoharu = {
+		name = JMF_JAP_mori_motoharu
+		country_leader = {
+			ideology = oligarchism
+			traits = { JMF_JAP_genroin_grandee }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# 共産主義：日本労農党の委員長（議会主義の合法政党）
+	JMF_JAP_miura_kenkichi = {
+		name = JMF_JAP_miura_kenkichi
+		country_leader = {
+			ideology = marxism
+			traits = { JMF_JAP_parliamentary_marxist }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ファシズム：国家改造論の青年団体の指導者。wiki には独立したファシズム政党は無い（仮定のルート）
+	JMF_JAP_katsuragi_hayato = {
+		name = JMF_JAP_katsuragi_hayato
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { JMF_JAP_state_reformist_agitator }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	#####################################################################
+	# 政治顧問（政党・元老院倶楽部・領主家）
+	# 典拠：wiki/politics/political-parties.md, wiki/politics/genroin-clubs.md,
+	#       wiki/politics/womens-suffrage.md, wiki/economy/lord-houses-economy.md
+	#####################################################################
+
+	# 社会民権党委員長（連立の相手。普選・社会立法）
+	JMF_JAP_katagiri_yuzo = {
+		name = JMF_JAP_katagiri_yuzo
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_katagiri_yuzo
+			allowed = { original_tag = JAP }
+			traits = { democratic_reformer }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 立憲改進党総裁（経済自由主義・財政規律）
+	JMF_JAP_horie_kiyoomi = {
+		name = JMF_JAP_horie_kiyoomi
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_horie_kiyoomi
+			allowed = { original_tag = JAP }
+			traits = { financial_expert }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 国民協同党代表（女性参政権運動から結成）
+	JMF_JAP_murase_toshi = {
+		name = JMF_JAP_murase_toshi
+		gender = female
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_murase_toshi
+			allowed = { original_tag = JAP }
+			traits = { popular_figurehead }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 国民進歩党の国家統制経済論の論客（産業官僚出身）
+	JMF_JAP_takamizawa_junichi = {
+		name = JMF_JAP_takamizawa_junichi
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_takamizawa_junichi
+			allowed = { original_tag = JAP }
+			traits = { war_industrialist }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 興業会：鍋島家当主（造船・機械・工作機械）
+	JMF_JAP_nabeshima_naonobu = {
+		name = JMF_JAP_nabeshima_naonobu
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_nabeshima_naonobu
+			allowed = { original_tag = JAP }
+			traits = { captain_of_industry }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 諸侯協同会（諸侯共済会系の中小領主）の代表。組織力が強い
+	JMF_JAP_aoyama_tadashige = {
+		name = JMF_JAP_aoyama_tadashige
+		advisor = {
+			slot = political_advisor
+			idea_token = JMF_JAP_aoyama_tadashige
+			allowed = { original_tag = JAP }
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	#####################################################################
+	# 軍の首脳・理論家（文民統制。軍は議会内の利益集団として政治に関わる）
+	# 典拠：wiki/military/imperial-army.md, wiki/military/navy-strategy.md,
+	#       wiki/military/naval-aviation-1935.md, wiki/institutions/supreme-command.md
+	#####################################################################
+
+	# 陸軍：参謀総長。「撃退できるが占領を目指さない」防勢の陸軍
+	JMF_JAP_toyama_yoshitaka = {
+		name = JMF_JAP_toyama_yoshitaka
+		advisor = {
+			slot = army_chief
+			idea_token = JMF_JAP_toyama_yoshitaka
+			ledger = army
+			allowed = { original_tag = JAP }
+			traits = { army_chief_defensive_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		field_marshal = {
+			traits = { career_officer defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	# 海軍：軍令部長。航空主兵論の推進者
+	JMF_JAP_mikami_tsuneyuki = {
+		name = JMF_JAP_mikami_tsuneyuki
+		advisor = {
+			slot = navy_chief
+			idea_token = JMF_JAP_mikami_tsuneyuki
+			ledger = navy
+			allowed = { original_tag = JAP }
+			traits = { navy_chief_naval_aviation_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		navy_leader = {
+			traits = { aviation_enthusiast navy_career_officer superior_tactician }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 5
+		}
+	}
+
+	# 航空：海軍航空本部長（独立空軍は無い。航空は陸海軍に分属）
+	JMF_JAP_makabe_hideo = {
+		name = JMF_JAP_makabe_hideo
+		advisor = {
+			slot = air_chief
+			idea_token = JMF_JAP_makabe_hideo
+			ledger = air
+			allowed = { original_tag = JAP }
+			traits = { air_naval_strike_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 理論家：1935年の日英共同の航空攻撃試験を主導した海軍航空の理論家
+	JMF_JAP_shiraishi_keizo = {
+		name = JMF_JAP_shiraishi_keizo
+		advisor = {
+			slot = theorist
+			idea_token = JMF_JAP_shiraishi_keizo
+			ledger = navy
+			allowed = { original_tag = JAP }
+			traits = { naval_theorist }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		navy_leader = {
+			traits = { aviation_enthusiast bold flight_deck_manager }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+
+	# 理論家：海軍基地航空隊（陸上攻撃機）の理論家
+	JMF_JAP_tobe_akira = {
+		name = JMF_JAP_tobe_akira
+		advisor = {
+			slot = theorist
+			idea_token = JMF_JAP_tobe_akira
+			ledger = air
+			allowed = { original_tag = JAP }
+			traits = { air_warfare_theorist }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 理論家：陸軍大学校の教官。第一次大戦の観戦経験をまとめた
+	JMF_JAP_kokubu_atsushi = {
+		name = JMF_JAP_kokubu_atsushi
+		advisor = {
+			slot = theorist
+			idea_token = JMF_JAP_kokubu_atsushi
+			ledger = army
+			allowed = { original_tag = JAP }
+			traits = { military_theorist }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	# 高級司令部：海上護衛（船団護衛・対潜）。第一次大戦の地中海・インド洋の船団護衛経験
+	JMF_JAP_yajima_kanjuro = {
+		name = JMF_JAP_yajima_kanjuro
+		advisor = {
+			slot = high_command
+			idea_token = JMF_JAP_yajima_kanjuro
+			ledger = navy
+			allowed = { original_tag = JAP }
+			traits = { navy_anti_submarine_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		navy_leader = {
+			traits = { navy_career_officer blockade_runner spotter }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+	}
+
+	# 高級司令部：空母部隊
+	JMF_JAP_niimi_yasunari = {
+		name = JMF_JAP_niimi_yasunari
+		advisor = {
+			slot = high_command
+			idea_token = JMF_JAP_niimi_yasunari
+			ledger = navy
+			allowed = { original_tag = JAP }
+			traits = { navy_carrier_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		navy_leader = {
+			traits = { aviation_enthusiast air_controller }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 4
+		}
+	}
+
+	# 高級司令部：艦隊防空
+	JMF_JAP_fuse_kotaro = {
+		name = JMF_JAP_fuse_kotaro
+		advisor = {
+			slot = high_command
+			idea_token = JMF_JAP_fuse_kotaro
+			ledger = navy
+			allowed = { original_tag = JAP }
+			traits = { navy_naval_air_defense_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		navy_leader = {
+			traits = { gentlemanly fly_swatter }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			maneuvering_skill = 2
+			coordination_skill = 3
+		}
+	}
+
+	# 高級司令部：陸軍の歩兵
+	JMF_JAP_takanashi_tatsuro = {
+		name = JMF_JAP_takanashi_tatsuro
+		advisor = {
+			slot = high_command
+			idea_token = JMF_JAP_takanashi_tatsuro
+			ledger = army
+			allowed = { original_tag = JAP }
+			traits = { army_infantry_2 }
+			cost = 100
+			ai_will_do = { base = 1 }
+		}
+		corps_commander = {
+			traits = { infantry_officer organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	#####################################################################
+	# 陸軍の将官（近衛と12個師団の平時編制。大陸での大戦争の経験は無い）
+	# 典拠：wiki/military/imperial-army.md
+	#####################################################################
+
+	JMF_JAP_shibata_shigemitsu = {
+		name = JMF_JAP_shibata_shigemitsu
+		field_marshal = {
+			traits = { old_guard thorough_planner }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_kano_nobunari = {
+		name = JMF_JAP_kano_nobunari
+		corps_commander = {
+			traits = { career_officer infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_yoshioka_hiromichi = {
+		name = JMF_JAP_yoshioka_hiromichi
+		corps_commander = {
+			traits = { politically_connected organizer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	JMF_JAP_tsutsumi_kiyohiko = {
+		name = JMF_JAP_tsutsumi_kiyohiko
+		corps_commander = {
+			traits = { infantry_officer trait_engineer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_kubota_saburo = {
+		name = JMF_JAP_kubota_saburo
+		corps_commander = {
+			traits = { career_officer defensive_doctrine }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	JMF_JAP_nonomura_ken = {
+		name = JMF_JAP_nonomura_ken
+		corps_commander = {
+			traits = { trait_mountaineer infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_tomioka_masatoshi = {
+		name = JMF_JAP_tomioka_masatoshi
+		corps_commander = {
+			traits = { winter_specialist career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_aoki_fumio = {
+		name = JMF_JAP_aoki_fumio
+		corps_commander = {
+			traits = { jungle_rat infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+	JMF_JAP_sugiura_soichi = {
+		name = JMF_JAP_sugiura_soichi
+		corps_commander = {
+			traits = { armor_officer brilliant_strategist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	#####################################################################
+	# 海軍の将官（通商保護と航空主兵の海軍。艦隊決戦・夜戦雷撃の伝統は無い）
+	# 典拠：wiki/military/navy-strategy.md, wiki/military/naval-aviation-1935.md
+	#####################################################################
+
+	JMF_JAP_oba_masanori = {
+		name = JMF_JAP_oba_masanori
+		navy_leader = {
+			traits = { navy_career_officer battleship_adherent gunnery_expert }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 3
+		}
+	}
+	JMF_JAP_miyashita_kagemichi = {
+		name = JMF_JAP_miyashita_kagemichi
+		navy_leader = {
+			traits = { aviation_enthusiast bold }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+	}
+	JMF_JAP_manabe_yoshinao = {
+		name = JMF_JAP_manabe_yoshinao
+		navy_leader = {
+			traits = { old_guard_navy naval_lineage }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			maneuvering_skill = 2
+			coordination_skill = 3
+		}
+	}
+	JMF_JAP_uno_jiro = {
+		name = JMF_JAP_uno_jiro
+		navy_leader = {
+			traits = { navy_career_officer seawolf }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+		}
+	}
+	JMF_JAP_chihaya_katsumi = {
+		name = JMF_JAP_chihaya_katsumi
+		navy_leader = {
+			traits = { cuts_corners inshore_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+		}
+	}
+	JMF_JAP_kihara_kohei = {
+		name = JMF_JAP_kihara_kohei
+		navy_leader = {
+			traits = { chief_engineer gentlemanly }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+	}
+
+	#####################################################################
+	# 科学者（1.20 の特別計画。施設は佐世保・尾張の工業地帯に置く想定）
+	# 典拠：wiki/economy/manufacturing-1937.md, wiki/military/naval-aviation-1935.md
+	#####################################################################
+
+	# 造船技術者（帝国海軍の造艦官。空母の船体設計）
+	JMF_JAP_sawatari_kenichi = {
+		name = JMF_JAP_sawatari_kenichi
+		scientist = {
+			traits = { scientist_trait_surface_ship_specialist }
+			skills = {
+				specialization_naval = 3
+			}
+		}
+	}
+
+	# 航空機技術者（尾張徳川系の航空機会社）
+	JMF_JAP_hayase_kazuo = {
+		name = JMF_JAP_hayase_kazuo
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	#####################################################################
+	# バニラ人物IDの空の定義（役割なし・登用しない）
+	# バニラの決定・イベント・MIO・on_actions などが参照し続けるIDだけを残す
+	#####################################################################
+	JAP_abe_isoo = { name = JAP_abe_isoo }
+	JAP_adachi_kenzo = { name = JAP_adachi_kenzo }
+	JAP_akira_muto = { name = JAP_akira_muto }
+	JAP_chikuhei_nakajima = { name = JAP_chikuhei_nakajima }
+	JAP_emperor_nobuhito = { name = JAP_emperor_nobuhito }
+	JAP_emperor_yasuhito = { name = JAP_emperor_yasuhito }
+	JAP_empress_nagako = { name = JAP_empress_nagako }
+	JAP_fushimi_hiroyasu = { name = JAP_fushimi_hiroyasu }
+	JAP_giro_senoo = { name = JAP_giro_senoo }
+	JAP_hideki_tojo = { name = JAP_hideki_tojo }
+	JAP_hitoshi_yamakawa = { name = JAP_hitoshi_yamakawa }
+	JAP_isoroku_yamamoto = { name = JAP_isoroku_yamamoto }
+	JAP_iwane_matsui = { name = JAP_iwane_matsui }
+	JAP_jinzaburo_masaki = { name = JAP_jinzaburo_masaki }
+	JAP_jotaro_watanabe = { name = JAP_jotaro_watanabe }
+	JAP_kanin_kotohito = { name = JAP_kanin_kotohito }
+	JAP_kanson_arahata = { name = JAP_kanson_arahata }
+	JAP_keisuke_okada = { name = JAP_keisuke_okada }
+	JAP_kenjiro_matsumoto = { name = JAP_kenjiro_matsumoto }
+	JAP_kiyoshi_hasegawa = { name = JAP_kiyoshi_hasegawa }
+	JAP_komakichi_matsuoka = { name = JAP_komakichi_matsuoka }
+	JAP_korechika_anami = { name = JAP_korechika_anami }
+	JAP_koyata_iwasaki = { name = JAP_koyata_iwasaki }
+	JAP_kozo_sasaki = { name = JAP_kozo_sasaki }
+	JAP_kyuichi_tokuda = { name = JAP_kyuichi_tokuda }
+	JAP_machida_chuuji = { name = JAP_machida_chuuji }
+	JAP_mitsumasa_yonai = { name = JAP_mitsumasa_yonai }
+	JAP_naoki_hoshino = { name = JAP_naoki_hoshino }
+	JAP_naruhiko_higashikuni = { name = JAP_naruhiko_higashikuni }
+	JAP_noboru_yamaguchi = { name = JAP_noboru_yamaguchi }
+	JAP_osami_nagano = { name = JAP_osami_nagano }
+	JAP_otozo_yamada = { name = JAP_otozo_yamada }
+	JAP_sadao_araki = { name = JAP_sadao_araki }
+	JAP_saionji_kinmochi = { name = JAP_saionji_kinmochi }
+	JAP_sanzo_nosaka = { name = JAP_sanzo_nosaka }
+	JAP_seigo_nakano = { name = JAP_seigo_nakano }
+	JAP_tadaichi_wakamatsu = { name = JAP_tadaichi_wakamatsu }
+	JAP_takahashi_korekiyo = { name = JAP_takahashi_korekiyo }
+	JAP_tetsu_katayama = { name = JAP_tetsu_katayama }
+	JAP_tokugawa_iesato = { name = JAP_tokugawa_iesato }
+	JAP_yamakawa_kikue = { name = JAP_yamakawa_kikue }
+	JAP_yasuhiko_asaka = { name = JAP_yasuhiko_asaka }
+	JAP_yoshio_kodama = { name = JAP_yoshio_kodama }
+	JAP_yoshisuke_aikawa = { name = JAP_yoshisuke_aikawa }
+	JAP_yosuke_matsuoka = { name = JAP_yosuke_matsuoka }
+}

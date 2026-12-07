@@ -1,0 +1,72 @@
+# JMF: 東アジアの国民精神（第1波 B）。開始時の表現にとどめ、数値は軽め
+# 典拠：wiki/diplomacy/china-federation.md, republic-of-china-canton.md, korea-1889-1926.md
+ideas = {
+	country = {
+
+		### 中国諸省聯合 CHI ###
+
+		# 加盟省は独自の政府・軍隊・財政を保ち、共通機関は外交・債務・海関・省境交通のみ
+		JMF_CHI_provincial_autonomy = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = chi_warlord_integration
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.05
+				conscription_factor = -0.15
+				army_org_factor = -0.05
+			}
+		}
+
+		# 日英の借款・顧問・長江輸送と要地警備
+		JMF_CHI_anglo_japanese_support = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_foreign_capital
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				stability_factor = 0.05
+			}
+		}
+
+		### 中華民国（広州）ROC ###
+
+		# 国民党と地方軍閥の連合政権。蒋介石の地位は不安定
+		JMF_ROC_kmt_warlord_coalition = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = CHI_three_principles_of_the_people
+			modifier = {
+				political_power_gain = -0.1
+				stability_factor = -0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		# 米国の資金・外交、ドイツの軍事顧問と装備、ソ連の顧問と党組織
+		JMF_ROC_foreign_advisers = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = german_advisors
+			modifier = {
+				experience_gain_army_factor = 0.1
+				training_time_army_factor = -0.1
+			}
+		}
+
+		### 大韓帝国 KOR ###
+
+		# 成文の国制・責任内閣・議会・言論の自由。日本の一方的な独立保障（軍事義務なし）
+		JMF_KOR_constitutional_empire = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.1
+			}
+		}
+	}
+}

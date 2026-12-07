@@ -1,0 +1,41 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 535
+	name = "STATE_535" # was Koshinetsu, is actually Hokuriku
+	manpower = 3871000
+	state_category = city # was large_city
+	
+	resources = {
+		steel = 14
+		tungsten = 8 # was: 10
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+
+			arms_factory = 1
+			industrial_complex = 2 # 前田家の電力・電気化学
+			infrastructure = 2
+			dockyard = 1
+			fuel_silo = 1
+
+		}
+		
+		victory_points = {
+			10032 15 # Kanazawa
+		}
+
+	}
+
+	provinces = {
+		998 7102 7217 10032 
+	}
+
+	local_supplies = 0.0 
+}

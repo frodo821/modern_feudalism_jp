@@ -1,0 +1,5 @@
+# JMF: 福建 FUJ
+graphical_culture = asian_gfx
+graphical_culture_2d = asian_2d
+
+color = { 205 160 85 }

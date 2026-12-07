@@ -1,0 +1,15 @@
+# JMF: 日本の対外・軍事のディシジョンの分類（担当 2b-external）
+JMF_JAP_external_decisions = {
+	icon = GFX_decision_category_generic_naval
+	picture = GFX_decision_cat_picture_naval_treaties
+	priority = 60
+	allowed = { original_tag = JAP }
+	visible = {
+		OR = {
+			has_global_flag = JMF_AJ_naval_demonstration_planning
+			has_country_flag = JMF_JAP_finland_aid_approved
+			has_completed_focus = JMF_JAP_joint_defence_units
+			has_country_flag = JMF_JAP_reserve_divisions_planned
+		}
+	}
+}

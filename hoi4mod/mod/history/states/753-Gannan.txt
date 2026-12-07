@@ -1,0 +1,21 @@
+# JMF: vanilla history/states/753-Gannan.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 753
+	name = "STATE_753"
+	manpower = 3000000
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	history = {
+		owner = XSM
+		add_core_of = XSM
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 5193 1 }
+		buildings = {
+			infrastructure = 2
+		}
+	}
+	provinces = { 1257 2045 4375 4403 5193 9966 10787 10903 }
+	local_supplies = 1.0
+}

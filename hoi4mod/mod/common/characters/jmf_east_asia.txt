@@ -1,0 +1,234 @@
+﻿# JMF: 東アジア（朝鮮・中国・満洲）の人物（第1波 B）
+# 典拠：wiki/diplomacy/korea-1889-1926.md, china-federation.md, chinese-warlords.md, republic-of-china-canton.md
+# 人物の選定理由は docs/names.md と docs/decisions.md（東アジア）を参照
+# 肖像のない人物は portraits/00_portraits.txt の大陸別の汎用肖像が使われる
+
+characters = {
+
+	### 大韓帝国 KOR ###
+
+	# 皇帝。1926年に義親王の子が即位（wiki）。名は MOD で李鍵とした
+	JMF_KOR_yi_geon = {
+		name = JMF_KOR_yi_geon
+		country_leader = {
+			ideology = despotism
+			traits = { JMF_constitutional_emperor }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	# 首相（架空）
+	JMF_KOR_seo_byeong_ryong = {
+		name = JMF_KOR_seo_byeong_ryong
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JMF_KOR_ryu_dong_yeol = {
+		name = JMF_KOR_ryu_dong_yeol
+		corps_commander = {
+			traits = { career_officer politically_connected }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	JMF_KOR_ji_cheong_cheon = {
+		name = JMF_KOR_ji_cheong_cheon
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	### 中国諸省聯合 CHI ###
+
+	# 1928年以来の暫定集団指導体制を国家指導者として表す（個人ではない）
+	JMF_CHI_military_council = {
+		name = JMF_CHI_military_council
+		portraits = {
+			civilian = {
+				large = GFX_portrait_unknown
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { JMF_collective_leadership }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JMF_CHI_duan_qirui = {
+		name = JMF_CHI_duan_qirui
+		field_marshal = {
+			traits = { old_guard defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	### 中華民国（広州）ROC は蒋介石ほかバニラの人物を流用（history で recruit） ###
+
+	JMF_ROC_tang_shengzhi = {
+		name = JMF_ROC_tang_shengzhi
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	### 奉天 FNG ###
+
+	JMF_FNG_zhang_zuolin = {
+		name = JMF_FNG_zhang_zuolin
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JMF_FNG_zhang_xueliang = {
+		name = JMF_FNG_zhang_xueliang
+		portraits = {
+			army = {
+				large = GFX_portrait_chi_zhang_xueliang
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+
+	### 吉林 JLN ###
+
+	JMF_JLN_xi_qia = {
+		name = JMF_JLN_xi_qia
+		portraits = {
+			civilian = {
+				large = GFX_portrait_man_aisin_gioro_xiqia
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### 黒竜江 HLJ ###
+
+	JMF_HLJ_ma_zhanshan = {
+		name = JMF_HLJ_ma_zhanshan
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MAN_ma_zhanshan
+			}
+			army = {
+				large = GFX_portrait_MAN_ma_zhanshan
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	### 貴州 GZH ###
+
+	JMF_GZH_wang_jialie = {
+		name = JMF_GZH_wang_jialie
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### 福建 FUJ（架空） ###
+
+	JMF_FUJ_zheng_baohua = {
+		name = JMF_FUJ_zheng_baohua
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	### 四川 SIC（バニラの SIC 人物は NCNS 用の肖像しかないため新設） ###
+
+	JMF_SIC_liu_xiang = {
+		name = JMF_SIC_liu_xiang
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	JMF_SIC_liu_wenhui = {
+		name = JMF_SIC_liu_wenhui
+		corps_commander = {
+			traits = { harsh_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	### 陝西 XIC ###
+
+	JMF_XIC_yang_hucheng = {
+		name = JMF_XIC_yang_hucheng
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

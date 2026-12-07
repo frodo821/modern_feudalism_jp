@@ -1,0 +1,39 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 530
+	name = "STATE_530" # Shikoku
+	manpower = 3310000
+
+	state_category = town # was large_city
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			infrastructure = 2
+			air_base = 3
+			industrial_complex = 2
+			4179 = {
+				naval_base = 1
+			}
+		}
+		
+		victory_points = {
+			7197 8 # Kochi
+		}
+
+		victory_points = {
+			4179 10 # Matsuyama
+		}
+
+	}
+	provinces = {
+		4094 4179 7046 7197 9965 11997 12028
+	}
+
+	local_supplies = 0.0 
+}

@@ -1,0 +1,32 @@
+# JMF: 日本の内政（担当 2a: japan-domestic）
+# 開始時に勢力均衡を初期化し、日付の決まった国内イベントを予約する。1936年開始のときだけ
+# 日数 = (年 - 1936) * 365 + 年初からの日数（HoI4 の暦は閏日がない）
+#   1936-03-16 =   74 領主権奉還（安藤家・稲葉家）             wiki/editorial/dice-rolls-surrenders.md
+#   1936-06-30 =  180 両院同時改選（日付は［MOD独自］）         wiki/politics/cabinet-1936.md
+#   1937-06-15 =  530 領主権奉還（府内松平家・佐土原島津家）   wiki/editorial/dice-rolls-surrenders.md
+#   1940-06-30 = 1640 第17回総選挙                              wiki/editorial/simulation-checkpoints/1940-12-31-backfill-election
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					date < 1936.1.2
+					country_exists = JAP
+				}
+				JAP = {
+					set_power_balance = {
+						id = JMF_JAP_bop
+						left_side = JMF_JAP_bop_imperial
+						right_side = JMF_JAP_bop_fief
+						set_value = 0.2
+					}
+					country_event = { id = jmf_japan.4 days = 74 }
+					country_event = { id = jmf_japan.1 days = 180 }
+					country_event = { id = jmf_japan.5 days = 530 }
+					country_event = { id = jmf_japan.20 days = 1640 }
+				}
+			}
+		}
+	}
+}

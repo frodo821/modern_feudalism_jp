@@ -1,0 +1,24 @@
+# JMF: vanilla history/states/591-Hainan.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 591
+	name = "STATE_591"
+	manpower = 3480000
+	state_category = town
+	history = {
+		owner = ROC
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 1070 2 }
+		victory_points = { 994 1 }
+		buildings = {
+			infrastructure = 1
+			air_base = 1
+			1070 = {
+				naval_base = 2
+			}
+		}
+	}
+	provinces = { 994 1038 1070 11963 11990 }
+	local_supplies = 1.0
+}

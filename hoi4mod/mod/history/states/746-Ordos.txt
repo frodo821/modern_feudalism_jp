@@ -1,0 +1,25 @@
+# JMF: vanilla history/states/746-Ordos.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 746
+	name = "STATE_746"
+	provinces = { 1959 3427 4960 4986 10451 10854 12706 }
+	state_category = pastoral
+	history = {
+		owner = SHX
+		add_core_of = SHX
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 3427 1 }
+		victory_points = { 10854 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	manpower = 500000
+	resources = {
+		coal = 8
+	}
+	buildings_max_level_factor = 1.000
+	local_supplies = 0.0
+}

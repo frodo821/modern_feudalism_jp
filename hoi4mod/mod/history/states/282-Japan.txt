@@ -1,0 +1,50 @@
+# 担当A：japan-setup。バニラを上書き。1936-01-01 のみ（1939年の日付ブロックは削除）
+# 工場数の典拠：wiki/economy/manufacturing-1937.md, docs/research/japan-military-economy.md §4（民需29・軍需13・造船所18）
+# 資源の典拠：wiki/economy/resource-strategy.md, wiki/economy/energy-1937.md（鉄鉱石86%・石油93%を輸入）
+state = {
+	id = 282
+	name = "STATE_282" # Kanto
+	manpower = 15773000 # was 13773000
+	
+	state_category = megalopolis
+	
+	resources = {
+		aluminium = 1 # was: 2
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			infrastructure = 4 #was: 8
+			air_base = 6
+			industrial_complex = 5 # 江戸の金融・商業、常陸北部の重電機
+			arms_factory = 2
+			dockyard = 4 # 横須賀
+
+			9998 = {
+				naval_base = 6
+			}
+
+
+		}
+
+		victory_points = {
+			1182 50 # 江戸（徳川宗家領の首府。首都ではない）
+		}
+
+		victory_points = {
+			9998 25 # Yokohama
+		}
+
+
+	}
+
+	provinces = {
+		993 1097 1113 1182 4000 4100 4184 4188 7016 9998 11908 
+	}
+
+	local_supplies = 0.0 
+}

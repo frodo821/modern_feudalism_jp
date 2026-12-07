@@ -1,0 +1,62 @@
+﻿# JMF: バニラを置き換え。大韓帝国（独立した立憲君主国。半島全域を保有）
+# 典拠：wiki/diplomacy/korea-1889-1926.md, korea-independence-guarantee-1884.md, military/imperial-army.md
+# 皇帝（義親王の子）の名・首相・軍の規模は wiki に記述がなく MOD で決めた（docs/decisions.md 東アジア）
+capital = 525 # 漢城
+
+set_oob = "jmf_KOR_1936"
+
+set_stability = 0.65
+set_war_support = 0.2
+set_convoys = 20
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+	tech_trucks = 1
+	early_ship_hull_light = 1
+	basic_battery = 1
+	basic_torpedo = 1
+}
+set_grand_doctrine = mass_assault
+
+create_equipment_variant = {
+	name = "Gwangje Class"
+	type = ship_hull_light_1
+	parent_version = 0
+	modules = {
+		fixed_ship_battery_slot = ship_light_battery_1
+		fixed_ship_anti_air_slot = empty
+		fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+		fixed_ship_radar_slot = empty
+		fixed_ship_engine_slot = light_ship_engine_1
+		fixed_ship_torpedo_slot = ship_torpedo_1
+		mid_1_custom_slot = empty
+		rear_1_custom_slot = empty
+	}
+}
+set_naval_oob = "jmf_KOR_1936_naval"
+
+add_ideas = {
+	JMF_KOR_constitutional_empire
+}
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1934.5.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 55
+	neutrality = 30
+	communism = 10
+	fascism = 5
+}
+
+# 首相を先に登用（民主主義の国家指導者）。皇帝は非同盟の指導者として置く
+recruit_character = JMF_KOR_seo_byeong_ryong
+recruit_character = JMF_KOR_yi_geon
+recruit_character = JMF_KOR_ryu_dong_yeol
+recruit_character = JMF_KOR_ji_cheong_cheon
+
+# 日本による独立の保障（1884年の詔。同盟・軍事義務なし）は A の JAP - Japan.txt の give_guarantee = KOR で設定済み

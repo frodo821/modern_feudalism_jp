@@ -1,0 +1,145 @@
+﻿# 1936-01-01 の航空部隊（BBA）。担当A：japan-setup
+# 独立空軍は無く、航空は陸海軍に分属（wiki/military/imperial-army.md）。海軍航空が主力
+# 典拠：wiki/military/naval-buildup-1937.md（第一線1,200〜1,400機）, wiki/military/fleets-1937.md（空母搭載機348）,
+#       hoi4mod/docs/research/japan-military-economy.md §3
+# 機種名は架空（docs/names.md）。数は［MOD独自］の推計
+
+air_wings = {
+
+	### 海軍：空母搭載機（定数348に対し344。military/fleets-1937.md）
+	"天鶴" = { # 大型艦隊空母（72機）
+		cv_small_plane_airframe_1 = { owner = JAP amount = 24 version_name = "十年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 24 version_name = "九年式艦上爆撃機" }
+		cv_small_plane_naval_bomber_airframe_1 = { owner = JAP amount = 24 version_name = "十年式艦上攻撃機" }
+	}
+	"雲鶴" = { # 大型艦隊空母（72機）
+		cv_small_plane_airframe_1 = { owner = JAP amount = 24 version_name = "十年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 24 version_name = "九年式艦上爆撃機" }
+		cv_small_plane_naval_bomber_airframe_1 = { owner = JAP amount = 24 version_name = "十年式艦上攻撃機" }
+	}
+	"蒼鷹" = { # 中型艦隊空母（60機）
+		cv_small_plane_airframe_0 = { owner = JAP amount = 20 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 20 version_name = "九年式艦上爆撃機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 20 version_name = "七年式艦上攻撃機" }
+	}
+	"瑞鷹" = { # 中型艦隊空母（60機）
+		cv_small_plane_airframe_0 = { owner = JAP amount = 20 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 20 version_name = "九年式艦上爆撃機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 20 version_name = "七年式艦上攻撃機" }
+	}
+	"白鳳" = { # 中型艦隊空母（60機）。1937年初めには整備中
+		cv_small_plane_airframe_0 = { owner = JAP amount = 20 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 20 version_name = "九年式艦上爆撃機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 20 version_name = "七年式艦上攻撃機" }
+	}
+	"若鷲" = { # 旧式練習空母（定数24）
+		cv_small_plane_airframe_0 = { owner = JAP amount = 8 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 12 version_name = "七年式艦上攻撃機" }
+	}
+
+	### 海軍：基地航空隊（700〜800機。military/naval-buildup-1937.md）
+	282 = { # 関東：横須賀・木更津
+		cv_small_plane_airframe_0 = { owner = JAP amount = 60 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 60 version_name = "七年式艦上攻撃機" }
+		medium_plane_airframe_1 = { owner = JAP amount = 48 version_name = "九年式陸上攻撃機" }
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 24 version_name = "八年式水上偵察機" }
+	}
+	529 = { # 山陽：呉・岩国
+		cv_small_plane_airframe_0 = { owner = JAP amount = 60 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 60 version_name = "七年式艦上攻撃機" }
+		medium_plane_airframe_1 = { owner = JAP amount = 48 version_name = "九年式陸上攻撃機" }
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 24 version_name = "八年式水上偵察機" }
+	}
+	528 = { # 北九州：佐世保・大村
+		cv_small_plane_airframe_0 = { owner = JAP amount = 48 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_cas_airframe_0 = { owner = JAP amount = 60 version_name = "九年式艦上爆撃機" }
+		medium_plane_airframe_1 = { owner = JAP amount = 48 version_name = "九年式陸上攻撃機" }
+	}
+	533 = { # 北東北：陸奥湾
+		cv_small_plane_airframe_0 = { owner = JAP amount = 36 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "七年式艦上攻撃機" }
+	}
+	524 = { # 台湾：高雄
+		cv_small_plane_airframe_0 = { owner = JAP amount = 48 version_name = "八年式艦上戦闘機" }
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "七年式艦上攻撃機" }
+		medium_plane_airframe_1 = { owner = JAP amount = 48 version_name = "九年式陸上攻撃機" }
+	}
+	526 = { # 琉球：那覇
+		cv_small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 24 version_name = "七年式艦上攻撃機" }
+	}
+
+	### 海軍：水上機・哨戒（約200機）
+	531 = { # 関西：舞鶴
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "八年式水上偵察機" }
+	}
+	536 = { # 北海道：函館
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "八年式水上偵察機" }
+	}
+	1018 = { # 南九州：鹿児島
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "八年式水上偵察機" }
+	}
+	530 = { # 四国
+		small_plane_naval_bomber_airframe_0 = { owner = JAP amount = 36 version_name = "八年式水上偵察機" }
+	}
+
+	### 陸軍航空（約2万人。機数は wiki に無く、600機ほどと推計［MOD独自］）
+	282 = { # 関東：所沢・立川
+		small_plane_airframe_0 = { owner = JAP amount = 72 version_name = "七年式戦闘機" }
+		small_plane_cas_airframe_0 = { owner = JAP amount = 54 version_name = "八年式軽爆撃機" }
+		medium_plane_airframe_0 = { owner = JAP amount = 36 version_name = "九年式重爆撃機" }
+	}
+	531 = { # 関西：京都・大阪
+		small_plane_airframe_0 = { owner = JAP amount = 72 version_name = "七年式戦闘機" }
+		small_plane_cas_airframe_0 = { owner = JAP amount = 36 version_name = "八年式軽爆撃機" }
+	}
+	532 = { # 東海：各務原
+		small_plane_airframe_0 = { owner = JAP amount = 48 version_name = "七年式戦闘機" }
+		medium_plane_airframe_0 = { owner = JAP amount = 36 version_name = "九年式重爆撃機" }
+	}
+	536 = { # 北海道
+		small_plane_airframe_0 = { owner = JAP amount = 36 version_name = "七年式戦闘機" }
+		small_plane_cas_airframe_0 = { owner = JAP amount = 36 version_name = "八年式軽爆撃機" }
+	}
+	524 = { # 台湾：屏東
+		small_plane_airframe_0 = { owner = JAP amount = 54 version_name = "七年式戦闘機" }
+		small_plane_cas_airframe_0 = { owner = JAP amount = 36 version_name = "八年式軽爆撃機" }
+	}
+	528 = { # 北九州：太刀洗
+		small_plane_airframe_0 = { owner = JAP amount = 36 version_name = "七年式戦闘機" }
+		medium_plane_airframe_0 = { owner = JAP amount = 36 version_name = "九年式重爆撃機" }
+	}
+}
+
+#########################
+## 生産（航空機は軍需工場7）
+#########################
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = cv_small_plane_airframe_1 creator = JAP version_name = "十年式艦上戦闘機" }
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_yokosuka_organization
+	}
+	add_equipment_production = {
+		equipment = { type = cv_small_plane_naval_bomber_airframe_1 creator = JAP version_name = "十年式艦上攻撃機" }
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_yokosuka_organization
+	}
+	add_equipment_production = {
+		equipment = { type = medium_plane_airframe_1 creator = JAP version_name = "九年式陸上攻撃機" }
+		requested_factories = 2
+		progress = 0.15
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_kawasaki_aircraft_industries_organization
+	}
+	add_equipment_production = {
+		equipment = { type = small_plane_airframe_0 creator = JAP version_name = "七年式戦闘機" }
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+		industrial_manufacturer = mio:JAP_mitsubishi_organization
+	}
+}

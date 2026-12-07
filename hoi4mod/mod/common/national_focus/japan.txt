@@ -1,0 +1,1327 @@
+﻿# JMF: 大日本帝国の国家方針ツリー（バニラの japan.txt を全面上書き）
+# 担当 2a（japan-domestic）：ツリーの定義と配置、内政の三枝（領主権・政治と議会・経済と産業）と仮定ルート三本
+# 担当 2b（japan-external）：外交・大陸・海軍・陸軍・航空の枝を common/national_focus/jmf_japan_external_shared.txt の
+#   shared_focus で定義し、x >= 36 に絶対座標で置く。このファイルは shared_focus = <根> の行で取り込むだけ
+#
+# 配置（2a の枝は x = 0〜34）
+#   x  0〜6  ：領主権（勢力均衡と連動）
+#   x  8〜10 ：仮定ルート「元老院の寡頭政」（中道）       … 定足数改憲と排他
+#   x 11〜15 ：政治・議会（主線）
+#   x 15〜17 ：仮定ルート「労農政権」（共産主義）           … 第17回総選挙と排他（労農党の容認が前提）
+#   x 19〜21 ：仮定ルート「全面奉還と国家改造」（ファシズム）… 進歩・改進連立内閣と排他
+#   x 25〜33 ：経済・産業
+#
+# 典拠（wiki/ からの相対パス。ゲーム内の文言には書かない）
+#   政治：politics/cabinet-1936.md, politics/party-cabinets.md, politics/political-parties.md,
+#         politics/politics-1930s-currents.md, politics/genroin-clubs.md, politics/labor-social-policy.md,
+#         politics/womens-suffrage.md, institutions/cabinet-system.md, institutions/imperial-constitution.md,
+#         editorial/dice-rolls-thirties.md, editorial/simulation-checkpoints/1940-12-31-backfill-*（1940年の選挙と内閣）
+#   領主権：concepts/centralization-dilemma.md, concepts/modern-feudalism.md, concepts/yorioya-yoriko.md,
+#         institutions/lordship-rights.md, institutions/lordship-surrender.md, institutions/danjodai.md,
+#         economy/fief-finance-1937.md, economy/lord-financial-spheres.md, economy/minor-lords.md, regions/hokkaido.md
+#   経済：economy/fiscal-principles-1925.md, economy/public-finance-1937.md, economy/strategic-stockpile.md,
+#         economy/heavy-industrialization.md, economy/manufacturing-1937.md, economy/energy-1937.md,
+#         economy/resource-strategy.md, economy/yen-claims.md, economy/gold-standard.md, history/1938-1940-european-war.md
+#   仮定ルートは wiki の世界線から外れる。hoi4mod/docs/decisions.md の「仮定ルート」に記録
+#
+# cost = 10 は70日
+
+focus_tree = {
+	id = japan_wtt_focus # JMF: バニラと同じIDにする（03_wtt_on_actions.txt が内戦後にこのIDでツリーを戻すため）
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = JAP
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	continuous_focus_position = { x = 20 y = 1200 }
+
+	# 担当 2b の枝（shared_focus。根だけを書く）
+	shared_focus = JMF_JAP_second_london_conference
+	shared_focus = JMF_JAP_federation_joint_management
+	shared_focus = JMF_JAP_aviation_first_doctrine
+	shared_focus = JMF_JAP_selective_conscription_expansion
+
+	#####################################################################
+	# 領主権（x 0〜6）
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_lordship_and_empire
+		icon = GFX_focus_JAP_empower_the_shogun
+		x = 3
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = JMF_JAP_lordship_decisions_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_equalization_grants
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = JMF_JAP_lordship_and_empire }
+		x = 1
+		y = 1
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			JMF_JAP_bop_to_imperial_small = yes
+			add_stability = 0.02
+			536 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			1020 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			530 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_danjodai_inspection
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = JMF_JAP_lordship_and_empire }
+		x = 5
+		y = 1
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			JMF_JAP_bop_to_imperial_small = yes
+			add_ideas = JMF_JAP_danjodai_oversight
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_lord_financial_spheres
+		icon = GFX_focus_generic_stockpile_currency
+		prerequisite = { focus = JMF_JAP_equalization_grants focus = JMF_JAP_danjodai_inspection }
+		x = 3
+		y = 2
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			JMF_JAP_bop_to_fief_small = yes
+			JMF_JAP_build_civ_in_home_state = yes
+			custom_effect_tooltip = JMF_JAP_lord_finance_decision_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_encourage_lordship_surrender
+		icon = GFX_focus_JAP_crush_the_internal_factions
+		prerequisite = { focus = JMF_JAP_lord_financial_spheres }
+		mutually_exclusive = { focus = JMF_JAP_respect_fief_autonomy }
+		x = 1
+		y = 3
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			JMF_JAP_bop_to_imperial_medium = yes
+			add_ideas = JMF_JAP_surrender_encouraged
+			add_power_balance_modifier = { id = JMF_JAP_bop modifier = JMF_JAP_bop_surrender_drift }
+			custom_effect_tooltip = JMF_JAP_surrender_decision_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_respect_fief_autonomy
+		icon = GFX_focus_generic_self_management
+		prerequisite = { focus = JMF_JAP_lord_financial_spheres }
+		mutually_exclusive = { focus = JMF_JAP_encourage_lordship_surrender }
+		x = 5
+		y = 3
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			JMF_JAP_bop_to_fief_medium = yes
+			add_ideas = JMF_JAP_fief_autonomy_respected
+			add_power_balance_modifier = { id = JMF_JAP_bop modifier = JMF_JAP_bop_fief_autonomy_drift }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_imperial_direct_counties
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = JMF_JAP_encourage_lordship_surrender }
+		x = 1
+		y = 4
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			JMF_JAP_bop_to_imperial_small = yes
+			add_political_power = 50
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_minor_lords_relief
+		icon = GFX_focus_generic_money_for_equipment
+		prerequisite = { focus = JMF_JAP_respect_fief_autonomy }
+		x = 5
+		y = 4
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			JMF_JAP_bop_to_fief_small = yes
+			add_stability = 0.03
+			add_political_power = 25
+			custom_effect_tooltip = JMF_JAP_minor_lords_decision_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_hokkaido_development_capital
+		icon = GFX_focus_generic_farmland
+		prerequisite = { focus = JMF_JAP_imperial_direct_counties focus = JMF_JAP_minor_lords_relief }
+		x = 3
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			536 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = JMF_JAP_hokkaido_decision_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_kaitaku_railway
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = JMF_JAP_hokkaido_development_capital }
+		x = 2
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			536 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			555 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_hokkaido_lords_league
+		icon = GFX_focus_generic_land_redistribution
+		prerequisite = { focus = JMF_JAP_hokkaido_development_capital }
+		x = 4
+		y = 6
+		cost = 10
+		available = { NOT = { has_country_flag = JMF_JAP_lordship_ended } }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			JMF_JAP_bop_to_fief_small = yes
+			536 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_yorioya_war_cooperation
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		prerequisite = { focus = JMF_JAP_kaitaku_railway }
+		prerequisite = { focus = JMF_JAP_hokkaido_lords_league }
+		x = 3
+		y = 7
+		cost = 10
+		available = {
+			date > 1938.1.1
+			NOT = { has_country_flag = JMF_JAP_lordship_ended }
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = JMF_JAP_yorioya_war_cooperation_idea
+		}
+	}
+
+	#####################################################################
+	# 政治・議会（主線、x 10〜16）
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_universal_suffrage_election
+		icon = GFX_focus_generic_vote
+		x = 13
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			add_stability = 0.02
+			custom_effect_tooltip = JMF_JAP_election_1936_date_tt
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_progressive_kaishin_cabinet
+		icon = GFX_focus_JAP_minshu_shugi
+		prerequisite = { focus = JMF_JAP_universal_suffrage_election }
+		mutually_exclusive = { focus = JMF_JAP_state_reconstruction_movement }
+		x = 13
+		y = 1
+		cost = 5
+		available = { has_country_flag = JMF_JAP_cabinet_progressive_kaishin }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_ideas = JMF_JAP_three_party_agreement
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_family_policy_bill
+		icon = GFX_focus_JAP_form_the_dai_nippon_fujinkai
+		prerequisite = { focus = JMF_JAP_progressive_kaishin_cabinet }
+		x = 10
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			country_event = { id = jmf_japan.12 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_imperial_order_ordinance
+		icon = GFX_focus_JAP_revoke_the_peace_preservation_law
+		prerequisite = { focus = JMF_JAP_progressive_kaishin_cabinet }
+		x = 12
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = jmf_japan.10 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_bicameral_rearmament
+		icon = GFX_focus_JAP_push_to_limit_military_power
+		prerequisite = { focus = JMF_JAP_progressive_kaishin_cabinet }
+		x = 14
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = JMF_JAP_rearmament_consensus
+			add_war_support = 0.05
+			set_country_flag = JMF_JAP_rearmament_agreed
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_eight_hour_day
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = JMF_JAP_progressive_kaishin_cabinet }
+		x = 16
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = JMF_JAP_eight_hour_day_idea
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_quorum_amendment
+		icon = GFX_focus_JAP_draft_the_showa_constitution
+		prerequisite = { focus = JMF_JAP_imperial_order_ordinance }
+		prerequisite = { focus = JMF_JAP_bicameral_rearmament }
+		mutually_exclusive = { focus = JMF_JAP_genroin_emergency_powers }
+		x = 13
+		y = 3
+		cost = 10
+		available = { date > 1937.3.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			country_event = { id = jmf_japan.11 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_rodo_question
+		icon = GFX_focus_JAP_the_labor_farmer_group_ascendant
+		prerequisite = { focus = JMF_JAP_quorum_amendment }
+		x = 13
+		y = 4
+		cost = 5
+		available = { date > 1938.1.1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_ban_rodo
+		icon = GFX_focus_JAP_remove_the_weeds_from_the_crop
+		prerequisite = { focus = JMF_JAP_rodo_question }
+		mutually_exclusive = { focus = JMF_JAP_tolerate_rodo }
+		x = 12
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = -0.06 }
+			add_ideas = JMF_JAP_rodo_party_banned
+			set_country_flag = JMF_JAP_rodo_banned
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_tolerate_rodo
+		icon = GFX_focus_JAP_anti_militarist_speeches_in_the_diet
+		prerequisite = { focus = JMF_JAP_rodo_question }
+		mutually_exclusive = { focus = JMF_JAP_ban_rodo }
+		x = 14
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.02 }
+			add_popularity = { ideology = democratic popularity = 0.02 }
+			add_stability = 0.03
+			set_country_flag = JMF_JAP_rodo_tolerated
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_general_election_1940
+		icon = GFX_focus_generic_election
+		prerequisite = { focus = JMF_JAP_ban_rodo focus = JMF_JAP_tolerate_rodo }
+		mutually_exclusive = { focus = JMF_JAP_popular_front }
+		x = 13
+		y = 6
+		cost = 5
+		available = { has_country_flag = JMF_JAP_election_1940_held }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_coalition_continues
+		icon = GFX_focus_JAP_rikken_minseito_victory
+		prerequisite = { focus = JMF_JAP_general_election_1940 }
+		x = 13
+		y = 7
+		cost = 5
+		available = { has_country_flag = JMF_JAP_coalition_renewed_1940 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_three_party_agreement }
+				swap_ideas = { remove_idea = JMF_JAP_three_party_agreement add_idea = JMF_JAP_coalition_1940 }
+			}
+			else = {
+				add_ideas = JMF_JAP_coalition_1940
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_wartime_parliament
+		icon = GFX_focus_JAP_supreme_council_for_direction_of_war
+		prerequisite = { focus = JMF_JAP_coalition_continues }
+		x = 13
+		y = 8
+		cost = 10
+		available = { has_war = yes }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = JMF_JAP_wartime_parliament_idea
+		}
+	}
+
+	#####################################################################
+	# 仮定ルート：元老院の寡頭政（中道、x 8〜10）。定足数改憲と排他
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_genroin_emergency_powers
+		icon = GFX_focus_JAP_tokugawa_iesatos_premiership
+		prerequisite = { focus = JMF_JAP_imperial_order_ordinance }
+		prerequisite = { focus = JMF_JAP_bicameral_rearmament }
+		mutually_exclusive = { focus = JMF_JAP_quorum_amendment }
+		x = 9
+		y = 3
+		cost = 10
+		available = {
+			date > 1937.1.1
+			JMF_JAP_bop_fief_leaning = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.30 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_club_coalition_cabinet
+		icon = GFX_focus_JAP_empower_the_emperor
+		prerequisite = { focus = JMF_JAP_genroin_emergency_powers }
+		x = 9
+		y = 4
+		cost = 10
+		available = { neutrality > 0.28 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.31 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_curtail_lower_house
+		icon = GFX_focus_generic_strike_at_democracy1
+		prerequisite = { focus = JMF_JAP_club_coalition_cabinet }
+		x = 8
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = -0.10 }
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_stability = -0.05
+			add_political_power = 100
+			if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination }
+				swap_ideas = { remove_idea = JMF_JAP_genroin_nomination add_idea = JMF_JAP_genroin_supremacy }
+			}
+			else_if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination_quorum }
+				swap_ideas = { remove_idea = JMF_JAP_genroin_nomination_quorum add_idea = JMF_JAP_genroin_supremacy }
+			}
+			else = {
+				add_ideas = JMF_JAP_genroin_supremacy
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_co_opt_shoko_kyodokai
+		icon = GFX_focus_generic_concessions
+		prerequisite = { focus = JMF_JAP_club_coalition_cabinet }
+		x = 10
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_bop_to_fief_small = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_expand_family_autonomy
+		icon = GFX_focus_generic_monarchy_1
+		prerequisite = { focus = JMF_JAP_curtail_lower_house }
+		x = 8
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_ideas = JMF_JAP_expanded_family_autonomy
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_lord_finance_mobilisation
+		icon = GFX_focus_generic_monetary_union
+		prerequisite = { focus = JMF_JAP_co_opt_shoko_kyodokai }
+		x = 10
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_build_civ_in_home_state = yes
+			JMF_JAP_build_civ_in_home_state = yes
+			add_timed_idea = { idea = JMF_JAP_lord_finance_credit days = 365 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_danjodai_guardians
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = JMF_JAP_expand_family_autonomy }
+		x = 8
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = -0.05 }
+			add_popularity = { ideology = fascism popularity = -0.03 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_genroin_war_council
+		icon = GFX_focus_JAP_the_crysanthemum_throne
+		prerequisite = { focus = JMF_JAP_lord_finance_mobilisation }
+		x = 10
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_manpower = 30000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_federation_of_lords
+		icon = GFX_focus_JAP_the_eternal_kingdom
+		prerequisite = { focus = JMF_JAP_danjodai_guardians }
+		prerequisite = { focus = JMF_JAP_genroin_war_council }
+		x = 9
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_modern_feudalism }
+				swap_ideas = { remove_idea = JMF_JAP_modern_feudalism add_idea = JMF_JAP_federation_of_lords_idea }
+			}
+			else = {
+				add_ideas = JMF_JAP_federation_of_lords_idea
+			}
+			JMF_JAP_bop_to_fief_medium = yes
+		}
+	}
+
+	#####################################################################
+	# 仮定ルート：労農政権（共産主義、x 15〜17）。労農党の容認が前提、第17回総選挙と排他
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_popular_front
+		icon = GFX_focus_JAP_raise_the_red_flag_high
+		prerequisite = { focus = JMF_JAP_tolerate_rodo }
+		mutually_exclusive = { focus = JMF_JAP_general_election_1940 }
+		x = 16
+		y = 6
+		cost = 10
+		available = { communism > 0.15 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.07 }
+			add_ideas = JMF_JAP_popular_front_idea
+			set_country_flag = JMF_JAP_route_rodo
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_left_coalition
+		icon = GFX_focus_JAP_the_lecture_group_ascendant
+		prerequisite = { focus = JMF_JAP_popular_front }
+		x = 16
+		y = 7
+		cost = 10
+		available = { communism > 0.25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.50 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_expropriate_kazoku_assets
+		icon = GFX_focus_JAP_nationalize_zaibatsus
+		prerequisite = { focus = JMF_JAP_left_coalition }
+		x = 15
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_seize_kazoku_assets = yes
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_review_alliance
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = JMF_JAP_left_coalition }
+		x = 17
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.51 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_abolish_lordship
+		icon = GFX_focus_JAP_put_an_end_to_chinese_feudalism
+		prerequisite = { focus = JMF_JAP_expropriate_kazoku_assets }
+		x = 15
+		y = 9
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_end_lordship_system = yes
+			add_ideas = JMF_JAP_lordship_abolished
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_socialize_production
+		icon = GFX_focus_generic_worker_administration
+		prerequisite = { focus = JMF_JAP_review_alliance }
+		x = 17
+		y = 9
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_ideas = JMF_JAP_socialized_production
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_land_reform
+		icon = GFX_focus_JAP_central_agricultural_association
+		prerequisite = { focus = JMF_JAP_abolish_lordship }
+		x = 15
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_stability = 0.08
+			add_manpower = 50000
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_reconstitute_genroin
+		icon = GFX_focus_JAP_pacific_soviet_union
+		prerequisite = { focus = JMF_JAP_socialize_production }
+		x = 17
+		y = 10
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination }
+				remove_ideas = JMF_JAP_genroin_nomination
+			}
+			if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination_quorum }
+				remove_ideas = JMF_JAP_genroin_nomination_quorum
+			}
+			if = {
+				limit = { has_idea = JMF_JAP_war_requires_genroin_consent }
+				remove_ideas = JMF_JAP_war_requires_genroin_consent
+			}
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_workers_peasants_councils
+		icon = GFX_focus_JAP_the_red_sun_rises_for_a_new_era
+		prerequisite = { focus = JMF_JAP_land_reform }
+		prerequisite = { focus = JMF_JAP_reconstitute_genroin }
+		x = 16
+		y = 11
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_popular_front_idea }
+				swap_ideas = { remove_idea = JMF_JAP_popular_front_idea add_idea = JMF_JAP_workers_peasants_councils_idea }
+			}
+			else = {
+				add_ideas = JMF_JAP_workers_peasants_councils_idea
+			}
+			add_popularity = { ideology = communism popularity = 0.10 }
+		}
+	}
+
+	#####################################################################
+	# 仮定ルート：全面奉還と国家改造（ファシズム、x 19〜21）。進歩・改進連立内閣と排他
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_state_reconstruction_movement
+		icon = GFX_focus_JAP_ikki_kitas_state_socialist_ideals
+		prerequisite = { focus = JMF_JAP_universal_suffrage_election }
+		mutually_exclusive = { focus = JMF_JAP_progressive_kaishin_cabinet }
+		x = 20
+		y = 1
+		cost = 10
+		available = {
+			has_country_flag = JMF_JAP_elections_1936_held
+			JMF_JAP_bop_imperial_leaning = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.08 }
+			set_country_flag = JMF_JAP_route_reform
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_youth_leagues
+		icon = GFX_focus_JAP_integrate_the_great_japan_youth_party
+		prerequisite = { focus = JMF_JAP_state_reconstruction_movement }
+		x = 19
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.07 }
+			add_ideas = JMF_JAP_youth_leagues_idea
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_reformist_bureaucrats
+		icon = GFX_focus_JAP_the_uno_school_of_economics
+		prerequisite = { focus = JMF_JAP_state_reconstruction_movement }
+		x = 21
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_bop_to_imperial_medium = yes
+			add_popularity = { ideology = fascism popularity = 0.04 }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_seize_the_state
+		icon = GFX_focus_JAP_sea_the_showa_restoration
+		prerequisite = { focus = JMF_JAP_youth_leagues }
+		prerequisite = { focus = JMF_JAP_reformist_bureaucrats }
+		x = 20
+		y = 3
+		cost = 10
+		available = { fascism > 0.25 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.40 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_total_lordship_surrender
+		icon = GFX_focus_JAP_crush_the_spirit_of_gekokujo
+		prerequisite = { focus = JMF_JAP_seize_the_state }
+		x = 19
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = jmf_japan.41 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_abolish_genroin
+		icon = GFX_focus_JAP_the_great_spiritual_evil
+		prerequisite = { focus = JMF_JAP_seize_the_state }
+		x = 21
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination }
+				remove_ideas = JMF_JAP_genroin_nomination
+			}
+			if = {
+				limit = { has_idea = JMF_JAP_genroin_nomination_quorum }
+				remove_ideas = JMF_JAP_genroin_nomination_quorum
+			}
+			if = {
+				limit = { has_idea = JMF_JAP_war_requires_genroin_consent }
+				remove_ideas = JMF_JAP_war_requires_genroin_consent
+			}
+			if = {
+				limit = { has_idea = JMF_JAP_civilian_control }
+				remove_ideas = JMF_JAP_civilian_control
+			}
+			add_stability = -0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_state_control_kazoku_assets
+		icon = GFX_focus_JAP_oppose_zaibatsus
+		prerequisite = { focus = JMF_JAP_total_lordship_surrender }
+		x = 19
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			JMF_JAP_seize_kazoku_assets = yes
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_controlled_economy
+		icon = GFX_focus_JAP_ministry_of_commerce_and_industry
+		prerequisite = { focus = JMF_JAP_abolish_genroin }
+		x = 21
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_ideas = JMF_JAP_controlled_economy_idea
+			if = {
+				limit = { has_idea = JMF_JAP_fiscal_principles_1925 }
+				remove_ideas = JMF_JAP_fiscal_principles_1925
+			}
+			if = {
+				limit = { OR = { has_idea = civilian_economy has_idea = low_economic_mobilisation } }
+				add_ideas = partial_economic_mobilisation
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_active_continental_policy
+		icon = GFX_focus_JAP_hokushin_ron
+		prerequisite = { focus = JMF_JAP_state_control_kazoku_assets }
+		prerequisite = { focus = JMF_JAP_controlled_economy }
+		x = 20
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_war_support = 0.10
+			if = {
+				limit = { country_exists = FNG }
+				create_wargoal = { type = puppet_wargoal_focus target = FNG }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_national_defence_state
+		icon = GFX_focus_JAP_the_spirit_of_the_imperial_nation
+		prerequisite = { focus = JMF_JAP_active_continental_policy }
+		x = 20
+		y = 7
+		cost = 10
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_ideas = JMF_JAP_national_defence_state_idea
+			if = {
+				limit = { OR = { has_idea = limited_conscription has_idea = volunteer_only has_idea = disarmed_nation } }
+				add_ideas = extensive_conscription
+			}
+		}
+	}
+
+	#####################################################################
+	# 経済・産業（x 25〜33）
+	#####################################################################
+
+	focus = {
+		id = JMF_JAP_operate_fiscal_principles
+		icon = GFX_focus_generic_currency_reforms
+		x = 29
+		y = 0
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 50
+			JMF_JAP_build_civ_in_home_state = yes
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_public_works_bonds
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = JMF_JAP_operate_fiscal_principles }
+		x = 26
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			282 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			531 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			532 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			533 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			JMF_JAP_build_civ_in_home_state = yes
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_warship_construction_bonds
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = JMF_JAP_operate_fiscal_principles }
+		x = 29
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = JMF_JAP_warship_construction_bonds_idea
+			529 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			528 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_expand_strategic_stockpile
+		icon = GFX_focus_generic_stockpile_currency
+		prerequisite = { focus = JMF_JAP_operate_fiscal_principles }
+		x = 32
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JMF_JAP_strategic_stockpile }
+				swap_ideas = { remove_idea = JMF_JAP_strategic_stockpile add_idea = JMF_JAP_strategic_stockpile_expanded }
+			}
+			else = {
+				add_ideas = JMF_JAP_strategic_stockpile_expanded
+			}
+			531 = { add_building_construction = { type = fuel_silo level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_wide_area_power_grid
+		icon = GFX_focus_generic_hydroelectric_energy
+		prerequisite = { focus = JMF_JAP_public_works_bonds }
+		x = 25
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			1020 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			535 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_hokkaido_coal
+		icon = GFX_focus_generic_coal_mining
+		prerequisite = { focus = JMF_JAP_public_works_bonds }
+		x = 27
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			536 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				add_resource = { type = steel amount = 4 }
+			}
+			add_tech_bonus = {
+				name = JMF_JAP_hokkaido_coal
+				bonus = 0.5
+				uses = 1
+				category = cat_synth_oil
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_lord_capital_heavy_industry
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = JMF_JAP_warship_construction_bonds }
+		x = 29
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			JMF_JAP_build_civ_in_home_state = yes
+			add_tech_bonus = {
+				name = JMF_JAP_lord_capital_heavy_industry
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_research_council
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = JMF_JAP_wide_area_power_grid }
+		x = 25
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_nanbu_integrated_steel
+		icon = GFX_focus_generic_steel_mill
+		prerequisite = { focus = JMF_JAP_lord_capital_heavy_industry }
+		x = 28
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			533 = {
+				add_resource = { type = steel amount = 8 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_heavy_electrical_industry
+		icon = GFX_focus_generic_electrification
+		prerequisite = { focus = JMF_JAP_lord_capital_heavy_industry }
+		x = 30
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = JMF_JAP_heavy_electrical_industry
+				bonus = 0.75
+				uses = 2
+				category = electronics
+			}
+			282 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_special_steel_machine_tools
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = JMF_JAP_lord_capital_heavy_industry }
+		x = 32
+		y = 3
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = JMF_JAP_special_steel_machine_tools
+				bonus = 1.0
+				uses = 1
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+			}
+			1020 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_taiwan_development
+		icon = GFX_focus_JAP_the_shuilikeng_power_plant
+		prerequisite = { focus = JMF_JAP_wide_area_power_grid }
+		x = 26
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			524 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_refining_at_home
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = JMF_JAP_hokkaido_coal }
+		prerequisite = { focus = JMF_JAP_nanbu_integrated_steel }
+		x = 28
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			534 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			528 = {
+				add_resource = { type = aluminium amount = 4 }
+			}
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_british_sphere_resources
+		icon = GFX_focus_generic_british_trade
+		prerequisite = { focus = JMF_JAP_expand_strategic_stockpile }
+		x = 32
+		y = 4
+		cost = 10
+		available = {
+			OR = {
+				has_global_flag = JMF_AJ_treaty_signed
+				has_global_flag = JMF_AJ_alliance_in_force
+			}
+		}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = JMF_JAP_british_sphere_resources_idea
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_yen_internationalisation
+		icon = GFX_focus_JAP_develop_the_yen_block
+		prerequisite = { focus = JMF_JAP_british_sphere_resources }
+		x = 32
+		y = 5
+		cost = 10
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_ideas = JMF_JAP_yen_settlement_currency
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_emergency_rearmament_budget
+		icon = GFX_focus_JAP_naval_armaments_program
+		prerequisite = { focus = JMF_JAP_nanbu_integrated_steel focus = JMF_JAP_heavy_electrical_industry focus = JMF_JAP_special_steel_machine_tools }
+		x = 30
+		y = 5
+		cost = 10
+		available = { has_country_flag = JMF_JAP_emergency_programme_approved } # JMF: 海軍の緊急整備の決定（events/jmf_japan_navy.txt の jmf_japan_navy.1）を受けて追加予算を組む（統括による連結）
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP FOCUS_FILTER_HISTORICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			country_event = { id = jmf_japan.13 }
+		}
+	}
+
+	focus = {
+		id = JMF_JAP_suspend_fiscal_principles
+		icon = GFX_focus_JAP_foreign_exchange_allocation_policy
+		prerequisite = { focus = JMF_JAP_emergency_rearmament_budget }
+		x = 30
+		y = 6
+		cost = 10
+		available = { has_war = yes }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = jmf_japan.60 }
+		}
+	}
+}

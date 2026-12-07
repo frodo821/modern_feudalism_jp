@@ -1,0 +1,29 @@
+# JMF: vanilla history/states/756-Jiuquan.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 756
+	name = "STATE_756"
+	provinces = { 1778 2028 5076 7971 12596 12820 }
+	manpower = 550000
+	buildings_max_level_factor = 1.000
+	state_category = wasteland
+	history = {
+		owner = XSM
+		add_core_of = XSM
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		victory_points = { 7971 1 }
+		buildings = {
+			infrastructure = 1
+			2028 = {
+				landmark_great_wall_section = {
+					level = 1
+					allowed = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+				}
+			}
+		}
+	}
+	local_supplies = 0.0
+}

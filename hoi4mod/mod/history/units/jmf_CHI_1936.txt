@@ -1,0 +1,290 @@
+﻿# JMF: 中国諸省聯合の加盟省軍（第1波 B）。兵力は wiki の推計（diplomacy/chinese-warlords.md ほか）を目安に MOD で配分
+
+division_template = {
+	name = "師"
+	division_names_group = CHI_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "混成旅"
+	division_names_group = CHI_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "華北軍第1師"
+		location = 9843
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第2師"
+		location = 10068
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第3師"
+		location = 12026
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第4師"
+		location = 9843
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第5師"
+		location = 4190
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第6師"
+		location = 1169
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第7師"
+		location = 11822
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第8師"
+		location = 6904
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第9師"
+		location = 11801
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "華北軍第10師"
+		location = 10397
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "山東軍第1師"
+		location = 1069
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "山東軍第2師"
+		location = 4181
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "山東軍第3師"
+		location = 1084
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "山東軍第4師"
+		location = 1104
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "河南第1混成旅"
+		location = 9958
+		division_template = "混成旅"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "河南第2混成旅"
+		location = 11931
+		division_template = "混成旅"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "河南第3混成旅"
+		location = 7656
+		division_template = "混成旅"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第1師"
+		location = 11913
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第2師"
+		location = 1099
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第3師"
+		location = 1146
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第4師"
+		location = 1029
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第5師"
+		location = 7025
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第6師"
+		location = 7014
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第7師"
+		location = 10076
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第8師"
+		location = 7222
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第9師"
+		location = 1083
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第10師"
+		location = 12019
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第11師"
+		location = 9974
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "両江軍第12師"
+		location = 7191
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第1師"
+		location = 4619
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第2師"
+		location = 12467
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第3師"
+		location = 7167
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第4師"
+		location = 4619
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第5師"
+		location = 4130
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第6師"
+		location = 1612
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第7師"
+		location = 4009
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+	division = {
+		name = "湖北軍第8師"
+		location = 4130
+		division_template = "師"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+}

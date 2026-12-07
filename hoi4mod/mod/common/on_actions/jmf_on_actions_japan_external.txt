@@ -1,0 +1,126 @@
+# JMF: 日本の対外・軍事のイベントの予約（担当 2b-external）
+# 典拠: wiki/history/1938-1940-european-war.md, wiki/diplomacy/anglo-japanese-alliance-1937.md,
+#       wiki/military/containment-strategy.md, wiki/military/rearmament-progress-1937-1940.md
+# HoI4 は on_actions を全ファイルから合算する。
+# 日付の予約: 日数 = (年 - 1936) * 365 + 年初からの日数（閏日なし）。1936年開始のときだけ予約する。
+# 史実の日付の出来事は AI でも起きるように、国家方針ではなくイベントで起こす。
+
+on_actions = {
+
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					date < 1936.1.2
+					country_exists = JAP
+				}
+				JAP = {
+					country_event = { id = jmf_japan_foreign.1 days = 151 }		# 1936-06-01 日英同盟の交渉の開始
+					country_event = { id = jmf_japan_foreign.2 days = 323 }		# 1936-11-20 条約案の仮調印
+					country_event = { id = jmf_japan_foreign.3 days = 386 }		# 1937-01-22 条約の署名（C の jmf_europe.1 と同日）
+					country_event = { id = jmf_japan_foreign.4 days = 455 }		# 1937-04-01 条約の発効（C の jmf_europe.2 と同日）
+					country_event = { id = jmf_japan_navy.1 days = 850 }		# 1938-05-01 緊急整備の予備（アンシュルスが起きない場合）
+					country_event = { id = jmf_japan_foreign.5 days = 894 }		# 1938-06-14 豪州の基地使用の同意
+					country_event = { id = jmf_japan_foreign.6 days = 915 }		# 1938-07-05 NZの基地使用の同意
+					country_event = { id = jmf_japan_foreign.8 days = 1387 }	# 1939-10-20 聯合への追加警備の協議
+					country_event = { id = jmf_japan_navy.2 days = 1549 }		# 1940-03-31 千島・小笠原の重点基地の完成
+				}
+			}
+		}
+	}
+
+	# 英国の参戦・フランスの参戦・冬戦争・米国の海軍拡張法・米華借款（いずれも C のグローバルフラグ）に連動する予約
+	on_daily_JAP = {
+		effect = {
+			# 英国の対独参戦（既定 1940-09-11）→ 14日後に共同交戦の承認（.14）、その翌日に宣戦（.15）
+			# 観戦試験1回目：ドイツが先に英国へ宣戦すると C のフラグ JMF_UK_at_war_with_GER が立たなかったので、
+			# 英独の交戦そのものでも予約する。日本が同盟の呼びかけで既に参戦していても予約する（.14・.15 が旗と精神だけを整える）
+			if = {
+				limit = {
+					NOT = { has_global_flag = JMF_JAP_joint_war_scheduled }
+					OR = {
+						has_global_flag = JMF_UK_at_war_with_GER
+						AND = {
+							country_exists = ENG
+							country_exists = GER
+							ENG = { has_war_with = GER }
+						}
+					}
+				}
+				set_global_flag = JMF_JAP_joint_war_scheduled
+				if = {
+					limit = { JMF_JAP_in_anglo_japanese_alliance = yes }
+					country_event = { id = jmf_japan_foreign.14 days = 13 } # JMF: on_daily が英国の参戦（09-11）を拾うのは翌日なので13日後＝09-25（観戦試験2回目で1日遅れを確認、統括が修正）
+				}
+			}
+			# フランスの対独参戦（1939-09）→ 日英の不参戦の確認
+			# 観戦試験1回目：ドイツが先にフランスへ宣戦すると JMF_FRA_at_war_with_GER が立たなかったので、仏独の交戦そのものでも予約する
+			if = {
+				limit = {
+					NOT = { has_global_flag = JMF_JAP_franco_german_war_noted }
+					OR = {
+						has_global_flag = JMF_FRA_at_war_with_GER
+						AND = {
+							country_exists = FRA
+							country_exists = GER
+							FRA = { has_war_with = GER }
+						}
+					}
+				}
+				set_global_flag = JMF_JAP_franco_german_war_noted
+				country_event = { id = jmf_japan_foreign.7 days = 3 }
+			}
+			# 冬戦争の開始（1939-11-30）→ 14日後に対フィンランド援助の承認
+			if = {
+				limit = {
+					has_global_flag = JMF_winter_war_started
+					NOT = { has_global_flag = JMF_JAP_finland_aid_scheduled }
+				}
+				set_global_flag = JMF_JAP_finland_aid_scheduled
+				country_event = { id = jmf_japan_foreign.12 days = 14 }
+			}
+			# 米国の1937年海軍拡張法（1937-03-15）
+			if = {
+				limit = {
+					has_global_flag = JMF_USA_naval_expansion_act_1937
+					NOT = { has_global_flag = JMF_JAP_us_naval_act_noted }
+				}
+				set_global_flag = JMF_JAP_us_naval_act_noted
+				country_event = { id = jmf_japan_navy.4 days = 3 }
+			}
+			# 米国の対中華民国借款の打診（既定 1940-11-06）→ 12日後に日本の対応（.16）
+			if = {
+				limit = {
+					has_global_flag = JMF_USA_ROC_credit_offered
+					NOT = { has_global_flag = JMF_JAP_us_loan_response_scheduled }
+				}
+				set_global_flag = JMF_JAP_us_loan_response_scheduled
+				if = {
+					limit = {
+						JMF_JAP_in_anglo_japanese_alliance = yes
+						is_in_faction_with = ENG
+					}
+					country_event = { id = jmf_japan_foreign.16 days = 12 }
+				}
+			}
+		}
+	}
+
+	# アンシュルス（ROOT = 併合した国, FROM = 併合された国）→ 20日後に緊急整備（jmf_japan_navy.1）
+	on_annex = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { original_tag = GER }
+					FROM = { original_tag = AUS }
+					NOT = { has_global_flag = JMF_anschluss_occurred }
+				}
+				set_global_flag = JMF_anschluss_occurred
+				if = {
+					limit = { country_exists = JAP }
+					JAP = { country_event = { id = jmf_japan_navy.1 days = 20 } }
+				}
+			}
+		}
+	}
+}

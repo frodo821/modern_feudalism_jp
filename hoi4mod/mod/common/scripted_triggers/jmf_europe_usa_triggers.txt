@@ -1,0 +1,56 @@
+# JMF: 欧州・米国の分岐（担当 C: europe-usa）
+# 典拠: wiki/history/1938-1940-european-war.md, wiki/events/europe-1937-1939.md,
+#       wiki/events/franco-german-war-1939.md, wiki/events/western-campaign-1940.md,
+#       wiki/diplomacy/anglo-japanese-alliance-1937.md
+
+# 日英同盟の陣営を作れるか（JMF_form_anglo_japanese_alliance の前提）
+JMF_AJ_alliance_can_form = {
+	NOT = { has_global_flag = JMF_AJ_alliance_in_force }
+	NOT = { has_global_flag = JMF_AJ_alliance_blocked }
+	country_exists = ENG
+	country_exists = JAP
+	ENG = {
+		is_subject = no
+		NOT = { has_war_with = JAP }
+		NOT = { has_government = fascism }
+		NOT = { has_government = communism }
+	}
+	JAP = {
+		is_subject = no
+		NOT = { has_government = fascism }
+		NOT = { has_government = communism }
+	}
+}
+
+# 日英同盟の陣営が機能しているか（英国が陣営指導国）
+JMF_AJ_alliance_active = {
+	has_global_flag = JMF_AJ_alliance_in_force
+	country_exists = ENG
+	# 観戦試験1回目: 1.20（所持DLC）では陣営は "original_generic_faction_template" として保存され、
+	# has_faction_template が真にならなかった。テンプレートではなく指導国と日本の加盟で判定する
+	ENG = {
+		is_faction_leader = yes
+		is_in_faction_with = JAP
+	}
+}
+
+# 英国の自治領（豪州・NZ・カナダ・南アフリカ）
+JMF_is_british_dominion = {
+	OR = {
+		original_tag = AST
+		original_tag = NZL
+		original_tag = CAN
+		original_tag = SAF
+	}
+}
+
+# ドイツの西方攻勢がベルギー侵攻まで進んでいないか
+JMF_before_western_offensive = {
+	NOT = { has_global_flag = JMF_GER_western_offensive_launched }
+}
+
+# フランス（とベルギー）を強めに保つ期間［作者決定 2026-12-07: 1941年以後は wiki で未決のまま強めに保つ］
+# 終わりの日付はここだけを変える。仏・白の防衛補正、ドイツAIの対仏抑制、降伏進行度の安全弁がこれを見る
+JMF_france_protection_active = {
+	date < 1942.12.31
+}

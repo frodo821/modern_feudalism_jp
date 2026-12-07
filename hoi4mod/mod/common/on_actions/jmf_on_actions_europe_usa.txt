@@ -1,0 +1,324 @@
+# JMF: 欧州・米国の分岐（担当 C: europe-usa）
+# 典拠: wiki/history/1938-1940-european-war.md ほか（各イベントの冒頭を参照）
+# HoI4 は on_actions を全ファイルから合算するので、この担当の処理はこのファイルにまとめる。
+#
+# 日付の予約: on_startup で days を指定する。HoI4 の暦は閏日がない（365日/年）。
+#   日数 = (年 - 1936) * 365 + 年初からの日数
+# 1936年開始のときだけ予約する（date < 1936.1.2）。
+
+on_actions = {
+
+	on_startup = {
+		effect = {
+			if = {
+				limit = { date < 1936.1.2 }
+
+				# ---- 世界の前提（ほかの担当・第2波も参照してよいフラグ） ----
+				set_global_flag = JMF_no_uk_guarantee_to_poland	# 英国はポーランドを保障しない
+				set_global_flag = JMF_GER_JAP_estranged			# 独日は接近しない（防共協定・三国同盟なし）
+				set_global_flag = JMF_USA_no_aid_to_bloc		# 米国は日英仏に武器貸与・駆逐艦基地交換をしない
+				set_global_flag = JMF_GER_advisers_in_ROC		# ドイツの軍事顧問団が広州の中華民国にいる（1938年以後も残る）
+
+				# ---- 1936年の関係 ----
+				# 仏波同盟（1921）。フランスはポーランドを保障する
+				if = {
+					limit = { country_exists = FRA country_exists = POL }
+					FRA = {
+						give_guarantee = POL
+						add_opinion_modifier = { target = POL modifier = JMF_franco_polish_alliance }
+						reverse_add_opinion_modifier = { target = POL modifier = JMF_franco_polish_alliance }
+					}
+				}
+				# 自治領は参戦を自ら決める（英国の呼びかけを断れる）
+				every_country = {
+					limit = {
+						JMF_is_british_dominion = yes
+						is_subject_of = ENG
+					}
+					add_ideas = JMF_dominion_own_war_decision
+				}
+				# 米国: 州権の強い連邦制、日英との対立、ドイツとの冷却
+				if = {
+					limit = { country_exists = USA }
+					USA = {
+						add_ideas = JMF_USA_states_rights_federation
+						add_opinion_modifier = { target = ENG modifier = JMF_naval_rivalry }
+						reverse_add_opinion_modifier = { target = ENG modifier = JMF_naval_rivalry }
+						add_opinion_modifier = { target = JAP modifier = JMF_naval_rivalry }
+						reverse_add_opinion_modifier = { target = JAP modifier = JMF_naval_rivalry }
+					}
+				}
+				# 独日: 中国での経済競争
+				if = {
+					limit = { country_exists = GER country_exists = JAP }
+					GER = {
+						add_opinion_modifier = { target = JAP modifier = JMF_china_rivalry }
+						reverse_add_opinion_modifier = { target = JAP modifier = JMF_china_rivalry }
+					}
+				}
+
+				# 枢軸側の非交戦（観戦試験1回目でイタリア・ハンガリー・ルーマニアが対仏英戦に加わったため）
+				every_country = {
+					limit = {
+						OR = {
+							original_tag = ITA
+							original_tag = HUN
+							original_tag = ROM
+							original_tag = BUL
+						}
+					}
+					add_ideas = JMF_axis_non_belligerence
+				}
+				if = {
+					limit = { country_exists = GER }
+					GER = { add_ideas = JMF_GER_no_calls_to_allies }
+				}
+
+				# ---- 日付つきイベントの予約 ----
+				ENG = {
+					country_event = { id = jmf_europe.28 days = 83 }	# 1936-03-25 第二次ロンドン会議の決裂
+					country_event = { id = jmf_europe.29 days = 365 }	# 1937-01-01 軍縮条約の失効
+					country_event = { id = jmf_europe.1 days = 386 }	# 1937-01-22 日英同盟条約の署名
+					country_event = { id = jmf_europe.2 days = 455 }	# 1937-04-01 日英同盟条約の発効
+					country_event = { id = jmf_europe.5 days = 1184 }	# 1939-03-31 低地諸国への保障と対独警告
+				}
+				AST = { country_event = { id = jmf_europe.3 days = 622 } }	# 1937-09-15 豪州の条約加入
+				NZL = { country_event = { id = jmf_europe.3 days = 657 } }	# 1937-10-20 NZの条約加入
+				GER = {
+					news_event = { id = jmf_news.4 days = 304 }				# 1936-11-01 ローマ＝ベルリン枢軸
+					country_event = { id = jmf_europe.27 days = 881 }	# 1938-06-01 中華民国への顧問団の継続
+					country_event = { id = jmf_europe.7 days = 1357 }	# 1939-09-20 対ポーランド戦の予備
+					country_event = { id = jmf_europe.13 days = 1712 }	# 1940-09-10 ベルギー侵攻
+					country_event = { id = jmf_europe.20 days = 1786 }	# 1940-11-23 第一次ミューズ渡河の失敗
+					country_event = { id = jmf_europe.21 days = 1793 }	# 1940-11-30 第二次ミューズ渡河の失敗
+					country_event = { id = jmf_europe.22 days = 1794 }	# 1940-12-01 大規模攻勢の停止
+				}
+				FRA = {
+					country_event = { id = jmf_europe.6 days = 1362 }	# 1939-09-25 予備: on_declare_war で参戦していなければ
+					country_event = { id = jmf_europe.10 days = 1594 }	# 1940-05-15 ドイツの停戦打診
+				}
+				SOV = {
+					country_event = { id = jmf_europe.8 days = 1428 }	# 1939-11-30 冬戦争の開始
+					country_event = { id = jmf_europe.9 days = 1686 }	# 1940-08-15 ペツァモの占領
+					country_event = { id = jmf_europe.23 days = 1783 }	# 1940-11-20 暫定停戦
+					country_event = { id = jmf_europe.24 days = 1797 }	# 1940-12-04 停戦の延長
+					country_event = { id = jmf_europe.25 days = 1812 }	# 1940-12-19 講和（MOD独自）
+				}
+				USA = {
+					country_event = { id = jmf_usa.2 days = 438 }		# 1937-03-15 1937年海軍拡張法（日付はMOD独自）
+					country_event = { id = jmf_usa.6 days = 1440 }		# 1939-12-12 対フィンランド援助の見送り
+					country_event = { id = jmf_usa.3 days = 1638 }		# 1940-06-28 共和党大会（デューイ）
+					country_event = { id = jmf_usa.4 days = 1658 }		# 1940-07-18 民主党大会（ローズヴェルト）
+					country_event = { id = jmf_usa.5 days = 1769 }		# 1940-11-06 中華民国への民間借款の打診
+				}
+			}
+		}
+	}
+
+	# ROOT = 宣戦した国, FROM = 宣戦された国
+	on_declare_war = {
+		effect = {
+			# ドイツのポーランド侵攻 → 2日後にフランスが単独で対独宣戦
+			if = {
+				limit = {
+					ROOT = { original_tag = GER }
+					FROM = { original_tag = POL }
+					NOT = { has_global_flag = JMF_FRA_at_war_with_GER }
+					country_exists = FRA
+				}
+				FRA = { country_event = { id = jmf_europe.6 days = 2 } }
+			}
+			# ドイツのベルギー・オランダ侵攻 → 翌日に英国が対独宣戦（英国の事前警告どおり）
+			if = {
+				limit = {
+					ROOT = { original_tag = GER }
+					FROM = {
+						OR = {
+							original_tag = BEL
+							original_tag = HOL
+						}
+					}
+					NOT = { has_global_flag = JMF_UK_at_war_with_GER }
+					NOT = { has_global_flag = JMF_UK_declined_war }
+					country_exists = ENG
+				}
+				ENG = { country_event = { id = jmf_europe.14 days = 1 } }
+			}
+			# ドイツのベルギー侵攻 → 2日後にフランスがベルギー中部へ前進
+			if = {
+				limit = {
+					ROOT = { original_tag = GER }
+					FROM = { original_tag = BEL }
+					country_exists = FRA
+				}
+				FRA = { country_event = { id = jmf_europe.19 days = 2 } }
+				# 予定外の経路（プレイヤーのドイツなど）でベルギーに侵攻した場合も西方攻勢の扱いにする
+				if = {
+					limit = { NOT = { has_global_flag = JMF_GER_western_offensive_launched } }
+					set_global_flag = JMF_GER_western_offensive_launched
+					ROOT = {
+						if = {
+							limit = { NOT = { has_idea = JMF_GER_western_offensive_strain } }
+							add_ideas = JMF_GER_western_offensive_strain
+						}
+					}
+					FROM = {
+						if = {
+							limit = { NOT = { has_idea = JMF_BEL_defence_of_the_realm } }
+							add_ideas = JMF_BEL_defence_of_the_realm
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# ROOT = 攻撃側, FROM = 防御側。誰が宣戦したかによらず、英独・仏独の交戦を検知して後続処理を行う（観戦試験1回目の修正）
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							ROOT = { original_tag = GER }
+							FROM = { original_tag = ENG }
+						}
+						AND = {
+							ROOT = { original_tag = ENG }
+							FROM = { original_tag = GER }
+						}
+					}
+				}
+				JMF_UK_war_entry_followup = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							ROOT = { original_tag = GER }
+							FROM = { original_tag = FRA }
+						}
+						AND = {
+							ROOT = { original_tag = FRA }
+							FROM = { original_tag = GER }
+						}
+					}
+				}
+				JMF_FRA_war_entry_followup = yes
+			}
+		}
+	}
+
+	# 日英同盟の陣営から条約当事国以外を外す（観戦試験1回目: 1.20 では陣営テンプレートの加盟規則が効かず、
+	# ベルギー・オランダ・ユーゴ・ギリシャ・カナダ・南アなどが加盟し、英国の戦争に引き込まれた）
+	on_daily_ENG = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = JMF_AJ_alliance_in_force
+					is_faction_leader = yes
+					any_other_country = {
+						is_in_faction_with = ENG
+						NOT = { has_country_flag = JMF_AJ_treaty_party }
+					}
+				}
+				every_faction_member = {
+					limit = {
+						NOT = { tag = ENG }
+						NOT = { has_country_flag = JMF_AJ_treaty_party }
+					}
+					ENG = { remove_from_faction = PREV }
+				}
+			}
+		}
+	}
+
+	# 枢軸陣営から独立国を外す（イタリアは1941-01-01まで、ほかは1941-04-06まで）。従属国は残す
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					date < 1941.4.6
+					is_faction_leader = yes
+					any_other_country = {
+						is_in_faction_with = GER
+						is_subject = no
+					}
+				}
+				every_faction_member = {
+					limit = {
+						NOT = { tag = GER }
+						is_subject = no
+						OR = {
+							NOT = { original_tag = ITA }
+							date < 1941.1.1
+						}
+					}
+					GER = { remove_from_faction = PREV }
+				}
+			}
+		}
+	}
+
+	# 安全弁［MOD独自］: JMF_france_protection_active の間（1942-12-31 まで）にフランスの降伏進行度が30%を超えたら、ドイツは45日間の作戦休止に入る
+	on_weekly_FRA = {
+		effect = {
+			if = {
+				limit = {
+					JMF_france_protection_active = yes
+					has_war_with = GER
+					surrender_progress > 0.3
+					NOT = { has_global_flag = JMF_GER_operational_pause }
+				}
+				GER = { country_event = { id = jmf_europe.40 hours = 1 } }
+			}
+		}
+	}
+
+	# 安全弁［MOD独自］: 暫定停戦（1940-11-20）までにフィンランドの降伏進行度が20%を超えたら、ソ連は45日間の作戦休止に入る
+	on_weekly_FIN = {
+		effect = {
+			if = {
+				limit = {
+					date < 1940.11.20
+					has_war_with = SOV
+					surrender_progress > 0.2
+					NOT = { has_global_flag = JMF_SOV_operational_pause }
+				}
+				SOV = { country_event = { id = jmf_europe.41 hours = 1 } }
+			}
+		}
+	}
+
+	# 英国の取りこぼし防止（バニラのイベント・国家方針・AI外交の経路をまとめて打ち消す）
+	on_weekly_ENG = {
+		effect = {
+			# 英国が対独交戦中なのに後続処理が済んでいなければ行う（取りこぼし防止）
+			JMF_UK_war_entry_followup = yes
+			# ポーランドへの保障を取り消す（英国の対独参戦前のみ）
+			if = {
+				limit = {
+					has_global_flag = JMF_no_uk_guarantee_to_poland
+					has_guaranteed = POL
+					NOT = { has_war_with = GER }
+				}
+				diplomatic_relation = { country = POL relation = guarantee active = no }
+			}
+			# 英国の参戦前にフランスと同じ陣営に入らない
+			if = {
+				limit = {
+					NOT = { has_global_flag = JMF_UK_at_war_with_GER }
+					is_in_faction_with = FRA
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					remove_from_faction = FRA
+				}
+				else_if = {
+					limit = { FRA = { is_faction_leader = yes } }
+					FRA = { remove_from_faction = ENG }
+				}
+			}
+		}
+	}
+}

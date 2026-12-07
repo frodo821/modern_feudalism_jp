@@ -1,0 +1,27 @@
+# JMF: vanilla history/states/527-North Korea.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 527
+	name = "STATE_527"
+	manpower = 4516134
+	state_category = town
+	resources = {
+		steel = 8
+		tungsten = 8
+	}
+	history = {
+		owner = KOR
+		add_core_of = KOR
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			1003 = {
+				naval_base = 2
+			}
+		}
+		victory_points = { 4052 3 }
+		victory_points = { 11835 1 }
+		victory_points = { 1003 1 }
+	}
+	provinces = { 912 1003 3912 4052 4107 6963 7070 7155 7171 9790 9795 9918 9981 10065 11828 11835 11896 11915 12040 }
+	local_supplies = 0.0
+}

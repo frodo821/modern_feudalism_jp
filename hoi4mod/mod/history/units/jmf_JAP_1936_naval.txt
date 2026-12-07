@@ -1,0 +1,429 @@
+﻿# 帝国海軍の1936-01-01 の編制（MtG）。担当A：japan-setup
+# 典拠：wiki/military/fleets-1937.md, wiki/military/naval-buildup-1937.md, wiki/military/navy-strategy.md,
+#       wiki/military/containment-strategy.md, hoi4mod/docs/research/japan-military-economy.md §2
+# 艦数は1937年初めの完成保有艦隊から逆算（1931〜36年の純増は1万トンのみ）。
+# 主力艦9・空母6・重巡9・軽巡30・駆逐艦120（艦隊用48・護衛用72）・小型護衛艦30（約60隻の半分。残りは輸送船団の護衛として抽象化）・潜水艦42
+# 艦名・艦型名・部隊の配置は架空［MOD独自］（docs/names.md, docs/decisions.md）。江戸（東京ではない）
+
+units = {
+	# 横須賀。戦艦・空母の主力（平時は空母2隻ずつの2群：military/fleets-1937.md）
+	fleet = {
+		name = "第一艦隊"
+		naval_base = 9998
+		task_force = {
+			name = "第一戦隊"
+			location = 9998
+			ship = { name = "白山" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "白山型" } } }
+			ship = { name = "立山" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "白山型" } } }
+			ship = { name = "大山" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "大山型" } } }
+			ship = { name = "岩木" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "大山型" } } }
+			ship = { name = "石狩" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "十勝" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+		}
+		task_force = {
+			name = "第一航空戦隊"
+			location = 9998
+			ship = { name = "天鶴" pride_of_the_fleet = yes definition = carrier start_experience_factor = 0.5 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "天鶴型" } } }
+			ship = { name = "蒼鷹" definition = carrier start_experience_factor = 0.5 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "蒼鷹型" } } }
+			ship = { name = "天塩" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "雄物" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "室戸" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "足摺" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "犬吠" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "野島" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "石廊" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "御前" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "大王" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "宗谷" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+		}
+		task_force = {
+			name = "第一水雷戦隊"
+			location = 9998
+			ship = { name = "乗鞍" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "穂高" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "白馬" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "納沙布" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "知床" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "竜飛" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "尻屋" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "第1号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第2号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第3号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第4号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第5号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第6号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+		}
+		task_force = {
+			name = "第一潜水戦隊"
+			location = 9998
+			ship = { name = "第1号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第2号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第3号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第4号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第5号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第6号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第7号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第8号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第9号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+		}
+	}
+
+	# 呉
+	fleet = {
+		name = "第二艦隊"
+		naval_base = 1092
+		task_force = {
+			name = "第二戦隊"
+			location = 1092
+			ship = { name = "蔵王" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "白山型" } } }
+			ship = { name = "阿蘇" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "白山型" } } }
+			ship = { name = "月山" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "大山型" } } }
+			ship = { name = "羊蹄" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "大山型" } } }
+			ship = { name = "米代" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "黒部" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+		}
+		task_force = {
+			name = "第二航空戦隊"
+			location = 1092
+			ship = { name = "雲鶴" definition = carrier start_experience_factor = 0.5 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "天鶴型" } } }
+			ship = { name = "瑞鷹" definition = carrier start_experience_factor = 0.5 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "蒼鷹型" } } }
+			ship = { name = "庄川" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "吉野" definition = light_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "石狩型" } } }
+			ship = { name = "男鹿" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "佐多" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "都井" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "観音" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "洲崎" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "伊良湖" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "恵山" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "白神" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+		}
+		task_force = {
+			name = "第二水雷戦隊"
+			location = 1092
+			ship = { name = "戸隠" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "男体" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "妙義" definition = heavy_cruiser start_experience_factor = 0.4 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "乗鞍型" } } }
+			ship = { name = "入道" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "越前" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "塩屋" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "積丹" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_2 = { amount = 1 owner = JAP version_name = "室戸型" } } }
+			ship = { name = "第7号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第8号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第9号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第10号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第11号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第12号駆逐艦" definition = destroyer start_experience_factor = 0.4 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+		}
+		task_force = {
+			name = "第二潜水戦隊"
+			location = 1092
+			ship = { name = "第10号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第11号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第12号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第13号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第14号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第15号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第16号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第17号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+			ship = { name = "第18号潜水艦" definition = submarine start_experience_factor = 0.3 equipment = { ship_hull_submarine_2 = { amount = 1 owner = JAP version_name = "大型潜水艦" } } }
+		}
+		task_force = {
+			name = "呉練習・整備部隊"
+			location = 1092
+			ship = { name = "比良" definition = battleship start_experience_factor = 0.2 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "比良型" } } }
+			ship = { name = "白鳳" definition = carrier start_experience_factor = 0.2 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "蒼鷹型" } } }
+			ship = { name = "若鷲" definition = carrier start_experience_factor = 0.2 equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "若鷲型" } } }
+		}
+	}
+
+	# 佐世保
+	fleet = {
+		name = "東シナ海・南シナ海護衛部隊"
+		naval_base = 9950
+		task_force = {
+			name = "第三戦隊"
+			location = 9950
+			ship = { name = "八甲田" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "八甲田型" } } }
+			ship = { name = "早池峰" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "八甲田型" } } }
+			ship = { name = "飯豊" definition = heavy_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP version_name = "八甲田型" } } }
+			ship = { name = "遠賀" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "菊池" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "白川" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "緑川" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "第13号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第14号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第15号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第16号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第17号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第18号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+		}
+		task_force = {
+			name = "佐世保護衛隊"
+			location = 9950
+			ship = { name = "嘉瀬" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "番匠" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "第1号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第2号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第3号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第4号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第5号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第6号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第7号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第8号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第9号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第10号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第11号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第12号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第13号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第14号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第15号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第16号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第17号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第18号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第1号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第2号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第3号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第4号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第5号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第6号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第7号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第8号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+		}
+		task_force = {
+			name = "第三潜水戦隊"
+			location = 9950
+			ship = { name = "第21号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第22号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第23号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第24号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第25号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第26号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第27号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第28号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+		}
+	}
+
+	# 舞鶴
+	fleet = {
+		name = "日本海護衛部隊"
+		naval_base = 1136
+		task_force = {
+			name = "舞鶴護衛隊"
+			location = 1136
+			ship = { name = "肝属" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "鳴瀬" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "子吉" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "吉井" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "太田" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "第19号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第20号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第21号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第22号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第23号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第24号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第25号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第26号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第27号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第28号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第29号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第30号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第9号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第10号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第11号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第12号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第13号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第14号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+		}
+		task_force = {
+			name = "第四潜水戦隊"
+			location = 1136
+			ship = { name = "第29号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第30号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第31号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第32号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+		}
+	}
+
+	# 陸奥湾の大湊。津軽海峡と北海道・千島の航路
+	fleet = {
+		name = "北方護衛部隊"
+		naval_base = 9859
+		task_force = {
+			name = "北方護衛隊"
+			location = 9859
+			ship = { name = "馬淵" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "高瀬" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "高梁" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "旭川" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "第31号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第32号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第33号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第34号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第35号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第36号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第37号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第38号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第39号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第40号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第41号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第42号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第15号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第16号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第17号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第18号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第19号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第20号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+		}
+		task_force = {
+			name = "第五潜水戦隊"
+			location = 9859
+			ship = { name = "第33号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第34号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第35号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第36号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第37号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第38号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+		}
+	}
+
+	# 高雄（台湾）。台湾海峡と南シナ海の航路
+	fleet = {
+		name = "台湾海峡護衛部隊"
+		naval_base = 12068
+		task_force = {
+			name = "高雄護衛隊"
+			location = 12068
+			ship = { name = "荒川" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "相模" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "四万十" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "物部" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "第43号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第44号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第45号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第46号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第47号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第48号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第49号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第50号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第51号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第52号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第53号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第54号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第21号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第22号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第23号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第24号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第25号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+		}
+		task_force = {
+			name = "第六潜水戦隊"
+			location = 12068
+			ship = { name = "第39号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第40号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第41号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+		}
+	}
+
+	# 横須賀。北太平洋・中部太平洋の航路と小笠原
+	fleet = {
+		name = "太平洋護衛部隊"
+		naval_base = 9998
+		task_force = {
+			name = "横須賀護衛隊"
+			location = 9998
+			ship = { name = "久慈" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "遠賀型" } } }
+			ship = { name = "渡良瀬" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "狩野" definition = light_cruiser start_experience_factor = 0.3 equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP version_name = "吉井型" } } }
+			ship = { name = "第19号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第20号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第21号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第22号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第23号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第24号駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "甲型駆逐艦" } } }
+			ship = { name = "第55号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第56号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第57号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第58号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第59号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第60号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第61号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第62号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第63号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第64号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第65号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第66号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第67号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第68号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第69号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第70号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第71号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第72号護衛駆逐艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "乙型護衛駆逐艦" } } }
+			ship = { name = "第26号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第27号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第28号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第29号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+			ship = { name = "第30号海防艦" definition = destroyer start_experience_factor = 0.3 equipment = { ship_hull_light_1 = { amount = 1 owner = JAP version_name = "丙型海防艦" } } }
+		}
+		task_force = {
+			name = "第七潜水戦隊"
+			location = 9998
+			ship = { name = "第42号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第43号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+			ship = { name = "第44号潜水艦" definition = submarine start_experience_factor = 0.2 equipment = { ship_hull_submarine_1 = { amount = 1 owner = JAP version_name = "中型潜水艦" } } }
+		}
+	}
+
+}
+
+#########################
+## 建造中の艦艇（1936年初め）
+## 年約5万トンの同等更新（military/naval-buildup-1937.md）。造船所18のうち18を割り当て
+#########################
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = ship_hull_cruiser_2 creator = "JAP" version_name = "石狩型" }
+		name = "雲出"
+		requested_factories = 5
+		progress = 0.45
+		amount = 1
+		industrial_manufacturer = mio:JAP_yokosuka_naval_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = ship_hull_light_2 creator = "JAP" version_name = "室戸型" }
+		name = "立石"
+		requested_factories = 2
+		progress = 0.6
+		amount = 1
+		industrial_manufacturer = mio:JAP_maizuru_naval_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = ship_hull_light_2 creator = "JAP" version_name = "室戸型" }
+		name = "波切"
+		requested_factories = 2
+		progress = 0.3
+		amount = 1
+		industrial_manufacturer = mio:JAP_maizuru_naval_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = ship_hull_light_1 creator = "JAP" version_name = "乙型護衛駆逐艦" }
+		requested_factories = 3
+		progress = 0.5
+		amount = 1
+		industrial_manufacturer = mio:JAP_maizuru_naval_arsenal_organization
+	}
+	add_equipment_production = {
+		equipment = { type = ship_hull_submarine_2 creator = "JAP" version_name = "大型潜水艦" }
+		requested_factories = 3
+		progress = 0.6
+		amount = 1
+		industrial_manufacturer = mio:JAP_mitsubishi_kobe_shipyard_organization
+	}
+	add_equipment_production = {
+		equipment = { type = ship_hull_light_1 creator = "JAP" version_name = "丙型海防艦" }
+		requested_factories = 3
+		progress = 0.4
+		amount = 1
+		industrial_manufacturer = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}

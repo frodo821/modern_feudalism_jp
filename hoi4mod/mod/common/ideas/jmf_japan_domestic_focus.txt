@@ -1,0 +1,454 @@
+# JMF: 日本の国家方針・イベント・ディシジョンで付く国家精神（担当 2a: japan-domestic）
+# 開始時の国家精神は担当 A の common/ideas/jmf_japan.txt。ここでは swap_ideas で差し替える後継を含む
+# 値はすべて［MOD独自］。典拠は各精神の直前のコメント（wiki/ からの相対パス）
+
+ideas = {
+	country = {
+
+		#################################################################
+		# 政治・議会（主線）
+		#################################################################
+
+		# 1936年 進歩・改進・協同三党協定（協定名は仮称）。少数与党内閣を協同党の閣外協力が支える
+		# 典拠：politics/cabinet-1936.md
+		JMF_JAP_three_party_agreement = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_conference
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.03
+				production_speed_infrastructure_factor = 0.05
+			}
+		}
+
+		# 1940年7月の連立の継続（与党123、支持171）
+		# 典拠：editorial/simulation-checkpoints/1940-12-31-backfill-cabinet（wiki 本文に未反映の判定）
+		JMF_JAP_coalition_1940 = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_conference
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.03
+				production_speed_infrastructure_factor = 0.05
+			}
+		}
+
+		# 帝国秩序維持例：議会が制定した思想取締法。共産主義・ファシズムの両方を対象とし、家門司法権の外
+		# 典拠：politics/politics-1930s-currents.md, institutions/imperial-constitution.md（原則#10）
+		JMF_JAP_imperial_order_ordinance_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				communism_drift = -0.02
+				fascism_drift = -0.02
+				drift_defence_factor = 0.10
+				stability_factor = 0.02
+			}
+		}
+
+		# 再軍備の両院合意（1936年）
+		# 典拠：politics/politics-1930s-currents.md, politics/cabinet-1936.md
+		JMF_JAP_rearmament_consensus = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				production_speed_dockyard_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
+
+		# 定足数改憲後の首班指名（担当 A の JMF_JAP_genroin_nomination と差し替える）
+		# 通常議決は総議員の1/3、首班指名・不信任・組閣拒否は1/2の出席（割合は暫定）
+		# 典拠：politics/politics-1930s-currents.md, institutions/cabinet-system.md
+		JMF_JAP_genroin_nomination_quorum = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = AFG_parliament_building
+			modifier = {
+				drift_defence_factor = 0.15
+				political_advisor_cost_factor = 0.10
+				stability_factor = 0.05
+				political_power_factor = 0.03
+			}
+		}
+
+		# 主要工業部門の1日8時間労働制（週40時間・有給休暇は不成立）
+		# 典拠：politics/labor-social-policy.md
+		JMF_JAP_eight_hour_day_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = FIN_finnish_federation_of_trade_unions_light
+			modifier = {
+				stability_factor = 0.03
+				production_factory_efficiency_gain_factor = 0.03
+				production_factory_max_efficiency_factor = -0.02
+			}
+		}
+
+		# 日本労農党の禁止（wiki 未決。1938年以降の問題）
+		# 典拠：politics/politics-1930s-currents.md
+		JMF_JAP_rodo_party_banned = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_communism_banned
+			modifier = {
+				communism_drift = -0.03
+				stability_factor = -0.03
+				democratic_drift = -0.01
+			}
+		}
+
+		# 戦時の議会（両院の議決による戦時公債と戦費）
+		# 典拠：institutions/imperial-constitution.md（原則#3）, history/1938-1940-european-war.md
+		JMF_JAP_wartime_parliament_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = tot_economic_mobilisation
+			modifier = {
+				war_support_factor = 0.10
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		#################################################################
+		# 領主権
+		#################################################################
+
+		# 弾正台の監察強化（監察・弾劾のみを行い、裁判も処罰もしない機関）
+		# 典拠：institutions/danjodai.md, institutions/tripartite-judiciary.md
+		JMF_JAP_danjodai_oversight = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_secret_police
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = 0.03
+			}
+		}
+
+		# 領主権奉還の奨励（奉還地は再授封されず帝国直轄地として郡役所が治める）
+		# 典拠：institutions/lordship-surrender.md
+		JMF_JAP_surrender_encouraged = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_central_management
+			modifier = {
+				political_power_factor = 0.05
+				conscription_factor = 0.03
+				stability_factor = -0.02
+			}
+		}
+
+		# 領国自治の尊重（公私財政分離と家門自治の維持。1936年の三党協定の政策）
+		# 典拠：politics/cabinet-1936.md, economy/fief-finance-1937.md
+		JMF_JAP_fief_autonomy_respected = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+			modifier = {
+				stability_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		# 寄親圏の戦時協力（中小領主が出資・人材を出し、寄親の大領主が技術と販路を出す同盟を動員に使う）
+		# 典拠：concepts/yorioya-yoriko.md, economy/lord-financial-spheres.md
+		JMF_JAP_yorioya_war_cooperation_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+
+		# ディシジョン「領主金融圏の信用供与」の時限の精神
+		# 典拠：economy/lord-financial-spheres.md
+		JMF_JAP_lord_finance_credit = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_economic_increase
+			modifier = {
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		# ディシジョン「興業会への説明」の時限の精神
+		# 典拠：politics/genroin-clubs.md
+		JMF_JAP_kogyokai_support = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+
+		#################################################################
+		# 経済・産業
+		#################################################################
+
+		# 艦艇建造公債（1937年に条件付きで承認。新造・改装・基地は可、給与・燃料・訓練は不可）
+		# 典拠：economy/fiscal-principles-1925.md, economy/public-finance-1937.md
+		JMF_JAP_warship_construction_bonds_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_navy_bonus
+			modifier = {
+				production_speed_dockyard_factor = 0.10
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		# 官民共同備蓄の拡充（担当 A の JMF_JAP_strategic_stockpile と差し替える）
+		# 典拠：economy/strategic-stockpile.md
+		JMF_JAP_strategic_stockpile_expanded = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fuel_reserves
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.25
+				max_fuel_factor = 0.50
+			}
+		}
+
+		# 英国経済圏の資源（オタワ会議の長期購入契約と日英同盟。採掘は海外、精製・製錬は国内）
+		# 典拠：economy/resource-strategy.md
+		JMF_JAP_british_sphere_resources_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_exploit_mines
+			modifier = {
+				trade_opinion_factor = 0.20
+				production_lack_of_resource_penalty_factor = -0.10
+			}
+		}
+
+		# 円の国際化（1ドル＝2.50円・1ポンド＝12.25円の管理相場、東アジアの決済通貨）
+		# 典拠：economy/yen-claims.md, economy/gold-standard.md
+		JMF_JAP_yen_settlement_currency = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_economic_increase
+			modifier = {
+				trade_opinion_factor = 0.15
+				consumer_goods_factor = -0.02
+				political_power_factor = 0.03
+			}
+		}
+
+		# 1938年の緊急整備と追加予算（民間造船・一部の公共事業が遅れる）
+		# 典拠：history/1938-1940-european-war.md
+		JMF_JAP_emergency_rearmament = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_naval_manufacturer_1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				production_speed_dockyard_factor = 0.10
+				production_speed_arms_factory_factor = 0.05
+				production_speed_infrastructure_factor = -0.10
+			}
+		}
+
+		# 財政原則の停止と戦時経済（wiki に記述なし。仮定［MOD独自］。担当 A の JMF_JAP_fiscal_principles_1925 と差し替える）
+		JMF_JAP_fiscal_principles_suspended = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = war_economy
+			modifier = {
+				war_support_factor = 0.05
+				stability_factor = -0.03
+				consumer_goods_factor = -0.03
+				production_speed_arms_factory_factor = 0.10
+			}
+		}
+
+		#################################################################
+		# 仮定ルート：元老院の寡頭政（中道）
+		#################################################################
+
+		# 元老院の優越（担当 A の JMF_JAP_genroin_nomination と差し替える）
+		JMF_JAP_genroin_supremacy = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = AFG_parliament_building
+			modifier = {
+				drift_defence_factor = 0.30
+				political_power_factor = 0.10
+				democratic_drift = -0.02
+				stability_factor = 0.03
+			}
+		}
+
+		# 家門自治の拡大
+		JMF_JAP_expanded_family_autonomy = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = ETH_taxed_nobility
+			modifier = {
+				stability_factor = 0.05
+				communism_drift = 0.02
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		# 領主連合国家（担当 A の JMF_JAP_modern_feudalism と差し替える）
+		JMF_JAP_federation_of_lords_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+			modifier = {
+				stability_factor = 0.15
+				political_power_factor = 0.05
+				mobilization_laws_cost_factor = 0.15
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+
+		#################################################################
+		# 仮定ルート：全面奉還と国家改造（ファシズム）
+		#################################################################
+
+		# 青年団体の動員
+		JMF_JAP_youth_leagues_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fascism_rising
+			modifier = {
+				fascism_drift = 0.03
+				war_support_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		# 府県制（全面奉還の後。担当 A の JMF_JAP_modern_feudalism と差し替える）
+		JMF_JAP_prefectural_state = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_central_management
+			modifier = {
+				political_power_factor = 0.10
+				conscription_factor = 0.10
+				stability_factor = -0.10
+				mobilization_laws_cost_factor = -0.15
+			}
+		}
+
+		# 革新官僚の統制経済
+		JMF_JAP_controlled_economy_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = war_economy
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				consumer_goods_factor = -0.05
+				economy_cost_factor = -0.25
+			}
+		}
+
+		# 国防国家
+		JMF_JAP_national_defence_state_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = tot_economic_mobilisation
+			modifier = {
+				war_support_factor = 0.15
+				army_org_factor = 0.05
+				justify_war_goal_time = -0.25
+			}
+		}
+
+		#################################################################
+		# 仮定ルート：労農政権（共産主義）
+		#################################################################
+
+		# 人民戦線
+		JMF_JAP_popular_front_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				communism_drift = 0.03
+				stability_factor = -0.03
+			}
+		}
+
+		# 領主制の廃止（担当 A の JMF_JAP_modern_feudalism と差し替える）
+		JMF_JAP_lordship_abolished = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_agrarian_reform
+			modifier = {
+				political_power_factor = 0.05
+				conscription_factor = 0.05
+				stability_factor = -0.08
+				mobilization_laws_cost_factor = -0.10
+			}
+		}
+
+		# 生産の社会化
+		JMF_JAP_socialized_production = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_factor = -0.03
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		# 労農評議会国家
+		JMF_JAP_workers_peasants_councils_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.05
+				drift_defence_factor = 0.20
+			}
+		}
+	}
+}

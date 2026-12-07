@@ -1,0 +1,49 @@
+﻿# JMF: バニラを置き換え。広西（新桂系。中華民国の準加盟勢力で、独自の軍と財政を保つ）。典拠：wiki/diplomacy/republic-of-china-canton.md, chinese-warlords.md。中華民国の自治領（autonomy_dominion）として ROC の history で設定
+capital = 594
+
+set_variable = { CHI_warlord_army_political_power_gain = 0 }
+set_variable = { CHI_warlord_army_army_core_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_core_defence_factor = 0 }
+set_variable = { CHI_warlord_army_production_speed_buildings_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_attack_factor = 0 }
+set_variable = { CHI_warlord_army_army_infantry_defence_factor = 0 }
+set_variable = { CHI_warlord_army_special_forces_cap = 0 }
+set_variable = { CHI_warlord_army_special_forces_out_of_supply_factor = 0 }
+set_variable = { warlord_faction_influence_war_score_factor = 0 }
+set_variable = { warlord_faction_influence_contribution_factor = 0 }
+
+set_oob = "jmf_GXC_1936"
+
+set_stability = 0.45
+set_war_support = 0.3
+
+set_technology = {
+	infantry_weapons = 1
+	gw_artillery = 1
+}
+set_grand_doctrine = mass_assault
+set_convoys = 5
+
+add_ideas = {
+	PRC_government_corruption
+	CHI_ineffective_bureaucracy_warlord
+	CHI_warlord_state_idea
+}
+
+599 = { add_dynamic_modifier = { modifier = dense_rural_infrastructure } }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 75
+	fascism = 10
+	democratic = 10
+	communism = 5
+}
+
+recruit_character = GXC_li_zongren
+recruit_character = GXC_bai_chongxi

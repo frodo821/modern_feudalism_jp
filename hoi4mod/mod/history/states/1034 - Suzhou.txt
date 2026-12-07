@@ -1,0 +1,21 @@
+# JMF: vanilla history/states/1034 - Suzhou.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 1034
+	name = "STATE_1034"
+	manpower = 2472157
+	state_category = town
+	resources = { }
+	history = {
+		owner = CHI
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 10076 3 }
+		victory_points = { 4091 1 }
+	}
+	provinces = { 996 1089 4091 7120 10076 11928 11982 13142 }
+	local_supplies = 0.0
+}

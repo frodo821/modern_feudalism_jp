@@ -1,0 +1,134 @@
+﻿# JMF: 日本の海軍・建艦のイベント（担当 2b-external、名前空間 jmf_japan_navy）
+# 典拠: wiki/military/containment-strategy.md, wiki/military/rearmament-progress-1937-1940.md,
+#       wiki/military/naval-buildup-1937.md, wiki/diplomacy/anglo-japanese-alliance-1937.md
+# 予約は common/on_actions/jmf_on_actions_japan_external.txt
+
+add_namespace = jmf_japan_navy
+
+# 1938 アンシュルス後の緊急整備（on_annex でドイツがオーストリアを併合した20日後。予備として 1938-05-01 にも予約）
+country_event = {
+	id = jmf_japan_navy.1
+	title = jmf_japan_navy.1.t
+	desc = jmf_japan_navy.1.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		NOT = { has_country_flag = JMF_JAP_emergency_programme_approved }
+	}
+
+	option = {
+		name = jmf_japan_navy.1.a
+		ai_chance = { factor = 100 }
+		set_country_flag = JMF_JAP_emergency_programme_approved
+		add_ideas = JMF_JAP_emergency_programme_idea
+		add_political_power = -25
+	}
+	option = {
+		name = jmf_japan_navy.1.b
+		ai_chance = { factor = 0 }
+		add_political_power = 25
+	}
+}
+
+# 1940-03-31 千島・小笠原の重点基地の完成
+country_event = {
+	id = jmf_japan_navy.2
+	title = jmf_japan_navy.2.t
+	desc = jmf_japan_navy.2.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		OR = {
+			555 = { is_owned_and_controlled_by = JAP }
+			645 = { is_owned_and_controlled_by = JAP }
+		}
+	}
+
+	option = {
+		name = jmf_japan_navy.2.a
+		set_country_flag = JMF_JAP_kuril_bonin_bases_complete
+		555 = {
+			if = {
+				limit = {
+					is_owned_and_controlled_by = JAP
+					naval_base < 5
+				}
+				add_building_construction = { type = naval_base level = 2 province = 1399 instant_build = yes }
+			}
+			if = {
+				limit = {
+					is_owned_and_controlled_by = JAP
+					air_base < 2
+				}
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+		}
+		645 = {
+			if = {
+				limit = {
+					is_owned_and_controlled_by = JAP
+					naval_base < 3
+				}
+				add_building_construction = { type = naval_base level = 2 province = 13025 instant_build = yes }
+			}
+			if = {
+				limit = {
+					is_owned_and_controlled_by = JAP
+					air_base < 3
+				}
+				add_building_construction = { type = air_base level = 2 instant_build = yes }
+			}
+		}
+		navy_experience = 15
+	}
+}
+
+# 1940-10-31 東洋任務の引継ぎの進捗（対独宣戦の35日後）
+country_event = {
+	id = jmf_japan_navy.3
+	title = jmf_japan_navy.3.t
+	desc = jmf_japan_navy.3.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_war_with = GER
+	}
+
+	option = {
+		name = jmf_japan_navy.3.a
+		navy_experience = 15
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = JAP modifier = JMF_AJ_naval_consultation } }
+		}
+	}
+}
+
+# 1937-03 米国の1937年海軍拡張法（C のフラグ JMF_USA_naval_expansion_act_1937 の3日後）
+country_event = {
+	id = jmf_japan_navy.4
+	title = jmf_japan_navy.4.t
+	desc = jmf_japan_navy.4.d
+	picture = GFX_report_event_usa_heavy_cruiser
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+	}
+
+	option = {
+		name = jmf_japan_navy.4.a
+		navy_experience = 10
+		add_war_support = 0.02
+	}
+}

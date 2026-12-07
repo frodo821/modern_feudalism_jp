@@ -1,0 +1,26 @@
+# JMF: 日英同盟（1937）の陣営（担当 C: europe-usa、英国側）
+# 典拠: wiki/diplomacy/anglo-japanese-alliance-1937.md
+# バニラの faction_template_JAP_the_old_alliance（japanese_factions.txt）を下敷きにした。
+# 違い: 名前・指導国交代規則を置かない（英国が指導国のまま）・加盟は条約当事国（JMF_AJ_treaty_party フラグ）に限る。
+# visible を空にして、スクリプト（JMF_form_anglo_japanese_alliance）からのみ作れるようにしている。
+
+faction_template_jmf_anglo_japanese_alliance = {
+	name = JMF_anglo_japanese_alliance
+	manifest = faction_manifest_defense_of_democracy
+
+	goals = {
+		# Medium Term
+		faction_goal_the_arteries_of_trade
+
+		# Long Term
+		faction_goal_rule_the_waves
+	}
+
+	default_rules = {
+		joining_rule_jmf_treaty_parties_only
+		faction_peace_rule_liberation_focus
+		government_in_exile_allowed
+	}
+
+	icon = GFX_faction_logo_generic_democratic
+}

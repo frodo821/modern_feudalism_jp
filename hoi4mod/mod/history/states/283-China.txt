@@ -1,0 +1,26 @@
+# JMF: vanilla history/states/283-China.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 283
+	name = "STATE_283"
+	resources = {
+		tungsten = 1.000
+	}
+	history = {
+		owner = XSM
+		add_core_of = XSM
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+		victory_points = { 7911 1 }
+		victory_points = { 2022 3 }
+	}
+	provinces = { 531 556 1647 1933 2022 4313 7397 7911 12797 12882 }
+	manpower = 2705400
+	buildings_max_level_factor = 1.000
+	state_category = rural
+	local_supplies = 0.0
+}

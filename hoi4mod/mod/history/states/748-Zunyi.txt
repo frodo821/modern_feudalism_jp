@@ -1,0 +1,21 @@
+# JMF: vanilla history/states/748-Zunyi.txt を複製。所有者と中核州を東アジア再編（第1波 B）に合わせて変更し、1936-01-01 より後の日付ブロックと NCNS の所有権分岐を削除
+state = {
+	id = 748
+	name = "STATE_748"
+	provinces = { 1010 4325 9939 10763 }
+	history = {
+		owner = GZH
+		add_core_of = GZH
+		add_core_of = CHI
+		add_core_of = ROC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 1010 3 }
+	}
+	manpower = 1500000
+	state_category = pastoral
+	buildings_max_level_factor = 1.000
+	local_supplies = 0.0
+}
