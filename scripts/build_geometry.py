@@ -12,6 +12,8 @@
   - provinces.geojson   国（陸奥・出羽は分割前と分割後を別の単位として持つ）
   - territories.geojson 国郡制の外の区域（蝦夷地〔1869年まで〕・琉球・奄美・小笠原）
   - zones.geojson       国に属さない区域・村より小さい区域（京）
+  - reclamation.geojson 江戸末期の海岸線より外の陸地の塊と、その扱い（記録。ビューアは読まない）
+  - lakes.geojson       湖沼（郡から除いた湖面。ビューアは水面として描く）
 
 方法:
   - 郡の所属は、近世村の国名・郡名（史実の所属）による。データの郡IDは位置による区分で、
@@ -20,6 +22,11 @@
   - 近世村に割り当てられていない農業集落は、北海道→蝦夷地、沖縄→琉球、鹿児島→奄美、
     東京の小笠原村→小笠原、伊豆諸島→伊豆国の附島とし、残り（埋立地・湖面など）は
     接する郡のうち境界を最も長く共有する郡に入れる。
+  - 江戸末期の海岸線より外の陸地（埋立地・干拓地）は郡から除き、史実の主な干拓・築港の場所だけをその年から
+    郡の新しい版として加える（scripts/reclamation.py。記録は reclamation.geojson）。
+  - 湖沼は郡から除く：江戸末期の湖沼（CODH。八郎潟・巨椋池・印旛沼などの干拓前の湖面を含む）と、農業集落の
+    非認定地域（999）のうち湖沼の名前のもの（琵琶湖・霞ヶ浦など）。もともと集落の形状のない湖（猪苗代湖など）は穴のまま。
+    1868〜1940年に干拓の記録がある湖沼は7つ・約17km²（中田沼1912年・広淵沼1928年など）と小さいため、すべて湖のまま扱う（巨椋池は1941年）。
   - 形状は TopoJSON の位相を保ったまま簡略化し、国は簡略化した郡を融合して作る。
     隣り合う郡・国の境界は同じ線を共有する。
 
@@ -29,11 +36,15 @@ import glob
 import json
 import os
 import pathlib
+import sys
 
 import geopandas as gpd
 import pandas as pd
 import shapely
 import topojson as tp
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import reclamation as REC  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "geography" / "raw"
@@ -178,11 +189,20 @@ def kyoto_city_1920():
     return shapely.union_all(g[g["N03_003"] == "京都市"].geometry.values)
 
 
+def poly_only(g):
+    """面の部分だけを残す（make_valid・set_precision で線や点がまじることがある）。"""
+    ps = [q for x in shapely.get_parts(g) if x.geom_type in ("Polygon", "MultiPolygon") for q in shapely.get_parts(x) if not q.is_empty]
+    out = shapely.make_valid(shapely.union_all(ps))
+    if out.geom_type == "GeometryCollection":  # 和をとって再び線がまじったとき
+        return poly_only(out)
+    return out
+
+
 def read_shuraku() -> gpd.GeoDataFrame:
     parts = []
     for z in sorted(glob.glob(str(RAW / "maff_shuraku_2015" / "*.zip"))):
         n = os.path.basename(z)[:-4]
-        parts.append(gpd.read_file(f"zip://{z}!{n}/rcom.shp", columns=["KEY", "PREF", "KCITY_NAME"]))
+        parts.append(gpd.read_file(f"zip://{z}!{n}/rcom.shp", columns=["KEY", "PREF", "KCITY_NAME", "RCOM_NAME"]))
     g = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=parts[0].crs).to_crs(4326)
     g["geometry"] = shapely.make_valid(g.geometry.values)
     return g
@@ -236,6 +256,11 @@ def main():
     g.loc[un & (g.PREF == "13") & (g.KCITY_NAME == "小笠原村"), "unit"] = "terr_ogasawara"
     g.loc[un & (g.PREF == "13") & g["unit"].isna() & (c.y < 34.9), "unit"] = IZU_ISLANDS[0]
 
+    # 湖面：近世村に割り当てられていない非認定地域（999）のうち湖沼の名前のもの。郡に入れず、湖として残す
+    is_lake = g["unit"].isna() & g["KEY"].astype(str).str.endswith("999") & g["RCOM_NAME"].fillna("").str.contains(REC.LAKE_NAME)
+    lake999 = g[is_lake][["RCOM_NAME", "geometry"]]
+    g = g[~is_lake].copy()
+
     # 残りは接する郡へ（境界を最も長く共有する郡、なければ最も近い郡）
     for _ in range(10):
         rest = g[g["unit"].isna()]
@@ -267,12 +292,45 @@ def main():
     units = g.dissolve(by="unit")[["geometry"]].reset_index()
     units["geometry"] = shapely.make_valid(units.geometry.values)
 
+    # 湖沼（江戸末期の湖沼 CODH と、農業集落の非認定地域の湖面）を除く
+    elakes = REC.edo_lakes()
+    lake_u = shapely.union_all([g for _, g in elakes] + list(lake999.geometry.values))
+    units["geometry"] = [shapely.make_valid(g.difference(lake_u)) for g in units.geometry]
+    units = units[~units.geometry.is_empty].reset_index(drop=True)
+
+    # 江戸末期の海岸線より外の陸地を除き、年の分かる塊は別の単位として簡略化に加える
+    recl = REC.find(units, skip={KYO["id"]})
+    cut = {}
+    for o in recl:
+        cut.setdefault(o[0], []).append(o[5])
+    units["geometry"] = [shapely.make_valid(g.difference(shapely.union_all(cut[u]))) if u in cut else g
+                         for u, g in zip(units["unit"], units.geometry)]
+    dated = [(f"recl_{i:03d}", o) for i, o in enumerate(o for o in recl if o[1] == "dated" and o[0].startswith("dist_"))]
+    if dated:
+        units = pd.concat([units, gpd.GeoDataFrame({"unit": [k for k, _ in dated]}, geometry=[o[5] for _, o in dated], crs=4326)],
+                          ignore_index=True)
+
     # 位相を保った簡略化
     topo = tp.Topology(units, prequantize=False, toposimplify=SIMPLIFY, topology=True)
     simp = topo.to_gdf()
     simp["geometry"] = shapely.set_precision(shapely.make_valid(simp.geometry.values), 10 ** -PREC)
     simp = simp.set_crs(4326, allow_override=True)
-    geom = dict(zip(simp["unit"], simp.geometry))
+    geom = {u: poly_only(g) for u, g in zip(simp["unit"], simp.geometry)}
+    # 郡の版：埋立地・干拓地を年ごとに加える。{郡: [(年, 名前, 形状)]}
+    adds = {}
+    for k, o in dated:
+        adds.setdefault(o[0], []).append((str(o[2]), o[3], geom.pop(k)))
+
+    def versions(uid, first):
+        """[(from, to, 形状, 注記)]。最初の版は江戸末期の海岸線まで。"""
+        gm, note = geom[uid], ""
+        out = [(first, None, gm, "")]
+        for y in sorted({a[0] for a in adds.get(uid, [])}):
+            gm = poly_only(shapely.set_precision(shapely.union_all([gm] + [a[2] for a in adds[uid] if a[0] == y]), 10 ** -PREC))
+            note += f"{y}年から{'・'.join(a[1] for a in adds[uid] if a[0] == y)}の埋立地・干拓地を加える。"
+            out[-1] = out[-1][:1] + (y,) + out[-1][2:]
+            out.append((y, None, gm, note))
+        return out
     ov = overseas_geoms()
     geom.update(ov)
     for uid, name, _, _ in KURIL_NORTH:
@@ -289,7 +347,8 @@ def main():
             continue
         if uid.startswith("dist_hk_"):
             pname, dist_name = hk_names[uid]
-            members.setdefault(HK_PROV_ID[pname], []).append(gm)
+            assert uid not in adds, uid
+            members.setdefault(HK_PROV_ID[pname], []).append([(None, None, gm, "")])
             dist_feats.append({
                 "type": "Feature", "id": uid,
                 "properties": {
@@ -310,38 +369,41 @@ def main():
         else:
             prov_name, dist_name = names[uid]
         hist = OU_HIST.get(prov_name)
+        vl = versions(uid, "1868")
         if hist:
             # 陸奥・出羽：1868年は分割前の国、分割後は ou_province_split の国
-            members.setdefault("prov_mutsu_undivided" if hist == "陸奥" else "prov_dewa", []).append(gm)
+            members.setdefault("prov_mutsu_undivided" if hist == "陸奥" else "prov_dewa", []).append(vl)
             after = [h for h in ou_split.get(dist_name, []) if h["to"] is None]
             assert after, f"陸奥・出羽の郡の割当てがない: {dist_name}"
-            members.setdefault(after[0]["province"], []).append(gm)
+            members.setdefault(after[0]["province"], []).append(vl)
         else:
-            members.setdefault(PROV_ID[prov_name], []).append(gm)
-        dist_feats.append({
+            members.setdefault(PROV_ID[prov_name], []).append(vl)
+        for ver, (vf, vt, vg, vnote) in enumerate(vl, 1):
+          dist_feats.append({
             "type": "Feature", "id": uid,
             "properties": {
-                "id": uid, "version": 1, "name": dist_name, "province_1868": "陸奥" if hist == "陸奥" else ("出羽" if hist == "出羽" else prov_name),
-                "from": "1868", "to": None,
+                "id": uid, "version": ver, "name": dist_name, "province_1868": "陸奥" if hist == "陸奥" else ("出羽" if hist == "出羽" else prov_name),
+                "from": vf, "to": vt,
                 "status": "confirmed" if uid != IZU_ISLANDS[0] else "provisional",
                 "method": "historical",
                 "geometry_method": "estimated",
-                "sources": ["ext:kyudaka_v2", "ext:maff_shuraku_2015"],
-                "note": "近世村の領域（農業集落境界の結合）を郡ごとに融合した近似。" + ("伊豆諸島は郡に属さない附島として仮に伊豆国の単位とした。" if uid == IZU_ISLANDS[0] else ""),
+                "sources": ["ext:kyudaka_v2", "ext:maff_shuraku_2015"] + (["ext:codh_edo_coast"] if uid in cut else []),
+                "note": "近世村の領域（農業集落境界の結合）を郡ごとに融合した近似。" + ("伊豆諸島は郡に属さない附島として仮に伊豆国の単位とした。" if uid == IZU_ISLANDS[0] else "")
+                        + ("海岸線は江戸末期のもの（それより外の埋立地・干拓地を除く）。" if uid in cut else "") + vnote,
             },
-            "geometry": shapely.geometry.mapping(gm),
-        })
+            "geometry": shapely.geometry.mapping(vg),
+          })
 
     # 国（簡略化済みの郡を融合する）
     split_from = "1878"
     prov_feats = []
     rev = {v: k for k, v in PROV_ID.items()} | {v: k for k, v in HK_PROV_ID.items()}
     north = [geom[k] for k, *_ in KURIL_NORTH]
-    for pid, gms in sorted(members.items()):
+    for pid, vls in sorted(members.items()):
         if pid == "prov_chishima":  # 千島国は1875年に北部を加えて版を改める
-            gms = [g for g in gms if not any(g.equals(n) for n in north)]
-            south = shapely.set_precision(shapely.union_all(gms), 10 ** -PREC)
-            whole = shapely.set_precision(shapely.union_all(gms + north), 10 ** -PREC)
+            gms = [vl[0][2] for vl in vls if not any(vl[0][2].equals(n) for n in north)]
+            south = poly_only(shapely.set_precision(shapely.union_all(gms), 10 ** -PREC))
+            whole = poly_only(shapely.set_precision(shapely.union_all(gms + north), 10 ** -PREC))
             base = {"id": pid, "name": "千島", "status": "confirmed", "method": "historical", "geometry_method": "estimated",
                     "sources": ["ext:mlit_n03_1920", "ext:natural_earth_10m", "wiki:regions/hokkaido.md", "wiki:regions/karafuto.md"]}
             prov_feats.append({"type": "Feature", "id": pid, "properties": dict(base, version=1, **{"from": HK_FROM, "to": KURIL_FROM},
@@ -350,7 +412,6 @@ def main():
             prov_feats.append({"type": "Feature", "id": pid, "properties": dict(base, version=2, **{"from": KURIL_FROM, "to": None},
                                note="1875年の樺太・千島交換で得撫・新知・占守を加えた千島国。"), "geometry": shapely.geometry.mapping(whole)})
             continue
-        gm = shapely.set_precision(shapely.union_all(gms), 10 ** -PREC)
         props = {"id": pid, "version": 1, "status": "confirmed", "method": "historical",
                  "geometry_method": "estimated", "sources": ["ext:kyudaka_v2", "ext:maff_shuraku_2015", "wiki:institutions/kokugun-system.md"]}
         if pid in ("prov_mutsu_undivided", "prov_dewa"):
@@ -367,10 +428,20 @@ def main():
                          note="1869年の北海道11国の一つ。" + ("得撫・新知・占守郡（1876年〜）は形状がないため含まない。" if pid == "prov_chishima" else ""))
         else:
             props.update(name=rev[pid], **{"from": "1868", "to": None})
-        prov_feats.append({"type": "Feature", "id": pid, "properties": props, "geometry": shapely.geometry.mapping(gm)})
+        # 郡の版（埋立地・干拓地の追加）に合わせて国の版を分ける
+        pf, pt = props["from"], props["to"]
+        cuts = sorted({v[0] for vl in vls for v in vl[1:] if v[0] > pf and (pt is None or v[0] < pt)})
+        bounds = [pf] + cuts + [pt]
+        for ver, (a, b) in enumerate(zip(bounds[:-1], bounds[1:]), 1):
+            live = [next(v[2] for v in reversed(vl) if v[0] is None or v[0] <= a) for vl in vls]
+            gm = poly_only(shapely.set_precision(shapely.union_all(live), 10 ** -PREC))
+            pr = dict(props, version=ver, **{"from": a, "to": b})
+            if ver > 1:
+                pr["note"] = (props.get("note") or "") + f"{a}年から郡に埋立地・干拓地を加えた形状。"
+            prov_feats.append({"type": "Feature", "id": pid, "properties": pr, "geometry": shapely.geometry.mapping(gm)})
 
     terr_feats = []
-    geom["terr_ezochi"] = shapely.set_precision(shapely.union_all([gm for u, gm in geom.items() if u.startswith("dist_hk_")]), 10 ** -PREC)
+    geom["terr_ezochi"] = poly_only(shapely.set_precision(shapely.union_all([gm for u, gm in geom.items() if u.startswith("dist_hk_")]), 10 ** -PREC))
     for tid, name in TERRITORIES.items():
         if tid == "terr_ezochi":
             terr_feats.append({"type": "Feature", "id": tid, "properties": {
@@ -399,6 +470,23 @@ def main():
         "note": "国郡制のどの国にも属さない帝国直轄区域（京職）。区域は旧洛中と愛宕・葛野・紀伊郡の一部で、1918年の編入後の京都市域（1920年）とした（作者確定）。農業集落の代表点で判定した近似。1868年の設置年は検討案。",
     }, "geometry": shapely.geometry.mapping(geom[KYO["id"]])}]
 
+    recl_feats = [{"type": "Feature", "id": f"recl_{i:04d}", "properties": {
+        "id": f"recl_{i:04d}", "district": uid, "kind": kind, "from": str(y) if y else None, "name": nm, "km2": km2, "note": note},
+        "geometry": shapely.geometry.mapping(shapely.set_precision(g.simplify(SIMPLIFY, preserve_topology=True), 10 ** -PREC))}
+        for i, (uid, kind, y, nm, note, g, km2) in enumerate(sorted(recl, key=lambda o: (o[0], -o[6])), 1)]
+
+    lake_items = [(n, g, "ext:codh_edo_lake") for n, g in elakes] + \
+        [(n.replace("（非認定）", "").replace("(非認定)", ""), g, "ext:maff_shuraku_2015") for n, g in zip(lake999["RCOM_NAME"], lake999.geometry)]
+    lake_feats = []
+    for i, (n, gm, src) in enumerate(lake_items, 1):
+        gm = shapely.set_precision(shapely.make_valid(gm.simplify(SIMPLIFY, preserve_topology=True)), 10 ** -PREC)
+        if gm.is_empty:
+            continue
+        lake_feats.append({"type": "Feature", "id": f"lake_{i:04d}", "properties": {
+            "id": f"lake_{i:04d}", "name": n, "from": "1868", "to": None, "sources": [src],
+            "note": "江戸末期の湖沼（干拓前の湖面）。1940年まで湖として扱う。" if src == "ext:codh_edo_lake" else "農業集落の非認定地域の湖面。"},
+            "geometry": shapely.geometry.mapping(gm)})
+
     def dump(name, feats):
         fc = {"type": "FeatureCollection", "license": "CC BY-SA 4.0",
               "attribution": "「幕末期近世村領域データ」（本田謙一）、農林水産省「農業集落境界データ（2015年）」、国土交通省「国土数値情報（行政区域データ）」、Natural Earth を加工",
@@ -411,6 +499,14 @@ def main():
     dump("provinces.geojson", prov_feats)
     dump("territories.geojson", terr_feats)
     dump("zones.geojson", zone_feats)
+    dump("reclamation.geojson", recl_feats)
+    dump("lakes.geojson", lake_feats)
+    k = {}
+    for o in recl:
+        k.setdefault(o[1], [0, 0.0])
+        k[o[1]][0] += 1
+        k[o[1]][1] += o[6]
+    print("江戸末期の海岸線より外：", {a: (b[0], round(b[1])) for a, b in k.items()})
 
 
 if __name__ == "__main__":

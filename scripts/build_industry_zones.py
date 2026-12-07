@@ -3,6 +3,7 @@
 
 範囲は郡・市を単位とする粗い近似で、炭田の地質上の範囲や工場の立地を表すものではない。始まりの年は wiki の
 年代の記述からの推定（検討案）。持ち主・経営者は wiki に書かれたものだけを置き、未定は空にする。
+海岸線は江戸末期のもの（陸にしない埋立地・干拓地を除く。scripts/reclamation.py）。炭田は海底の採掘があるため除かない。
 出力: geography/geometry/industry_zones.geojson（zone_ind_<id>）
 
 使い方: python scripts/build_industry_zones.py
@@ -13,6 +14,8 @@ import zipfile
 
 import geopandas as gpd
 import shapely
+
+import reclamation as REC
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEO = ROOT / "geography"
@@ -81,6 +84,7 @@ def read(n):
 def main():
     cache = {}
     feats = []
+    gone = REC.removed()
     for zid, name, kind, frm, owner, srcs, members in ZONES:
         parts = []
         for pref, typ, nm in members:
@@ -92,7 +96,10 @@ def main():
                 sel = g[(g["N03_003"] == nm) | (g["N03_004"] == nm)]
             assert not sel.empty, (zid, pref, nm)
             parts += list(sel.geometry.values)
-        gm = shapely.union_all(parts).simplify(0.001, preserve_topology=True)
+        gm = shapely.union_all(parts)
+        if kind != "coalfield":
+            gm = shapely.make_valid(gm).difference(gone)
+        gm = gm.simplify(0.001, preserve_topology=True)
         gm = shapely.set_precision(shapely.make_valid(gm), 1e-5)
         props = {"id": f"zone_ind_{zid}", "version": 1, "name": name, "kind": kind, "from": frm, "to": None,
                  "status": "draft", "method": "estimated", "geometry_method": "estimated",

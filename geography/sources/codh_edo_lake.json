@@ -1,0 +1,18 @@
+{
+  "id": "codh_edo_lake",
+  "name": "江戸末期湖沼データセット",
+  "publisher": "ROIS-DS人文学オープンデータ共同利用センター（CODH）",
+  "url": "https://codh.rois.ac.jp/historical-gis/edo-lake/",
+  "version": "2026年5月時点（1551湖沼）",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "『江戸末期湖沼データセット』（ROIS-DS人文学オープンデータ共同利用センター作成） doi:10.20676/00000467",
+  "content": "江戸末期の湖沼（主に1800年ごろ以後に消滅・一部干拓・大きく変わったもの。明治以後にできた湖沼は含まない）の点と形状。八郎潟・巨椋池・印旛沼などの干拓前の湖面を郡から除くのに使う。",
+  "files": [
+    "https://codh.rois.ac.jp/historical-gis/edo-lake/lake_point.geojson",
+    "https://codh.rois.ac.jp/historical-gis/edo-lake/lake_polygon.geojson"
+  ],
+  "redistribute": true,
+  "status": "import",
+  "checked": "2026-12-07"
+}

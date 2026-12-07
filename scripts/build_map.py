@@ -25,7 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEO = ROOT / "geography"
 OUT = ROOT / "map" / "data"
 WIKI = ROOT / "wiki"
-LAYERS = ("provinces", "districts", "territories", "zones", "foreign", "cities", "industry_zones")
+LAYERS = ("provinces", "districts", "territories", "zones", "foreign", "cities", "industry_zones", "lakes")
 NE_ZIP = GEO / "raw" / "natural_earth_10m" / "ne_10m_admin_0_countries.zip"
 LAND_BBOX = (95.0, -5.0, 175.0, 60.0)  # 背景の陸地（東アジア・西太平洋）
 STATUS = ["confirmed", "provisional", "draft", "undecided", "unknown"]
@@ -53,6 +53,16 @@ def build_geometry():
     ne = gpd.read_file(f"zip://{NE_ZIP}", bbox=LAND_BBOX)
     landg = shapely.simplify(shapely.union_all(ne.geometry.values), 0.02, preserve_topology=True)
     landg = shapely.clip_by_rect(landg, *LAND_BBOX)
+    # 日本（Natural Earth の Japan）の背景は、郡・周辺区域の最初の版の和（江戸末期の海岸線、湖沼を除く）に置き換える。
+    # 現代の海岸線の背景が、除いた埋立地・湖面に残らないようにする（年の分かる埋立地は、その年から郡の版が描く）
+    jp = ne[ne["NAME"] == "Japan"].geometry.union_all().buffer(0.03)
+    own = [shape(f["geometry"]) for name in ("districts", "territories", "zones")
+           for f in load_json(GEO / "geometry" / f"{name}.geojson")["features"]
+           if f["properties"].get("version", 1) == 1 and f["properties"]["id"] not in ("terr_karafuto", "terr_taiwan", "terr_nanyo")]
+    ownu = shapely.simplify(shapely.union_all(own), 0.002, preserve_topology=True)
+    landg = shapely.union_all([shapely.make_valid(landg).difference(jp), shapely.make_valid(ownu)])
+    landg = shapely.MultiPolygon([q for x in shapely.get_parts(landg) if x.geom_type in ("Polygon", "MultiPolygon")
+                                  for q in shapely.get_parts(x) if not q.is_empty])
     gdfs.append(gpd.GeoDataFrame({"id": ["land"]}, geometry=[landg], crs=4326))
     names.append("land")
     topo = tp.Topology(gdfs, object_name=names, topology=True, prequantize=1_000_000, presimplify=False, toposimplify=False)
@@ -127,6 +137,19 @@ def build_wiki_geo():
     return out
 
 
+def split_ferry(geom):
+    """MultiLineString の2点の直線（渡し・連絡船）を切り分ける。(陸の部分の形状, [渡しの形状])"""
+    from shapely.geometry import mapping, shape
+    if geom["type"] != "MultiLineString":
+        return geom, []
+    parts = list(shape(geom).geoms)
+    land = [x for x in parts if len(x.coords) > 2]
+    sea = [mapping(x) for x in parts if len(x.coords) <= 2]
+    if not sea or not land:
+        return geom, []
+    return mapping(shapely.MultiLineString(land) if len(land) > 1 else land[0]), sea
+
+
 def build_railways():
     """鉄道の地物。幹線の複線区間（tracks）は、表示用に class "double" の地物として切り出して足す。"""
     from shapely.geometry import mapping, shape
@@ -135,12 +158,17 @@ def build_railways():
     feats = []
     for f in load_json(GEO / "geometry" / "railways.geojson")["features"]:
         pr = f["properties"]
+        geom, sea = split_ferry(f["geometry"]) if pr.get("class") != "ferry" else (f["geometry"], [])
         feats.append({"type": "Feature", "properties": {k: pr.get(k) for k in keys if k not in ("tracks", "electric_from", "double_from", "company") or pr.get(k)},
-                      "geometry": f["geometry"]})
+                      "geometry": geom})
+        for k, g in enumerate(sea):  # 湖・湾を渡る部分（連絡船）は連絡船として描く
+            feats.append({"type": "Feature", "properties": {
+                "id": f"{pr['id']}_fy{k}", "parent": pr["id"], "name": f"{pr.get('route') or pr['name']}の連絡船", "class": "ferry",
+                "from": pr["from"], "to": pr.get("to"), "owners": pr["owners"], "km": 0, "note": "湖・湾を渡る部分（連絡船）。"}, "geometry": g})
         if pr.get("double_from"):  # 支線・地域線の複線区間
             feats.append({"type": "Feature", "properties": {
                 "id": f"{pr['id']}_dt", "parent": pr["id"], "name": pr["name"], "class": "double", "from": pr["double_from"],
-                "to": None, "owners": pr["owners"], "km": pr["km"]}, "geometry": f["geometry"]})
+                "to": None, "owners": pr["owners"], "km": pr["km"]}, "geometry": geom})
         line = shape(f["geometry"]) if pr.get("tracks") else None
         for k, t in enumerate(pr.get("tracks") or []):
             if not t["double_from"]:
@@ -150,6 +178,23 @@ def build_railways():
                 "id": f"{pr['id']}_dt{k}", "parent": pr["id"], "name": pr["name"], "class": "double", "from": t["double_from"],
                 "to": None, "owners": pr["owners"], "section": f"{t['a']}–{t['b']}", "km": t["km"]},
                 "geometry": mapping(shapely.set_precision(g, 1e-5))})
+    return {"type": "FeatureCollection", "features": feats}
+
+
+def build_roads():
+    """道路の地物。渡し（2点の直線）は class "ferry" の地物として切り出す。"""
+    keys = ("id", "name", "class", "from", "to", "ranks", "km", "status", "note", "improved_from")
+    feats = []
+    for f in load_json(GEO / "geometry" / "roads.geojson")["features"]:
+        pr = f["properties"]
+        geom, sea = split_ferry(f["geometry"])
+        feats.append({"type": "Feature", "properties": {k: pr.get(k) for k in keys},
+                      "geometry": shapely.set_precision(shape(geom), 1e-4).__geo_interface__})
+        for k, g in enumerate(sea):
+            feats.append({"type": "Feature", "properties": {
+                "id": f"{pr['id']}_fy{k}", "parent": pr["id"], "name": f"{pr['name']}の渡し", "class": "ferry", "from": pr["from"],
+                "to": pr.get("to"), "ranks": pr["ranks"], "km": 0, "note": "海・湖を渡る部分（渡し）。"},
+                "geometry": shapely.set_precision(shape(g), 1e-4).__geo_interface__})
     return {"type": "FeatureCollection", "features": feats}
 
 
@@ -165,9 +210,7 @@ def main():
             {"type": "Feature", "properties": {k: f["properties"].get(k) for k in ("id", "name", "kind", "operator", "from", "to", "version", "status", "note")},
              "geometry": f["geometry"]} for f in load_json(GEO / "geometry" / "facilities.geojson")["features"]]}),
         "railways.geojson": dumps(build_railways()),
-        "roads.geojson": dumps({"type": "FeatureCollection", "features": [
-            {"type": "Feature", "properties": {k: f["properties"].get(k) for k in ("id", "name", "class", "from", "to", "ranks", "km", "status", "note", "improved_from")},
-             "geometry": shapely.set_precision(shape(f["geometry"]), 1e-4).__geo_interface__} for f in load_json(GEO / "geometry" / "roads.geojson")["features"]]}),
+        "roads.geojson": dumps(build_roads()),
     }
     bad = []
     for name, s in outputs.items():

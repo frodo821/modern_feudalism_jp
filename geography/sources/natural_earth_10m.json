@@ -1,17 +1,18 @@
 {
   "id": "natural_earth_10m",
-  "name": "Natural Earth 1:10m Cultural Vectors（Admin 0 – Countries、Railroads、Roads）",
+  "name": "Natural Earth 1:10m Cultural Vectors（Admin 0 – Countries、Railroads、Roads）・Physical Vectors（Lakes）",
   "publisher": "Natural Earth",
   "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
   "version": "5.1.1",
   "license": "Public domain",
   "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
   "attribution": "Made with Natural Earth",
-  "content": "国の境界と鉄道（1:1000万）。樺太・千島北部・台湾と澎湖・南洋諸島の形状、鉄道・道路の経路推定で史実（現代）の路線・道路を参照する素材。",
+  "content": "国の境界と鉄道（1:1000万）。樺太・千島北部・台湾と澎湖・南洋諸島の形状、鉄道・道路の経路推定で史実（現代）の路線・道路を参照する素材。湖（Lakes）は、今もある湖（琵琶湖・霞ヶ浦など）の湖面を郡から除く素材。",
   "files": [
     "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
     "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_railroads.zip",
-    "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip"
+    "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip",
+    "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip"
   ],
   "redistribute": true,
   "status": "import",

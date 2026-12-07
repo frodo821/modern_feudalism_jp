@@ -8,6 +8,7 @@
     1937年ごろの市域とする。加える町村が終わった最後の年を、市域が広がった年とする（近似。町村どうしの合併を経て
     1938年以後に市に入った町村を含みうる）。
   - 1920年に市でなく、1937年までに市になった都市は、同名の町・村が1937年までに終わったものに限り、その年から置く。
+  - 海岸線は江戸末期のもの：各版の始まりの年に陸でない埋立地・干拓地（scripts/reclamation.py）を除く。
   - 京（zone_kyo）は既にあるため除く。江戸（東京）は宗家領の範囲（東京府）にとどまる。
 出力: geography/geometry/cities.geojson（zone_city_<1950年の市区町村コード>）
 
@@ -20,6 +21,8 @@ import zipfile
 import geopandas as gpd
 import pandas as pd
 import shapely
+
+import reclamation as REC
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEO = ROOT / "geography"
@@ -52,7 +55,7 @@ def city_name(r, pref):
 
 
 def main():
-    feats = []
+    feats, gone = [], {}
     for n in range(1, 48):
         a = read("N03-200101", n)
         b = read("N03-501001", n)
@@ -93,7 +96,12 @@ def main():
                 y1 = str(added[added["N03_004"].isin({cname[:-1] + "町", cname[:-1] + "村"})]["end"].min().year)
                 versions = [(y1, None, shapely.union_all(added.geometry.values), f"1920年以後に市となった都市（{y1}年ごろ）。1937年までに終わった町村の範囲。")]
             for v, (f, t, gm, note) in enumerate(versions, 1):
+                if f not in gone:
+                    gone[f] = REC.removed(f)
+                gm = shapely.make_valid(gm).difference(gone[f])
                 gm = shapely.set_precision(shapely.make_valid(gm.simplify(SIMPLIFY, preserve_topology=True)), 10 ** -PREC)
+                if gm.geom_type == "GeometryCollection":
+                    gm = shapely.make_valid(shapely.union_all([x for x in shapely.get_parts(gm) if x.geom_type in ("Polygon", "MultiPolygon")]))
                 if gm.is_empty:
                     continue
                 note2 = note + ("宗家領の首府。市域は宗家領（東京府）の境で止まる。" if cname == "東京市" else "") + \

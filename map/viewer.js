@@ -20,6 +20,7 @@ const zones = layer("zones");
 const foreign = layer("foreign");
 for (const f of foreign.features) f.properties.key = `${f.properties.id}@${f.properties.version || 1}`;
 const land = topo.objects.land ? layer("land") : null;
+const lakes = topo.objects.lakes ? layer("lakes") : null;
 const cities = layer("cities");
 const indz = layer("industry_zones");
 for (const f of facs.features) f.properties.key = `${f.properties.id}@${f.properties.version || 1}`;
@@ -29,6 +30,9 @@ for (const f of [...cities.features, ...indz.features]) f.properties.key = `${f.
 const IND_COLOR = { coalfield: "#3a3a3a", oilfield: "#7a4f1d", industrial: "#c0392b", hydro: "#2e86c1" };
 const IND_LABEL = { coalfield: "炭田", oilfield: "油田", industrial: "工業地帯", hydro: "水力（流域）" };
 const units = { type: "FeatureCollection", features: [...districts.features, ...territories.features, ...zones.features] };
+// 郡は埋立地・干拓地を加えるたびに版を重ねる
+for (const f of units.features) f.properties.key = `${f.properties.id}@${f.properties.version || 1}`;
+let liveUnitKeys = [];
 const ents = asg.entities;
 const lordship = asg.attributes.lordship || {};
 // 外国施政区域の施政主体（administration）は、表示のため単独の持分の形に直す
@@ -77,7 +81,12 @@ map.on("load", () => {
     map.addSource("land", { type: "geojson", data: land });
     map.addLayer({ id: "land-fill", type: "fill", source: "land", paint: { "fill-color": "#ebe8e0" } });
   }
-  map.addSource("units", { type: "geojson", data: units, promoteId: "id" });
+  if (lakes) {  // 湖沼（郡から除いた湖面）は海と同じ色
+    map.addSource("lakes", { type: "geojson", data: lakes });
+    map.addLayer({ id: "lakes-fill", type: "fill", source: "lakes",
+      paint: { "fill-color": getComputedStyle(document.documentElement).getPropertyValue("--sea").trim() || "#dfe9f0" } });
+  }
+  map.addSource("units", { type: "geojson", data: units, promoteId: "key" });
   map.addSource("provinces", { type: "geojson", data: provinces, promoteId: "key" });
   map.addLayer({ id: "units-fill", type: "fill", source: "units",
     paint: { "fill-color": ["coalesce", ["feature-state", "color"], "#cccccc"], "fill-opacity": ["coalesce", ["feature-state", "opacity"], 0.6] } });
@@ -99,8 +108,10 @@ map.on("load", () => {
              "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } });
   roads.features.forEach((f, i) => (f.id = i));
   map.addSource("roads", { type: "geojson", data: roads });
-  map.addLayer({ id: "road-line", type: "line", source: "roads",
+  map.addLayer({ id: "road-line", type: "line", source: "roads", filter: ["!=", ["get", "class"], "ferry"],
     paint: { "line-color": ["coalesce", ["feature-state", "color"], "#9a8a70"], "line-width": ["coalesce", ["feature-state", "width"], 0.8] } }, "fac-pt");
+  map.addLayer({ id: "road-ferry", type: "line", source: "roads", filter: ["==", ["get", "class"], "ferry"],  // 渡し
+    paint: { "line-color": "#8a6d4a", "line-width": 1, "line-dasharray": [2, 2] } }, "fac-pt");
   rails.features.forEach((f, i) => (f.id = i));
   map.addSource("rails", { type: "geojson", data: rails });
   map.addLayer({ id: "rail-double", type: "line", source: "rails", filter: ["==", ["get", "class"], "double"],
@@ -155,7 +166,7 @@ function render() {
   for (const f of units.features) {
     const id = f.properties.id;
     if (!liveAt(f.properties, Math.max(y, 1868))) continue;
-    liveUnits.push(id);
+    liveUnits.push(f.properties.key);
     const r = resolve(lordship[id], y);
     let color = "#d0d0d0", opacity = 0.35;
     if (mode === "lordship") {
@@ -182,7 +193,7 @@ function render() {
       color = hashColor(f.properties.province_1868 || id); opacity = 0.75;
     }
     if (r?.uncertain) nUncertain++;
-    map.setFeatureState({ source: "units", id }, { color, opacity });
+    map.setFeatureState({ source: "units", id: f.properties.key }, { color, opacity });
   }
   const liveForeign = [];
   for (const f of foreign.features) {
@@ -193,7 +204,9 @@ function render() {
   }
   map.setFilter("foreign-fill", ["in", ["get", "key"], ["literal", liveForeign]]);
   map.setFilter("foreign-line", ["in", ["get", "key"], ["literal", liveForeign]]);
-  const unitFilter = ["in", ["get", "id"], ["literal", liveUnits]];
+  const unitFilter = ["in", ["get", "key"], ["literal", liveUnits]];
+  liveUnitKeys = liveUnits;
+  if (selected) map.setFilter("sel", ["all", ["==", ["get", "id"], selected], unitFilter]);
   map.setFilter("units-fill", unitFilter);
   map.setFilter("dist-line", unitFilter);
   const live = new Set(provinceAt(Math.max(y, 1868)));
@@ -234,8 +247,9 @@ function render() {
     const imp = f.properties.improved_from && yearOf(f.properties.improved_from) <= yy;  // 舗装・拡幅の済んだ道は太く
     map.setFeatureState({ source: "roads", id: i }, { color: c, width: imp ? w + 1.2 : w });
   });
-  map.setFilter("road-line", ["in", ["get", "id"], ["literal", liveRoad]]);
-  map.setLayoutProperty("road-line", "visibility", $("showRoad").checked ? "visible" : "none");
+  map.setFilter("road-line", ["all", ["!=", ["get", "class"], "ferry"], ["in", ["get", "id"], ["literal", liveRoad]]]);
+  map.setFilter("road-ferry", ["all", ["==", ["get", "class"], "ferry"], ["in", ["get", "id"], ["literal", liveRoad]]]);
+  for (const id of ["road-line", "road-ferry"]) map.setLayoutProperty(id, "visibility", $("showRoad").checked ? "visible" : "none");
 
   const notes = [];
   if (y < 1868) notes.push("1868年より前の状態はまだ記録していません（1868年の基準状態を表示）。");
@@ -268,13 +282,14 @@ function srcLink(s) {
 
 function showInfo(id) {
   selected = id;
-  map.setFilter("sel", ["==", ["get", "id"], id]);
+  map.setFilter("sel", ["all", ["==", ["get", "id"], id], ["in", ["get", "key"], ["literal", liveUnitKeys]]]);
   const y = +$("year").value;
-  const f = units.features.find((x) => x.properties.id === id) || foreign.features.find((x) => x.properties.id === id);
+  const f = units.features.find((x) => x.properties.id === id && liveUnitKeys.includes(x.properties.key)) || units.features.find((x) => x.properties.id === id) || foreign.features.find((x) => x.properties.id === id);
   const p = f.properties;
   const r = resolve(rowsFor(id), y);
   let html = `<h2>${p.name}${p.province_1868 ? `<span class="muted">（${p.province_1868}）</span>` : ""}</h2>`;
   html += `<div class="muted">${id}</div>`;
+  if (units.features.filter((x) => x.properties.id === id).length > 1) html += `<div class="muted">形状：${p.from}〜${p.to ?? ""}年の版（江戸末期の海岸線に、年の分かる埋立地・干拓地を加える）</div>`;
   if (r) {
     html += "<table>";
     for (const [i, share] of [...r.rec.v].sort((a, b) => b[1] - a[1])) {

@@ -1,0 +1,3716 @@
+{
+ "description": "江戸末期の海岸線より外と湖沼を通る経路の引き直し（scripts/reroute_coast.py）。ダイスの結果は変えない。",
+ "summary": {
+  "railways": {
+   "features": 237,
+   "km_before": 7275.6,
+   "km_after": 7349.2
+  },
+  "roads": {
+   "features": 172,
+   "km_before": 4894.6,
+   "km_after": 4908.3
+  }
+ },
+ "features": [
+  {
+   "id": "rail_kyoto_kobe",
+   "name": "京都–大坂–神戸",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 73.6,
+   "km_after": 74.4,
+   "on_removed_km_before": 5.0
+  },
+  {
+   "id": "rail_tokaido_edo_odawara",
+   "name": "東海道（江戸–小田原）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 83.4,
+   "km_after": 83.7,
+   "on_removed_km_before": 8.8
+  },
+  {
+   "id": "rail_tokaido_numazu_nagoya",
+   "name": "東海道（沼津–名古屋）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 239.7,
+   "km_after": 240.5,
+   "on_removed_km_before": 8.0
+  },
+  {
+   "id": "rail_tokaido_nagoya_kyoto",
+   "name": "東海道（名古屋–京都）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 135.7,
+   "km_after": 141.7,
+   "on_removed_km_before": 6.6
+  },
+  {
+   "id": "rail_sanyo_kobe_hiroshima",
+   "name": "山陽道（神戸–広島）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 291.3,
+   "km_after": 292.7,
+   "on_removed_km_before": 8.7
+  },
+  {
+   "id": "rail_sanyo_hiroshima_shimonoseki",
+   "name": "山陽道（広島–下関）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 190.8,
+   "km_after": 189.3,
+   "on_removed_km_before": 23.9
+  },
+  {
+   "id": "rail_tohoku_edo_sendai",
+   "name": "東北道（江戸–仙台）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 346.1,
+   "km_after": 346.2,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_tohoku_sendai_aomori",
+   "name": "東北道（仙台–青森）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 388.8,
+   "km_after": 388.6,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_shinetsu_naoetsu_niigata",
+   "name": "信越（直江津–新潟）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 127.9,
+   "km_after": 127.8,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_hokuriku_maibara_kanazawa",
+   "name": "北陸（米原–金沢）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 184.0,
+   "km_after": 184.1,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "rail_ou_fukushima_akita",
+   "name": "奥羽（福島–秋田）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 295.1,
+   "km_after": 294.9,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_ou_akita_aomori",
+   "name": "奥羽（秋田–青森）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 184.9,
+   "km_after": 185.3,
+   "on_removed_km_before": 7.7
+  },
+  {
+   "id": "rail_chuo_edo_shiojiri",
+   "name": "中央（江戸–塩尻）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 198.9,
+   "km_after": 199.7,
+   "on_removed_km_before": 4.2
+  },
+  {
+   "id": "rail_sanin_tottori_matsue",
+   "name": "山陰（鳥取–松江）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 119.5,
+   "km_after": 127.6,
+   "on_removed_km_before": 16.0
+  },
+  {
+   "id": "rail_sanin_matsue_shimonoseki",
+   "name": "山陰（松江–下関）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 305.1,
+   "km_after": 309.0,
+   "on_removed_km_before": 17.4
+  },
+  {
+   "id": "rail_kyushu_moji_hakata",
+   "name": "九州（門司–博多）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 81.4,
+   "km_after": 83.2,
+   "on_removed_km_before": 4.2
+  },
+  {
+   "id": "rail_kyushu_hakata_kumamoto",
+   "name": "九州（博多–熊本）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 115.8,
+   "km_after": 115.8,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_kyushu_kumamoto_kagoshima",
+   "name": "九州（熊本–鹿児島）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 183.9,
+   "km_after": 184.8,
+   "on_removed_km_before": 6.7
+  },
+  {
+   "id": "rail_kyushu_tosu_nagasaki",
+   "name": "九州（鳥栖–長崎）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 119.8,
+   "km_after": 121.6,
+   "on_removed_km_before": 9.8
+  },
+  {
+   "id": "rail_kyushu_kokura_miyazaki",
+   "name": "九州東岸（小倉–宮崎）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 324.9,
+   "km_after": 324.8,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_shikoku_takamatsu_matsuyama",
+   "name": "四国（高松–松山）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 185.0,
+   "km_after": 185.2,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "rail_hk_iwamizawa_muroran",
+   "name": "北海道（岩見沢–室蘭）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 142.1,
+   "km_after": 142.6,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "rail_hk_asahikawa_wakkanai",
+   "name": "北海道（旭川–稚内）",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 235.2,
+   "km_after": 235.3,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0007",
+   "name": "福岡領国鉄道 若松線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.2,
+   "km_after": 8.2,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "rail_br_0010",
+   "name": "前原鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.0,
+   "km_after": 11.9,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0019",
+   "name": "芥前鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 7.0,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0031",
+   "name": "田原線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.5,
+   "km_after": 14.1,
+   "on_removed_km_before": 6.4
+  },
+  {
+   "id": "rail_br_0033",
+   "name": "福岡領国鉄道 千代線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.5,
+   "km_after": 6.5,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_0036",
+   "name": "名蟹鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.5,
+   "km_after": 8.3,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_0037",
+   "name": "玉島鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": null,
+   "km_before": 5.5,
+   "km_after": 0,
+   "on_removed_km_before": 4.7
+  },
+  {
+   "id": "rail_br_0044",
+   "name": "四蟹鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.2,
+   "km_after": 19.7,
+   "on_removed_km_before": 5.5
+  },
+  {
+   "id": "rail_br_0066",
+   "name": "幸妻鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.2,
+   "km_after": 19.4,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_0070",
+   "name": "倉門鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.3,
+   "km_after": 15.0,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_0080",
+   "name": "石狩拓殖鉄道 江由線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.2,
+   "km_after": 10.2,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_0082",
+   "name": "広島領国鉄道 草津線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.4,
+   "km_after": 8.7,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0085",
+   "name": "川崎鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.2,
+   "km_after": 12.4,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "rail_br_0088",
+   "name": "広島領国鉄道 草津線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.4,
+   "km_after": 9.1,
+   "on_removed_km_before": 3.9
+  },
+  {
+   "id": "rail_br_0091",
+   "name": "藤鬼鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.6,
+   "km_after": 6.6,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_0107",
+   "name": "笠岡鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.7,
+   "km_after": 10.3,
+   "on_removed_km_before": 6.6
+  },
+  {
+   "id": "rail_br_0110",
+   "name": "浜安鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 4.3,
+   "km_after": 4.4,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "rail_br_0111",
+   "name": "仙台領国鉄道 増渡線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 28.7,
+   "km_after": 28.9,
+   "on_removed_km_before": 4.3
+  },
+  {
+   "id": "rail_br_0113",
+   "name": "武豊鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": "1928",
+   "km_before": 6.7,
+   "km_after": 0.8,
+   "on_removed_km_before": 3.7
+  },
+  {
+   "id": "rail_br_0137",
+   "name": "松永鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.3,
+   "km_after": 12.5,
+   "on_removed_km_before": 2.0
+  },
+  {
+   "id": "rail_br_0147",
+   "name": "見附鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.5,
+   "km_after": 10.9,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0167",
+   "name": "高浜線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.5,
+   "km_after": 5.0,
+   "on_removed_km_before": 2.0
+  },
+  {
+   "id": "rail_br_0176",
+   "name": "原岩線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.5,
+   "km_after": 6.4,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_0190",
+   "name": "唐前鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 21.8,
+   "km_after": 21.4,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_0205",
+   "name": "横田鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.0,
+   "km_after": 6.8,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "rail_br_0224",
+   "name": "赤伊鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 20.4,
+   "km_after": 20.9,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "rail_br_0230",
+   "name": "仙台領国鉄道 角田線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 4.8,
+   "km_after": 4.8,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_0244",
+   "name": "筑岩鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.7,
+   "km_after": 8.0,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_0249",
+   "name": "羽幕鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 25.4,
+   "km_after": 30.2,
+   "on_removed_km_before": 16.0
+  },
+  {
+   "id": "rail_br_0253",
+   "name": "岸加鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.3,
+   "km_after": 6.5,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0254",
+   "name": "横田鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.5,
+   "km_after": 7.8,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0259",
+   "name": "彦根領国鉄道 彦根線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.6,
+   "km_after": 13.8,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0260",
+   "name": "熊本領国鉄道 川尻線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.6,
+   "km_after": 6.6,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_0261",
+   "name": "品市鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 16.6,
+   "km_after": 16.1,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "rail_br_0270",
+   "name": "岸加鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.1,
+   "km_after": 19.0,
+   "on_removed_km_before": 2.8
+  },
+  {
+   "id": "rail_br_0274",
+   "name": "春日鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.1,
+   "km_after": 4.6,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_0275",
+   "name": "鹿児島領国鉄道 南鹿線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.4,
+   "km_after": 7.4,
+   "on_removed_km_before": 3.7
+  },
+  {
+   "id": "rail_br_0304",
+   "name": "溝木鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 24.2,
+   "km_after": 6.8,
+   "on_removed_km_before": 15.6
+  },
+  {
+   "id": "rail_br_0311",
+   "name": "牛津北有明鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.1,
+   "km_after": 5.2,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0321",
+   "name": "宇井鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.3,
+   "km_after": 12.5,
+   "on_removed_km_before": 4.6
+  },
+  {
+   "id": "rail_br_0331",
+   "name": "品都鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 24.9,
+   "km_after": 24.1,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "rail_br_0338",
+   "name": "宇船鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.1,
+   "km_after": 11.9,
+   "on_removed_km_before": 3.0
+  },
+  {
+   "id": "rail_br_0356",
+   "name": "羽幕鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 16.2,
+   "km_after": 17.7,
+   "on_removed_km_before": 14.9
+  },
+  {
+   "id": "rail_br_0364",
+   "name": "大浜鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.5,
+   "km_after": 5.9,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_0365",
+   "name": "津富鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 4.6,
+   "km_after": 4.4,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_0366",
+   "name": "検見川鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 3.8,
+   "km_after": 3.5,
+   "on_removed_km_before": 3.2
+  },
+  {
+   "id": "rail_br_0367",
+   "name": "徳撫鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 7.0,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "rail_br_0368",
+   "name": "松津鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.7,
+   "km_after": 15.7,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "rail_br_0378",
+   "name": "京八線",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": null,
+   "km_before": 12.4,
+   "km_after": 0.8,
+   "on_removed_km_before": 9.2
+  },
+  {
+   "id": "rail_br_0383",
+   "name": "松境鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.5,
+   "km_after": 35.6,
+   "on_removed_km_before": 11.8
+  },
+  {
+   "id": "rail_br_0384",
+   "name": "江戸領国鉄道 検見川線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 5.5,
+   "on_removed_km_before": 5.3
+  },
+  {
+   "id": "rail_br_0394",
+   "name": "鳥取領国鉄道 境町線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.4,
+   "km_after": 8.7,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "rail_br_0397",
+   "name": "江戸領国鉄道 検見川線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.4,
+   "km_after": 4.8,
+   "on_removed_km_before": 3.0
+  },
+  {
+   "id": "rail_br_0400",
+   "name": "長府鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.7,
+   "km_after": 10.4,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "rail_br_0401",
+   "name": "溝長鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 28.1,
+   "km_after": 1.1,
+   "on_removed_km_before": 25.4
+  },
+  {
+   "id": "rail_br_0414",
+   "name": "山口領国鉄道 秋穂線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.3,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "rail_br_0421",
+   "name": "浦賀鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 7.0,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_0429",
+   "name": "飯原鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 4.9,
+   "km_after": 4.9,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "rail_br_0436",
+   "name": "岡山領国鉄道 宇牛線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 20.8,
+   "km_after": 20.4,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "rail_br_0444",
+   "name": "佐賀領国鉄道 塩田線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.1,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "rail_br_0467",
+   "name": "寺泊鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.1,
+   "km_after": 8.7,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_0469",
+   "name": "熊本領国鉄道 小島線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.8,
+   "km_after": 5.4,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_0472",
+   "name": "貝浜鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 4.8,
+   "km_after": 3.1,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "rail_br_0523",
+   "name": "杉石鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.7,
+   "km_after": 18.5,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_0526",
+   "name": "岡崎領国鉄道 西尾線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.4,
+   "km_after": 12.4,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_0548",
+   "name": "会津領国鉄道 巻白線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.3,
+   "km_after": 13.9,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "rail_br_0558",
+   "name": "胆振拓殖鉄道 恵由線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 27.0,
+   "km_after": 26.7,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_0569",
+   "name": "会津領国鉄道 潟巻線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 25.0,
+   "km_after": 25.0,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_0584",
+   "name": "諫千鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.0,
+   "km_after": 8.6,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "rail_br_0619",
+   "name": "二子鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.7,
+   "km_after": 8.7,
+   "on_removed_km_before": 4.7
+  },
+  {
+   "id": "rail_br_0629",
+   "name": "熊石鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.3,
+   "km_after": 19.3,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_0650",
+   "name": "高松領国鉄道 香西線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.6,
+   "km_after": 13.4,
+   "on_removed_km_before": 4.9
+  },
+  {
+   "id": "rail_br_0659",
+   "name": "観音寺鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.9,
+   "km_after": 13.8,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_0670",
+   "name": "松江二子鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.3,
+   "km_after": 9.3,
+   "on_removed_km_before": 3.6
+  },
+  {
+   "id": "rail_br_0678",
+   "name": "蒲郡鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.9,
+   "km_after": 6.9,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "rail_br_0680",
+   "name": "高松領国鉄道 丸亀線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.9,
+   "km_after": 7.7,
+   "on_removed_km_before": 2.6
+  },
+  {
+   "id": "rail_br_0692",
+   "name": "木之本鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.4,
+   "km_after": 21.2,
+   "on_removed_km_before": 4.8
+  },
+  {
+   "id": "rail_br_0699",
+   "name": "行龍電気鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.0,
+   "km_after": 13.3,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0704",
+   "name": "溝木鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.8,
+   "km_after": 17.4,
+   "on_removed_km_before": 12.6
+  },
+  {
+   "id": "rail_br_0710",
+   "name": "今木鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 25.4,
+   "km_after": 43.9,
+   "on_removed_km_before": 14.2
+  },
+  {
+   "id": "rail_br_0723",
+   "name": "武常線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.7,
+   "km_after": 15.7,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_0729",
+   "name": "森麻鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 3.5,
+   "km_after": 3.6,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_0738",
+   "name": "船成線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.1,
+   "km_after": 11.1,
+   "on_removed_km_before": 3.0
+  },
+  {
+   "id": "rail_br_0750",
+   "name": "石松鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.1,
+   "km_after": 5.1,
+   "on_removed_km_before": 3.0
+  },
+  {
+   "id": "rail_br_0752",
+   "name": "柳河大川鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.8,
+   "km_after": 11.2,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_0757",
+   "name": "今尾鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.3,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_0759",
+   "name": "諫千鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.0,
+   "km_after": 7.6,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_0778",
+   "name": "野田線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.9,
+   "km_after": 5.8,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_0798",
+   "name": "武常線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.4,
+   "km_after": 14.4,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_0813",
+   "name": "木鹿鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.0,
+   "km_after": 7.9,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "rail_br_0819",
+   "name": "椎田宇島鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.4,
+   "km_after": 8.3,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0821",
+   "name": "千森鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.2,
+   "km_after": 16.5,
+   "on_removed_km_before": 6.3
+  },
+  {
+   "id": "rail_br_0842",
+   "name": "宇佐高田鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.8,
+   "km_after": 8.7,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_0848",
+   "name": "宿滑鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.6,
+   "km_after": 14.5,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_0881",
+   "name": "芥前鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.8,
+   "km_after": 9.2,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "rail_br_0894",
+   "name": "寺津鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 6.1,
+   "on_removed_km_before": 3.8
+  },
+  {
+   "id": "rail_br_0905",
+   "name": "熊本領国鉄道 小島線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.6,
+   "km_after": 6.2,
+   "on_removed_km_before": 5.6
+  },
+  {
+   "id": "rail_br_0942",
+   "name": "市森電気鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.7,
+   "km_after": 15.2,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "rail_br_0945",
+   "name": "津宇鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.1,
+   "km_after": 6.4,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_0947",
+   "name": "長洲鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.4,
+   "km_after": 17.9,
+   "on_removed_km_before": 5.9
+  },
+  {
+   "id": "rail_br_0950",
+   "name": "山口領国鉄道 徳福線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.2,
+   "km_after": 15.5,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "rail_br_0971",
+   "name": "森麻鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": "1915",
+   "km_before": 15.4,
+   "km_after": 0,
+   "on_removed_km_before": 12.1
+  },
+  {
+   "id": "rail_br_0981",
+   "name": "諏野鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 17.5,
+   "km_after": 17.8,
+   "on_removed_km_before": 4.1
+  },
+  {
+   "id": "rail_br_0983",
+   "name": "鳥取領国鉄道 北谷線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.3,
+   "km_after": 14.4,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_0985",
+   "name": "木鹿鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.4,
+   "km_after": 15.5,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "rail_br_0992",
+   "name": "茶大鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 17.0,
+   "km_after": 16.9,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_1001",
+   "name": "若藤鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.2,
+   "km_after": 9.0,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_1002",
+   "name": "河尾鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 22.7,
+   "km_after": 29.3,
+   "on_removed_km_before": 6.4
+  },
+  {
+   "id": "rail_br_1032",
+   "name": "滑河鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.3,
+   "km_after": 7.2,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "rail_br_1055",
+   "name": "熊本領国鉄道 伊倉線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 7.5,
+   "on_removed_km_before": 5.1
+  },
+  {
+   "id": "rail_br_1070",
+   "name": "富五線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.1,
+   "km_after": 11.5,
+   "on_removed_km_before": 4.6
+  },
+  {
+   "id": "rail_br_1077",
+   "name": "三三鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 21.3,
+   "km_after": 26.4,
+   "on_removed_km_before": 7.7
+  },
+  {
+   "id": "rail_br_1088",
+   "name": "香鹿鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.8,
+   "km_after": 11.5,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "rail_br_1097",
+   "name": "野蒜鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.4,
+   "km_after": 8.6,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "rail_br_1100",
+   "name": "鹿児島領国鉄道 西加世田線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.1,
+   "km_after": 10.9,
+   "on_removed_km_before": 2.3
+  },
+  {
+   "id": "rail_br_1102",
+   "name": "堅田電気鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": "1906",
+   "km_before": 6.0,
+   "km_after": 0,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "rail_br_1116",
+   "name": "木鹿鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 8.7,
+   "km_after": 1.9,
+   "on_removed_km_before": 2.0
+  },
+  {
+   "id": "rail_br_1117",
+   "name": "平羽鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 23.6,
+   "km_after": 23.8,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_1121",
+   "name": "香鹿鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 18.9,
+   "on_removed_km_before": 6.4
+  },
+  {
+   "id": "rail_br_1145",
+   "name": "忍山鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.9,
+   "km_after": 8.7,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_1148",
+   "name": "仙台領国鉄道 涌志線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.5,
+   "km_after": 8.3,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_1155",
+   "name": "高知領国鉄道 窪後線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 34.3,
+   "km_after": 34.3,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_1166",
+   "name": "豊福線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 29.3,
+   "km_after": 29.3,
+   "on_removed_km_before": 8.5
+  },
+  {
+   "id": "rail_br_1184",
+   "name": "田鳥鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.6,
+   "km_after": 7.1,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_1194",
+   "name": "小見川鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.4,
+   "km_after": 7.2,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "rail_br_1201",
+   "name": "秋田領国鉄道 浦森線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 17.6,
+   "km_after": 22.1,
+   "on_removed_km_before": 12.9
+  },
+  {
+   "id": "rail_br_1207",
+   "name": "我孫子鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 8.0,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_1212",
+   "name": "沢谷鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.0,
+   "km_after": 9.7,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_1231",
+   "name": "津宇鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.8,
+   "km_after": 15.1,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_1255",
+   "name": "鹿児島領国鉄道 重牧線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.5,
+   "km_after": 19.1,
+   "on_removed_km_before": 3.5
+  },
+  {
+   "id": "rail_br_1260",
+   "name": "松江領国鉄道 杵伊線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.0,
+   "km_after": 9.4,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "rail_br_1265",
+   "name": "香見鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.5,
+   "km_after": 7.0,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "rail_br_1271",
+   "name": "富五線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.7,
+   "km_after": 6.3,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "rail_br_1272",
+   "name": "山口領国鉄道 平松線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.4,
+   "km_after": 12.4,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "rail_br_1295",
+   "name": "庄木線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.4,
+   "km_after": 6.7,
+   "on_removed_km_before": 9.5
+  },
+  {
+   "id": "rail_br_1303",
+   "name": "八多線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.7,
+   "km_after": 10.5,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_1314",
+   "name": "北有明鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.8,
+   "km_after": 16.9,
+   "on_removed_km_before": 13.1
+  },
+  {
+   "id": "rail_br_1331",
+   "name": "浜寺電気鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.1,
+   "km_after": 11.6,
+   "on_removed_km_before": 3.2
+  },
+  {
+   "id": "rail_br_1353",
+   "name": "長樺鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 27.3,
+   "km_after": 30.0,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_1367",
+   "name": "蘇八線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.0,
+   "km_after": 15.0,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "rail_br_1374",
+   "name": "船成線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.1,
+   "km_after": 16.6,
+   "on_removed_km_before": 4.9
+  },
+  {
+   "id": "rail_br_1375",
+   "name": "庄木線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.0,
+   "km_after": 6.8,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_1418",
+   "name": "鶴崎線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.1,
+   "km_after": 7.6,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_1437",
+   "name": "宇竹線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.0,
+   "km_after": 18.6,
+   "on_removed_km_before": 2.3
+  },
+  {
+   "id": "rail_br_1465",
+   "name": "波伯線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.5,
+   "km_after": 18.9,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "rail_br_1482",
+   "name": "京八線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.2,
+   "km_after": 8.9,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "rail_br_1484",
+   "name": "滑鹿線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.5,
+   "km_after": 15.3,
+   "on_removed_km_before": 3.7
+  },
+  {
+   "id": "rail_br_1535",
+   "name": "広島領国鉄道 竹尾線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 22.3,
+   "km_after": 23.0,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_1536",
+   "name": "象友線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.0,
+   "km_after": 10.5,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "rail_br_1540",
+   "name": "象友線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.4,
+   "km_after": 11.2,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_1542",
+   "name": "船成線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.9,
+   "km_after": 16.9,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "rail_br_1563",
+   "name": "船五鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.7,
+   "km_after": 24.0,
+   "on_removed_km_before": 9.6
+  },
+  {
+   "id": "rail_br_1566",
+   "name": "和歌山領国鉄道 箕九線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.1,
+   "km_after": 18.8,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_1575",
+   "name": "谷湊線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 19.0,
+   "km_after": 19.0,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_1601",
+   "name": "浦安線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.7,
+   "km_after": 5.8,
+   "on_removed_km_before": 2.8
+  },
+  {
+   "id": "rail_br_1606",
+   "name": "玉相線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.7,
+   "km_after": 17.0,
+   "on_removed_km_before": 4.4
+  },
+  {
+   "id": "rail_br_1634",
+   "name": "玉造鉄道",
+   "layer": "railways",
+   "ferry": true,
+   "class_before": "branch",
+   "double_from_before": null,
+   "electric_from_before": null,
+   "km_before": 13.8,
+   "km_after": 0,
+   "on_removed_km_before": 7.8
+  },
+  {
+   "id": "rail_br_1649",
+   "name": "潮神線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 17.0,
+   "km_after": 18.3,
+   "on_removed_km_before": 2.6
+  },
+  {
+   "id": "rail_br_1678",
+   "name": "島静線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.2,
+   "km_after": 9.4,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_1738",
+   "name": "象郷線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.1,
+   "km_after": 11.6,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_1739",
+   "name": "佐伯領国鉄道 佐伯線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.2,
+   "km_after": 6.1,
+   "on_removed_km_before": 2.3
+  },
+  {
+   "id": "rail_br_1742",
+   "name": "八旭線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.7,
+   "km_after": 6.5,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_1770",
+   "name": "谷湊線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 16.4,
+   "km_after": 16.2,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_1774",
+   "name": "名古屋領国鉄道 名古屋線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 10.8,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "rail_br_1809",
+   "name": "貫石線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 17.5,
+   "km_after": 18.5,
+   "on_removed_km_before": 5.2
+  },
+  {
+   "id": "rail_br_1813",
+   "name": "北見拓殖鉄道 女斜線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 52.1,
+   "km_after": 52.5,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "rail_br_1820",
+   "name": "仙台領国鉄道 田気線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 20.0,
+   "km_after": 20.0,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "rail_br_1830",
+   "name": "岡崎領国鉄道 知立線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.6,
+   "km_after": 9.5,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_1831",
+   "name": "谷湊線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.6,
+   "km_after": 12.6,
+   "on_removed_km_before": 4.7
+  },
+  {
+   "id": "rail_br_1842",
+   "name": "関真線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.5,
+   "km_after": 18.8,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_1878",
+   "name": "仁方鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.6,
+   "km_after": 5.5,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_1882",
+   "name": "丸荘線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 21.6,
+   "km_after": 22.9,
+   "on_removed_km_before": 2.6
+  },
+  {
+   "id": "rail_br_1894",
+   "name": "亀安線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 16.0,
+   "km_after": 16.5,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "rail_br_1897",
+   "name": "伯雲線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 27.8,
+   "km_after": 29.3,
+   "on_removed_km_before": 3.3
+  },
+  {
+   "id": "rail_br_1963",
+   "name": "佐伯領国鉄道 上堅田線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.5,
+   "km_after": 10.2,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "rail_br_2003",
+   "name": "久今鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.8,
+   "km_after": 12.8,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_2008",
+   "name": "分富線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.9,
+   "km_after": 19.2,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_2021",
+   "name": "松江領国鉄道 境町線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 5.5,
+   "km_after": 5.6,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_2036",
+   "name": "仙台領国鉄道 牛柳線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.6,
+   "km_after": 12.7,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_2044",
+   "name": "房総線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.1,
+   "km_after": 9.6,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_2049",
+   "name": "野刈線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 23.3,
+   "km_after": 22.6,
+   "on_removed_km_before": 7.2
+  },
+  {
+   "id": "rail_br_2052",
+   "name": "久今鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.8,
+   "km_after": 16.7,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_2053",
+   "name": "平生鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.1,
+   "km_after": 8.9,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "rail_br_2079",
+   "name": "仁方鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.0,
+   "km_after": 8.3,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "rail_br_2107",
+   "name": "久今鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.6,
+   "km_after": 6.9,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "rail_br_2116",
+   "name": "牛道線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 28.1,
+   "km_after": 28.1,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_2119",
+   "name": "松江領国鉄道 伊加線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 24.5,
+   "km_after": 23.3,
+   "on_removed_km_before": 7.1
+  },
+  {
+   "id": "rail_br_2135",
+   "name": "城川線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.5,
+   "km_after": 15.0,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "rail_br_2229",
+   "name": "那珂川領国鉄道 湊宍線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.1,
+   "km_after": 17.9,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_2244",
+   "name": "鹿島線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.9,
+   "km_after": 9.0,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "rail_br_2294",
+   "name": "堅中線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 25.6,
+   "km_after": 25.3,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "rail_br_2337",
+   "name": "弘前領国鉄道 十三線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 11.6,
+   "km_after": 15.4,
+   "on_removed_km_before": 4.7
+  },
+  {
+   "id": "rail_br_2344",
+   "name": "江本線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 24.3,
+   "km_after": 24.1,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "rail_br_2358",
+   "name": "館山線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 12.6,
+   "km_after": 12.3,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "rail_br_2383",
+   "name": "仙台領国鉄道 田気線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 13.0,
+   "km_after": 12.9,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "rail_br_2421",
+   "name": "牛一線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 18.7,
+   "km_after": 20.0,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "rail_br_2432",
+   "name": "神崎線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 8.9,
+   "km_after": 9.4,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "rail_br_2436",
+   "name": "武常線",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 16.7,
+   "km_after": 1.6,
+   "on_removed_km_before": 7.6
+  },
+  {
+   "id": "rail_br_2447",
+   "name": "仙台領国鉄道 佐沼線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.1,
+   "km_after": 14.7,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "rail_br_2497",
+   "name": "谷内線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.8,
+   "km_after": 7.8,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "rail_br_2561",
+   "name": "秋田領国鉄道 船鹿線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 21.4,
+   "km_after": 41.1,
+   "on_removed_km_before": 15.4
+  },
+  {
+   "id": "rail_br_2582",
+   "name": "己斐鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.5,
+   "km_after": 14.1,
+   "on_removed_km_before": 4.0
+  },
+  {
+   "id": "rail_br_2583",
+   "name": "浜口鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 10.4,
+   "on_removed_km_before": 7.5
+  },
+  {
+   "id": "rail_br_2604",
+   "name": "象友線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.3,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_2677",
+   "name": "和歌山領国鉄道 山川線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.7,
+   "km_after": 9.4,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "rail_br_2714",
+   "name": "今海線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 15.8,
+   "km_after": 15.4,
+   "on_removed_km_before": 5.4
+  },
+  {
+   "id": "rail_br_2723",
+   "name": "久茂線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.0,
+   "km_after": 9.0,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "rail_br_2724",
+   "name": "宮津鉄道",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 6.2,
+   "km_after": 6.6,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "rail_br_2733",
+   "name": "北見拓殖鉄道 湧常線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 37.0,
+   "km_after": 39.3,
+   "on_removed_km_before": 22.1
+  },
+  {
+   "id": "rail_br_2747",
+   "name": "常滑線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 14.0,
+   "km_after": 15.1,
+   "on_removed_km_before": 3.9
+  },
+  {
+   "id": "rail_br_2799",
+   "name": "玉相線",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 6.6,
+   "km_after": 5.5,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "rail_br_2803",
+   "name": "平戸領国鉄道 伊万里線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 7.4,
+   "km_after": 7.9,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "rail_br_2909",
+   "name": "滑鹿線",
+   "layer": "railways",
+   "ferry": true,
+   "km_before": 11.6,
+   "km_after": 7.8,
+   "on_removed_km_before": 3.8
+  },
+  {
+   "id": "rail_br_2925",
+   "name": "浜松領国鉄道 西浜名線",
+   "layer": "railways",
+   "ferry": false,
+   "km_before": 9.3,
+   "km_after": 11.6,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "road_tokaido",
+   "name": "東海道",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 520.8,
+   "km_after": 517.6,
+   "on_removed_km_before": 26.7
+  },
+  {
+   "id": "road_nakasendo",
+   "name": "中山道",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 539.3,
+   "km_after": 543.5,
+   "on_removed_km_before": 5.5
+  },
+  {
+   "id": "road_koshu",
+   "name": "甲州街道",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 235.0,
+   "km_after": 235.3,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "road_00001",
+   "name": "見附宿–中泉町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 1.8,
+   "km_after": 2.8,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "road_00053",
+   "name": "千代町–箱崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 2.7,
+   "km_after": 3.0,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_00065",
+   "name": "坂出町–宇多津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 2.3,
+   "km_after": 2.1,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_00066",
+   "name": "浜寺町–湊町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.0,
+   "km_after": 2.3,
+   "on_removed_km_before": 2.3
+  },
+  {
+   "id": "road_00084",
+   "name": "五日市町–廿日市町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.4,
+   "km_after": 2.5,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "road_00086",
+   "name": "幕張町–津田沼町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 2.7,
+   "km_after": 3.3,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_00098",
+   "name": "古河宿–古河町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.4,
+   "km_after": 3.9,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "road_00121",
+   "name": "松尾町–横芝町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.8,
+   "km_after": 4.6,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_00122",
+   "name": "幕張町–検見川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.8,
+   "km_after": 3.5,
+   "on_removed_km_before": 3.2
+  },
+  {
+   "id": "road_00125",
+   "name": "海田市町–矢野町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.6,
+   "km_after": 3.7,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "road_00127",
+   "name": "己斐町–草津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.4,
+   "km_after": 3.6,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_00143",
+   "name": "津田沼町–船橋町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.4,
+   "km_after": 3.2,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "road_00149",
+   "name": "象潟町–金浦町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 3.6,
+   "km_after": 3.4,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00151",
+   "name": "下津井町–味野町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.9,
+   "km_after": 3.5,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "road_00164",
+   "name": "福岡–住吉町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.0,
+   "km_after": 6.8,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_00165",
+   "name": "大浜町–新川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.3,
+   "km_after": 4.4,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "road_00194",
+   "name": "富田町–福川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.0,
+   "km_after": 4.1,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_00201",
+   "name": "亀崎町–新川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.0,
+   "km_after": 4.0,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_00206",
+   "name": "笠岡町–金浦町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.6,
+   "km_after": 3.6,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "road_00207",
+   "name": "小島町–高橋町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.1,
+   "km_after": 4.6,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_00231",
+   "name": "若松–黒崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.4,
+   "km_after": 5.4,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_00256",
+   "name": "大津町–高石町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.6,
+   "km_after": 4.4,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_00257",
+   "name": "徳山–富田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.5,
+   "km_after": 5.3,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00258",
+   "name": "神奈川宿–横浜",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.3,
+   "km_after": 5.5,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_00281",
+   "name": "浜寺町–高石町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.8,
+   "km_after": 3.1,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "road_00286",
+   "name": "船橋町–行徳町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.9,
+   "km_after": 5.3,
+   "on_removed_km_before": 4.5
+  },
+  {
+   "id": "road_00287",
+   "name": "折尾町–黒崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.4,
+   "km_after": 5.4,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "road_00289",
+   "name": "丸亀–宇多津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.8,
+   "km_after": 5.0,
+   "on_removed_km_before": 3.2
+  },
+  {
+   "id": "road_00294",
+   "name": "五日市町–草津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.8,
+   "km_after": 4.5,
+   "on_removed_km_before": 4.6
+  },
+  {
+   "id": "road_00310",
+   "name": "伊倉町–大浜町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.5,
+   "km_after": 4.1,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_00311",
+   "name": "高松–香西町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 4.8,
+   "km_after": 5.0,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "road_00317",
+   "name": "大津町–岸和田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.4,
+   "km_after": 5.3,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "road_00350",
+   "name": "岩船町–村上本町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 6.9,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "road_00365",
+   "name": "呉–吉浦町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.5,
+   "km_after": 5.4,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_00366",
+   "name": "淀町–伏見町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.5,
+   "km_after": 5.6,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00382",
+   "name": "寺泊町–地蔵堂町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.7,
+   "km_after": 6.6,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "road_00384",
+   "name": "玉島町–連島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.9,
+   "km_after": 8.1,
+   "on_removed_km_before": 4.9
+  },
+  {
+   "id": "road_00388",
+   "name": "寺津町–大浜町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 6.1,
+   "on_removed_km_before": 3.8
+  },
+  {
+   "id": "road_00389",
+   "name": "観音寺町–豊浜町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 5.7,
+   "km_after": 5.6,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "road_00425",
+   "name": "蘇我町–八幡町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.2,
+   "km_after": 6.1,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "road_00438",
+   "name": "武豊町–大浜町",
+   "layer": "roads",
+   "ferry": true,
+   "km_before": 6.7,
+   "km_after": 0.8,
+   "on_removed_km_before": 3.7
+  },
+  {
+   "id": "road_00445",
+   "name": "尾道–松永町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.3,
+   "km_after": 7.2,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "road_00446",
+   "name": "御油宿–三谷町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.0,
+   "km_after": 5.8,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "road_00461",
+   "name": "桑名宿–弥富町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.7,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_00485",
+   "name": "若松–戸畑",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.9,
+   "km_after": 6.6,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_00488",
+   "name": "八屋町–椎田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 6.5,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_00509",
+   "name": "池鯉鮒宿–安城町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.4,
+   "km_after": 7.0,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "road_00512",
+   "name": "神戸–御影町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.2,
+   "km_after": 7.3,
+   "on_removed_km_before": 3.8
+  },
+  {
+   "id": "road_00514",
+   "name": "佐野町–貝塚町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.3,
+   "km_after": 6.5,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "road_00533",
+   "name": "小見川町–笹川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.8,
+   "km_after": 6.8,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00545",
+   "name": "浦安町–行徳町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 6.5,
+   "km_after": 7.9,
+   "on_removed_km_before": 5.5
+  },
+  {
+   "id": "road_00559",
+   "name": "潮来町–鹿島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.6,
+   "km_after": 13.2,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "road_00561",
+   "name": "和歌山–日方町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.5,
+   "km_after": 7.3,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_00564",
+   "name": "高田町–立石町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 12.8,
+   "km_after": 13.1,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_00584",
+   "name": "網干町–飾磨町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.1,
+   "km_after": 7.8,
+   "on_removed_km_before": 1.8
+  },
+  {
+   "id": "road_00597",
+   "name": "松橋町–松合町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.9,
+   "km_after": 8.4,
+   "on_removed_km_before": 2.8
+  },
+  {
+   "id": "road_00599",
+   "name": "横浜–久良岐郡",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.5,
+   "km_after": 6.9,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_00617",
+   "name": "五井町–姉崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.8,
+   "km_after": 7.7,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_00625",
+   "name": "富岡町–橘町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 7.8,
+   "km_after": 8.0,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "road_00691",
+   "name": "田浦町–久良岐郡",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.7,
+   "km_after": 8.5,
+   "on_removed_km_before": 6.8
+  },
+  {
+   "id": "road_00692",
+   "name": "長洲町–高田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.2,
+   "km_after": 8.6,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "road_00694",
+   "name": "潮来町–佐原町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.2,
+   "km_after": 10.2,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "road_00699",
+   "name": "御影町–西宮町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.4,
+   "km_after": 8.4,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_00708",
+   "name": "坂ノ市町–鶴崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.5,
+   "km_after": 10.2,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_00709",
+   "name": "浦安町–小松川町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.9,
+   "km_after": 7.1,
+   "on_removed_km_before": 1.6
+  },
+  {
+   "id": "road_00720",
+   "name": "八代町–日奈久町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.0,
+   "km_after": 8.9,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_00750",
+   "name": "安食町–滑河町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.0,
+   "km_after": 7.9,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "road_00753",
+   "name": "宇治町–伏見町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.5,
+   "km_after": 9.6,
+   "on_removed_km_before": 3.6
+  },
+  {
+   "id": "road_00756",
+   "name": "安食町–成田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 8.8,
+   "km_after": 8.8,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "road_00780",
+   "name": "石巻–渡波町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.2,
+   "km_after": 8.6,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_00785",
+   "name": "大竹町–岩国町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.2,
+   "km_after": 10.6,
+   "on_removed_km_before": 4.0
+  },
+  {
+   "id": "road_00800",
+   "name": "鏡町–松合町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 12.4,
+   "km_after": 20.8,
+   "on_removed_km_before": 2.6
+  },
+  {
+   "id": "road_00819",
+   "name": "広島–海田市町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.0,
+   "km_after": 9.3,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "road_00832",
+   "name": "番場宿–長浜町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.3,
+   "km_after": 9.4,
+   "on_removed_km_before": 3.8
+  },
+  {
+   "id": "road_00843",
+   "name": "草津宿–大津",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.3,
+   "km_after": 10.9,
+   "on_removed_km_before": 3.2
+  },
+  {
+   "id": "road_00868",
+   "name": "壬生川町–桜井町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.1,
+   "km_after": 9.2,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00877",
+   "name": "味野町–連島町",
+   "layer": "roads",
+   "ferry": true,
+   "km_before": 9.4,
+   "km_after": 2.4,
+   "on_removed_km_before": 5.8
+  },
+  {
+   "id": "road_00889",
+   "name": "原町–小高町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.6,
+   "km_after": 11.6,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "road_00896",
+   "name": "倉敷–連島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.1,
+   "km_after": 8.4,
+   "on_removed_km_before": 4.2
+  },
+  {
+   "id": "road_00897",
+   "name": "赤穂町–日生町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.5,
+   "km_after": 10.0,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00901",
+   "name": "新野町–橘町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.9,
+   "km_after": 10.3,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_00909",
+   "name": "角田町–金山町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.3,
+   "km_after": 9.3,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_00921",
+   "name": "金浦町–寄島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.3,
+   "km_after": 10.4,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "road_00925",
+   "name": "久礼町–須崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 12.5,
+   "km_after": 13.0,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_00929",
+   "name": "岩井町–関宿町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.9,
+   "km_after": 10.1,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_00940",
+   "name": "大浜町–長洲町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.9,
+   "km_after": 11.7,
+   "on_removed_km_before": 5.8
+  },
+  {
+   "id": "road_00942",
+   "name": "平井町–仏生山町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 13.6,
+   "km_after": 14.1,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_00946",
+   "name": "長沼村–幌向村",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.2,
+   "km_after": 10.2,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "road_00947",
+   "name": "厳島町–大竹町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 14.1,
+   "km_after": 14.9,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_00960",
+   "name": "江戸崎町–神崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 9.1,
+   "km_after": 9.5,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_00977",
+   "name": "厳島町–廿日市町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 12.7,
+   "km_after": 13.2,
+   "on_removed_km_before": 1.5
+  },
+  {
+   "id": "road_00986",
+   "name": "福山–笠岡町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 10.5,
+   "on_removed_km_before": 6.9
+  },
+  {
+   "id": "road_00993",
+   "name": "守山宿–堅田町",
+   "layer": "roads",
+   "ferry": true,
+   "km_before": 9.9,
+   "km_after": 0,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "road_01024",
+   "name": "小金町–我孫子町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 10.8,
+   "on_removed_km_before": 1.2
+  },
+  {
+   "id": "road_01030",
+   "name": "宇部–船木町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 14.5,
+   "km_after": 14.2,
+   "on_removed_km_before": 3.4
+  },
+  {
+   "id": "road_01036",
+   "name": "八日市場町–多古町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.0,
+   "km_after": 11.2,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_01038",
+   "name": "那覇–糸満町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.5,
+   "km_after": 10.9,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "road_01052",
+   "name": "麻生町–佐原町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.4,
+   "km_after": 11.2,
+   "on_removed_km_before": 3.5
+  },
+  {
+   "id": "road_01057",
+   "name": "小泉町–館林町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.0,
+   "km_after": 11.2,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "road_01063",
+   "name": "下関–長府町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 10.9,
+   "km_after": 10.7,
+   "on_removed_km_before": 5.3
+  },
+  {
+   "id": "road_01074",
+   "name": "木下町–臼井町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.3,
+   "km_after": 15.2,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_01102",
+   "name": "高岡–氷見町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.9,
+   "km_after": 11.9,
+   "on_removed_km_before": 0.2
+  },
+  {
+   "id": "road_01119",
+   "name": "上尾宿–川越",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 11.2,
+   "km_after": 11.2,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_01129",
+   "name": "池鯉鮒宿–挙母町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 20.4,
+   "km_after": 20.4,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_01132",
+   "name": "船川港町–船越町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 12.8,
+   "km_after": 12.7,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_01138",
+   "name": "加悦町–宮津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.3,
+   "km_after": 14.6,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "road_01142",
+   "name": "西大寺町–牛窓町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.7,
+   "km_after": 14.6,
+   "on_removed_km_before": 2.2
+  },
+  {
+   "id": "road_01146",
+   "name": "郡中町–三津浜町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 13.7,
+   "km_after": 15.9,
+   "on_removed_km_before": 0.9
+  },
+  {
+   "id": "road_01182",
+   "name": "福山–松永町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 14.3,
+   "km_after": 14.8,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_01186",
+   "name": "仮屋町–志筑町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 13.2,
+   "km_after": 12.5,
+   "on_removed_km_before": 3.1
+  },
+  {
+   "id": "road_01212",
+   "name": "今津町–大溝町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.4,
+   "km_after": 15.0,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_01214",
+   "name": "唐津–玉島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 13.2,
+   "km_after": 13.1,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "road_01216",
+   "name": "箕島町–日方町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 14.6,
+   "km_after": 16.4,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_01218",
+   "name": "伊部町–牛窓町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 18.1,
+   "km_after": 20.4,
+   "on_removed_km_before": 2.8
+  },
+  {
+   "id": "road_01221",
+   "name": "久居町–松阪町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.6,
+   "km_after": 15.4,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_01243",
+   "name": "室積町–下松町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.1,
+   "km_after": 15.4,
+   "on_removed_km_before": 3.6
+  },
+  {
+   "id": "road_01256",
+   "name": "矢掛町–玉島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 24.9,
+   "km_after": 24.0,
+   "on_removed_km_before": 2.8
+  },
+  {
+   "id": "road_01274",
+   "name": "平沢町–本荘町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.2,
+   "km_after": 15.9,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_01282",
+   "name": "志筑町–洲本町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.4,
+   "km_after": 16.5,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_01297",
+   "name": "大浜町–小島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 13.8,
+   "km_after": 17.4,
+   "on_removed_km_before": 6.2
+  },
+  {
+   "id": "road_01313",
+   "name": "坂出町–香西町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.3,
+   "km_after": 16.6,
+   "on_removed_km_before": 2.3
+  },
+  {
+   "id": "road_01318",
+   "name": "香々地町–高田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 17.9,
+   "km_after": 17.1,
+   "on_removed_km_before": 6.6
+  },
+  {
+   "id": "road_01337",
+   "name": "豊橋–田原町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 17.5,
+   "km_after": 17.4,
+   "on_removed_km_before": 8.6
+  },
+  {
+   "id": "road_01340",
+   "name": "江戸崎町–龍ケ崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.2,
+   "km_after": 16.8,
+   "on_removed_km_before": 2.7
+  },
+  {
+   "id": "road_01343",
+   "name": "久美浜町–網野町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.0,
+   "km_after": 15.9,
+   "on_removed_km_before": 2.9
+  },
+  {
+   "id": "road_01348",
+   "name": "小倉–行橋町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.0,
+   "km_after": 15.9,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "road_01353",
+   "name": "米子–境町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 15.1,
+   "km_after": 16.3,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_01355",
+   "name": "広瀬町–八束郡",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 23.4,
+   "km_after": 24.4,
+   "on_removed_km_before": 6.9
+  },
+  {
+   "id": "road_01367",
+   "name": "首里–中頭郡",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 17.4,
+   "km_after": 17.6,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "road_01397",
+   "name": "佐敷町–水俣町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 22.2,
+   "km_after": 22.6,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_01430",
+   "name": "伊万里町–有田町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.3,
+   "km_after": 16.9,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_01432",
+   "name": "米子–広瀬町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 18.2,
+   "km_after": 22.8,
+   "on_removed_km_before": 5.5
+  },
+  {
+   "id": "road_01439",
+   "name": "山代町–小松町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.7,
+   "km_after": 17.6,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "road_01440",
+   "name": "木次町–今市町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 29.8,
+   "km_after": 29.1,
+   "on_removed_km_before": 1.9
+  },
+  {
+   "id": "road_01443",
+   "name": "観音寺町–善通寺町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 20.5,
+   "km_after": 20.4,
+   "on_removed_km_before": 0.5
+  },
+  {
+   "id": "road_01452",
+   "name": "気賀町–新城町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 25.6,
+   "km_after": 25.3,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_01458",
+   "name": "福間町–箱崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 16.8,
+   "km_after": 16.8,
+   "on_removed_km_before": 1.4
+  },
+  {
+   "id": "road_01473",
+   "name": "境町–八束郡",
+   "layer": "roads",
+   "ferry": true,
+   "km_before": 20.0,
+   "km_after": 3.7,
+   "on_removed_km_before": 12.5
+  },
+  {
+   "id": "road_01479",
+   "name": "中条町–岩船町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 19.1,
+   "km_after": 19.4,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_01516",
+   "name": "松江–大東町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 28.6,
+   "km_after": 29.6,
+   "on_removed_km_before": 11.8
+  },
+  {
+   "id": "road_01522",
+   "name": "土浦町–江戸崎町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 18.3,
+   "km_after": 18.7,
+   "on_removed_km_before": 5.2
+  },
+  {
+   "id": "road_01524",
+   "name": "五城目町–船越町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 19.6,
+   "km_after": 26.1,
+   "on_removed_km_before": 5.3
+  },
+  {
+   "id": "road_01526",
+   "name": "延岡町–細島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 21.4,
+   "km_after": 20.2,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_01531",
+   "name": "高浜町–七尾町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 21.7,
+   "km_after": 21.2,
+   "on_removed_km_before": 2.5
+  },
+  {
+   "id": "road_01535",
+   "name": "佐伯町–蒲江町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 19.7,
+   "km_after": 19.8,
+   "on_removed_km_before": 2.1
+  },
+  {
+   "id": "road_01546",
+   "name": "鳥取–鹿野町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 27.2,
+   "km_after": 27.2,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_01570",
+   "name": "防府–小郡町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 25.1,
+   "km_after": 24.5,
+   "on_removed_km_before": 1.7
+  },
+  {
+   "id": "road_01581",
+   "name": "前原町–玉島町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 24.3,
+   "km_after": 24.1,
+   "on_removed_km_before": 0.3
+  },
+  {
+   "id": "road_01589",
+   "name": "八幡町–大溝町",
+   "layer": "roads",
+   "ferry": true,
+   "km_before": 23.3,
+   "km_after": 4.6,
+   "on_removed_km_before": 18.5
+  },
+  {
+   "id": "road_01592",
+   "name": "三原–甲山町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 30.0,
+   "km_after": 29.6,
+   "on_removed_km_before": 1.0
+  },
+  {
+   "id": "road_01599",
+   "name": "士崎港町–船越町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 21.9,
+   "km_after": 23.2,
+   "on_removed_km_before": 2.4
+  },
+  {
+   "id": "road_01611",
+   "name": "岩国町–柳井町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 26.0,
+   "km_after": 25.7,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "road_01641",
+   "name": "安平村–千歳村",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 37.6,
+   "km_after": 37.7,
+   "on_removed_km_before": 0.7
+  },
+  {
+   "id": "road_01649",
+   "name": "五城目町–檜山町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 31.7,
+   "km_after": 31.3,
+   "on_removed_km_before": 2.0
+  },
+  {
+   "id": "road_01661",
+   "name": "木之本町–今津町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 29.3,
+   "km_after": 45.1,
+   "on_removed_km_before": 14.2
+  },
+  {
+   "id": "road_01668",
+   "name": "中村町–宿毛町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 25.0,
+   "km_after": 26.0,
+   "on_removed_km_before": 0.6
+  },
+  {
+   "id": "road_01688",
+   "name": "千厩町–米谷町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 32.3,
+   "km_after": 32.2,
+   "on_removed_km_before": 1.3
+  },
+  {
+   "id": "road_01701",
+   "name": "川内町–田名部町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 30.3,
+   "km_after": 31.0,
+   "on_removed_km_before": 2.0
+  },
+  {
+   "id": "road_01735",
+   "name": "常呂村–女満別村",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 30.9,
+   "km_after": 30.3,
+   "on_removed_km_before": 12.2
+  },
+  {
+   "id": "road_01739",
+   "name": "島原–諫早町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 38.1,
+   "km_after": 40.4,
+   "on_removed_km_before": 7.0
+  },
+  {
+   "id": "road_01767",
+   "name": "本渡町–牛深町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 41.3,
+   "km_after": 41.9,
+   "on_removed_km_before": 3.6
+  },
+  {
+   "id": "road_01792",
+   "name": "酒田–象潟町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 36.0,
+   "km_after": 36.0,
+   "on_removed_km_before": 0.4
+  },
+  {
+   "id": "road_01797",
+   "name": "本渡町–三角町",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 43.2,
+   "km_after": 44.1,
+   "on_removed_km_before": 0.8
+  },
+  {
+   "id": "road_kosoku_keihanshin",
+   "name": "高速国道 京都–大坂–神戸",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 76.1,
+   "km_after": 78.9,
+   "on_removed_km_before": 4.2
+  },
+  {
+   "id": "road_kosoku_keihin",
+   "name": "高速国道 江戸–横浜",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 30.8,
+   "km_after": 31.4,
+   "on_removed_km_before": 10.6
+  },
+  {
+   "id": "road_kosoku_tokai",
+   "name": "高速国道 江戸–静岡–名古屋–京都",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 508.6,
+   "km_after": 519.0,
+   "on_removed_km_before": 70.1
+  },
+  {
+   "id": "road_kosoku_sanyo_e",
+   "name": "高速国道 神戸–岡山–広島",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 306.8,
+   "km_after": 308.8,
+   "on_removed_km_before": 18.6
+  },
+  {
+   "id": "road_kosoku_tohoku",
+   "name": "高速国道 江戸–宇都宮–仙台",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 380.0,
+   "km_after": 379.4,
+   "on_removed_km_before": 1.1
+  },
+  {
+   "id": "road_kosoku_sanyo_w",
+   "name": "高速国道 広島–下関",
+   "layer": "roads",
+   "ferry": false,
+   "km_before": 195.9,
+   "km_after": 197.1,
+   "on_removed_km_before": 44.7
+  }
+ ]
+}

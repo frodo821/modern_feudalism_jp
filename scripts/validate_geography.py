@@ -19,6 +19,7 @@ import subprocess
 import sys
 
 import shapely
+import shapely.validation
 from shapely.geometry import shape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
