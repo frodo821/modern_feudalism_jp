@@ -7,6 +7,8 @@
     3km 以内で最高点が12m 以下（国土地理院の標高）なら埋立地（運河で切り離された埋立の島など）として取り出し、
     それ以外は江戸末期のデータにない自然の島として陸のまま残す。
   - 取り出す塊から300m 以内のはみ出し（細い帯・小さな塊）もまとめて取り出す。
+  - 取り出した後に江戸末期の陸から離れて残る切れ端（埋立地の先の防波堤・桟橋など）も、最高点が12m 以下なら取り出す
+    （2ha 未満は岸から8km 以内、それ以上は3km 以内）。
   - 種別：
       after1920 … 1920年の行政区域（国土数値情報 N03）が覆うのが5割未満。戦後の埋立（夢の島・羽田沖・ポートアイランド・
                   関西空港・諫早湾など）や水域。陸にしない。
@@ -30,6 +32,7 @@ ISLAND_MIN_KM2 = 0.02
 ISLAND_NEAR_M = 3000   # 江戸末期の岸からこれ以内で
 ISLAND_LOW_M = 12      # 最高点がこれ以下の塊は埋立地とみなす
 SLIVER_M = 300
+FRAG_NEAR_M = 8000     # 小さな切れ端（ISLAND_MIN_KM2 未満）はこれ以内なら除く
 N03_MIN = 0.5
 # 史実の主な干拓・築港：(名前, 経度, 緯度, 年, 注記)。点を含む塊をその年から陸にする
 DATED = [
@@ -117,16 +120,33 @@ def find(units: gpd.GeoDataFrame, skip=()):
                 cand.append(c)  # 岸に近く低く平らな塊：運河で切り離された埋立地
             else:
                 natural.append(c)  # 自然の島として陸のまま
-        if not cand:
-            continue
         nat = shapely.union_all(natural) if natural else None
         cand = [p if nat is None else p.difference(nat) for p in cand]
         # 取り出す塊に SLIVER_M 以内で接する細い部分・小さな部分もまとめて除く
-        sel = diff.intersection(shapely.union_all(cand).buffer(SLIVER_M))
+        sel = diff.intersection(shapely.union_all(cand).buffer(SLIVER_M)) if cand else shapely.Polygon()
         if nat is not None:
             sel = sel.difference(nat)
+        # 除いた後に江戸末期の陸から離れて残る低い切れ端（埋立地の先の防波堤・桟橋、小さな埋立の島）も除く
+        rest = g.difference(sel)
+        extra = []
+        for c in getattr(rest, "geoms", [rest]):
+            if c.geom_type != "Polygon" or c.is_empty or c.intersection(land).area / c.area >= ISLAND_OVERLAP:
+                continue
+            if nat is not None and c.intersection(nat).area / c.area >= 0.5:
+                continue  # 自然の島
+            small = c.area < ISLAND_MIN_KM2 * 1e6
+            if c.distance(land) > (FRAG_NEAR_M if small else ISLAND_NEAR_M):
+                continue
+            hmax = dem(c)
+            if hmax is not None and hmax > ISLAND_LOW_M:
+                continue
+            extra.append(c)
+        if extra:
+            sel = shapely.union_all([sel, *extra])
+        if sel.is_empty:
+            continue
         for p in getattr(sel, "geoms", [sel]):
-            if p.geom_type != "Polygon" or p.area < 1e3:
+            if p.geom_type != "Polygon" or p.area < 1:
                 continue
             c20 = p.intersection(l20).area / p.area
             if c20 < N03_MIN:
@@ -140,6 +160,38 @@ def find(units: gpd.GeoDataFrame, skip=()):
             out.append((uid, kind, year, name, note, p, round(p.area / 1e6, 2)))
     gs = gpd.GeoSeries([o[5] for o in out], crs=CRS_M).to_crs(4326)
     return [(*o[:5], g, o[6]) for o, g in zip(out, gs)]
+
+
+def drop_fragments(geoms: dict, recl, skip=()):
+    """簡略化の後、江戸末期の陸とほとんど重ならず、取り出した塊（recl）から SLIVER_M 以内にある切れ端を除く。
+    geoms は {単位: 形状4326}。自然の島（取り出した塊から離れたもの）は残す。"""
+    import numpy as np
+    import pyproj
+    land = edo_land()
+    shapely.prepare(land)
+    tr = pyproj.Transformer.from_crs(4326, CRS_M, always_xy=True)
+    to_m = lambda g: shapely.transform(g, lambda c: np.column_stack(tr.transform(c[:, 0], c[:, 1])))
+    rec = shapely.union_all([to_m(o[5]) for o in recl]).buffer(SLIVER_M)
+    shapely.prepare(rec)
+    out, n = {}, 0
+    for u, g in geoms.items():
+        if u in skip or g is None or g.is_empty:
+            out[u] = g
+            continue
+        parts = list(getattr(g, "geoms", [g]))
+        keep = []
+        for p in parts:
+            pm = to_m(p)
+            if pm.area > 0 and rec.intersects(pm) and pm.intersection(land).area / pm.area < ISLAND_OVERLAP \
+                    and pm.difference(rec).area / pm.area < 0.5:
+                n += 1
+                continue
+            keep.append(p)
+        if not keep:
+            keep, n = parts, n - len(parts)  # 全部が切れ端なら残す
+        out[u] = g if len(keep) == len(parts) else (shapely.MultiPolygon(keep) if len(keep) > 1 else keep[0])
+    print("簡略化の後の切れ端を除いた：", n)
+    return out
 
 
 LAKE_MIN_KM2 = 0.1

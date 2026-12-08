@@ -316,6 +316,8 @@ def main():
     simp["geometry"] = shapely.set_precision(shapely.make_valid(simp.geometry.values), 10 ** -PREC)
     simp = simp.set_crs(4326, allow_override=True)
     geom = {u: poly_only(g) for u, g in zip(simp["unit"], simp.geometry)}
+    # 簡略化で除いた塊の縁に残る切れ端を除く
+    geom = REC.drop_fragments(geom, recl, skip={k for k, _ in dated})
     # 郡の版：埋立地・干拓地を年ごとに加える。{郡: [(年, 名前, 形状)]}
     adds = {}
     for k, o in dated:

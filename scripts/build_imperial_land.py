@@ -6,7 +6,7 @@ wiki で決まっているものだけを置く。
     帝国の官庁の出先の具体的な範囲は未定のため置かない。
   - 軍港：施設の点（facilities.geojson の naval。横須賀を含む）のまわり。鎮守府級1.5km、要港・重点基地1.0km の円。
   - 帝国が経営する事業の敷地：帝国製鉄所・足尾銅山・佐渡金山・生野銀山。
-区域は円の近似（陸の郡に重なる部分。台場は海上のまま）。陸軍の鎮台・工廠の場所は wiki で未定のため置かない。
+区域は円の近似（陸の郡に重なる部分）。品川の台場は5つの島（正方形の近似）、越中島は島の形の近似。陸軍の鎮台・工廠の場所は wiki で未定のため置かない。
 帰属：領主権は帝国用地（imperial_land）、行政は所管の官庁（海軍・陸軍・事業の所管官庁）。
 出力：geography/geometry/zones.geojson に zone_iland_*（build_geometry.py の後）、geography/assignments/lordship_imperial_land.json、
   geography/entities/imperial_land.json
@@ -17,6 +17,7 @@ import pathlib
 import numpy as np
 import pyproj
 import shapely
+import shapely.affinity
 from shapely.geometry import shape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,8 +25,14 @@ GEO = ROOT / "geography"
 EDO = [  # (id, 名前, lon, lat, 半径km, 所管, 年, 海上)
     ("edo_tsukiji", "江戸の帝国用地（築地・旧軍艦操練所）", 139.770, 35.664, 0.35, "admin_navy", "1868", False),
     ("edo_etchujima", "江戸の帝国用地（越中島・旧講武所調練場）", 139.789, 35.665, 0.5, "admin_army", "1868", False),
-    ("edo_odaiba", "江戸の帝国用地（品川の台場）", 139.776, 35.632, 0.6, "admin_army", "1868", True),
+    ("edo_odaiba", "江戸の帝国用地（品川の台場）", 139.766, 35.630, 0.0, "admin_army", "1868", True),
 ]
+# 品川の台場（1853〜54年に完成した第一・第二・第三・第五・第六台場の島）：(名前, lon, lat)。一辺 DAIBA_M の正方形の近似。位置は近似
+DAIBA = [("第一台場", 139.7596, 35.6268), ("第二台場", 139.7651, 35.6296), ("第三台場", 139.7716, 35.6327),
+         ("第五台場", 139.7570, 35.6240), ("第六台場", 139.7659, 35.6345)]
+DAIBA_M = 170
+# 越中島（江戸前期の埋立。講武所の調練場）は江戸末期海岸線（CODH）の縮尺では陸にないため、島の形を近似で置く
+ETCHUJIMA = [(139.7855, 35.6688), (139.7935, 35.6684), (139.7932, 35.6650), (139.7860, 35.6656)]
 ENTERPRISE = {"zone_fac_imperial_steel": 1.2, "zone_fac_ashio": 1.5, "zone_fac_sado": 1.5, "zone_fac_ikuno": 1.0}
 ENTS = [
     {"id": "imperial_land", "kind": "imperial_land", "name": "帝国用地", "wiki": "regions/kyoto-edo.md", "color": "#4d5d73"},
@@ -52,8 +59,21 @@ def main():
         g = c.intersection(shapely.union_all(near)) if near else c
         return g if not g.is_empty else c
 
+    def daiba():
+        sq = [shapely.affinity.rotate(to_m(shapely.Point(lon, lat)).buffer(DAIBA_M / 2, cap_style="square"), 25) for _, lon, lat in DAIBA]
+        return to_d(shapely.union_all(sq))
+
     sites = []
     for sid, nm, lon, lat, r, adm, y, sea in EDO:
+        if sid == "edo_etchujima":
+            sites.append((sid, nm, shapely.union_all([circle(lon, lat, r, True).intersection(shapely.union_all([land[i] for i in tree.query(circle(lon, lat, r, True))])),
+                                                        shapely.Polygon(ETCHUJIMA)]).intersection(circle(lon, lat, r, True)),
+                          adm, y, "wiki:regions/kyoto-edo.md", "江戸の帝国用地（wiki で明示）。範囲は円の近似。越中島の島の形は近似（江戸末期海岸線のデータの縮尺では陸にない）。"))
+            continue
+        if sid == "edo_odaiba":
+            sites.append((sid, nm, daiba(), adm, y, "wiki:regions/kyoto-edo.md",
+                          "江戸の帝国用地（wiki で明示）。第一・第二・第三・第五・第六台場の島（一辺170m の正方形の近似。位置は近似）。"))
+            continue
         sites.append((sid, nm, circle(lon, lat, r, sea), adm, y, "wiki:regions/kyoto-edo.md", "江戸の帝国用地（wiki で明示）。範囲は円の近似。"))
     for f in json.loads((GEO / "geometry" / "facilities.geojson").read_text())["features"]:
         p = f["properties"]
