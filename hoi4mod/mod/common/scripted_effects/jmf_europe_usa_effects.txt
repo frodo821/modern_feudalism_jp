@@ -160,6 +160,18 @@ JMF_UK_war_entry_followup = {
 				limit = { country_exists = BEL BEL = { has_war_with = GER } }
 				BEL = { give_military_access = ENG }
 			}
+			# 観戦試験3回目の修正: 英国はベルギーの戦争からだけ参戦していたため、1939年の独仏戦争にはフランスしか残らず、
+			# 1942-12-31 にフランスが降伏するとその戦争が終わって講和になり、ドイツが植民地ごとフランスを併合した。
+			# 英国を独仏戦争にも加え、フランスが降伏しても戦争が続く（講和で併合されない）ようにする。
+			# 英国の参戦（ベルギー侵攻の翌日）の時点では、フランスはまだベルギーの戦争に加わっていない（2日後の jmf_europe.19）ので、
+			# targeted_alliance = FRA は独仏戦争を指す
+			if = {
+				limit = {
+					country_exists = FRA
+					FRA = { has_war_with = GER has_capitulated = no }
+				}
+				add_to_war = { targeted_alliance = FRA enemy = GER hostility_reason = ally }
+			}
 			# 自治領はそれぞれの手続きで参戦（AST +1日, CAN +7日, SAF +9日）。NZは非交戦
 			if = {
 				limit = { country_exists = AST }

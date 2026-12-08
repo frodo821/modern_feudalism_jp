@@ -92,14 +92,17 @@ def main():
     log = os.path.join(USER, 'logs', 'game.log')
     if os.path.exists(log):
         print('\n## 宣戦（game.log）')
-        seen = set()
+        # 1回の宣戦は相手陣営の国ごとに1行ずつ出るので、日付と宣戦国でまとめる
+        wars = {}
         for l in open(log, encoding='utf-8', errors='replace'):
             m = re.search(r'\]\[([\d.]+)\]: (.+) is declaring war on (.+)', l)
             if m:
-                key = (m.group(1)[:10], m.group(2))
-                if key not in seen:
-                    seen.add(key)
-                    print(f'  {m.group(1)[:10]}  {m.group(2)} → {m.group(3).strip()}')
+                targets = wars.setdefault((m.group(1)[:10], m.group(2)), [])
+                t = m.group(3).strip()
+                if t not in targets:
+                    targets.append(t)
+        for (d, attacker), targets in wars.items():
+            print(f'  {d}  {attacker} → {"、".join(targets)}')
 
 
 if __name__ == '__main__':
