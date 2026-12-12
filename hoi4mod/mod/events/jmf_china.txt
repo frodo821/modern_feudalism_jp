@@ -1,0 +1,58 @@
+﻿# JMF: 中国（名前空間 jmf_china）
+# 典拠（wiki/ からの相対パス）: diplomacy/china-1937-1940.md, diplomacy/republic-of-china-canton.md, diplomacy/china-federation.md
+# 予約は common/on_actions/jmf_on_actions_china.txt
+add_namespace = jmf_china
+
+# 1939年秋の中華民国の限定攻勢（判定B 出目94 成立、判定C 出目70 局地的な前進）。1928年以来の事実上の停戦が崩れる
+# 全面北伐ではなく、湖南北部から湖北・江西方面の省境での限定攻勢。武漢の陥落や聯合の大規模な崩壊ではない
+# 日付（1939-09-20）と戦争目標の州（湖北 620・黄山 749）は［MOD独自］。1940年の戦況は wiki で未処理
+country_event = {
+	id = jmf_china.1
+	title = jmf_china.1.t
+	desc = jmf_china.1.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = ROC
+		country_exists = CHI
+		NOT = { has_war_with = CHI }
+		is_subject = no
+		CHI = { is_subject = no }
+	}
+
+	option = {
+		name = jmf_china.1.a
+		ai_chance = { factor = 100 }
+		clr_global_flag = JMF_CHI_ROC_ceasefire
+		set_global_flag = JMF_CHI_ROC_limited_offensive
+		add_timed_idea = { idea = JMF_ROC_limited_offensive days = 90 }
+		declare_war_on = {
+			target = CHI
+			type = take_state_focus
+			generator = { 620 749 }
+		}
+		news_event = { id = jmf_china.2 hours = 6 }
+	}
+	# プレイヤーの中華民国は攻勢を見送れる（停戦が続く）
+	option = {
+		name = jmf_china.1.b
+		ai_chance = { factor = 0 }
+		set_global_flag = JMF_CHI_ROC_offensive_declined
+	}
+}
+
+# ニュース: 中国の停戦の崩壊
+news_event = {
+	id = jmf_china.2
+	title = jmf_china.2.t
+	desc = jmf_china.2.d
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = jmf_china.2.a
+	}
+}

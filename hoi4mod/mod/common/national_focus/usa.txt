@@ -1721,6 +1721,10 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 1
+			modifier = { # JMF: 日英同盟の発効後、同上
+				factor = 0.2
+				has_global_flag = JMF_AJ_alliance_in_force # JMF:
+			} # JMF:
 		}
 
 		available = {
@@ -1830,6 +1834,10 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 1
+			modifier = { # JMF: 日英同盟の発効後、同上。中国への関与を足場に日英に対抗する
+				factor = 5
+				has_global_flag = JMF_AJ_alliance_in_force # JMF:
+			} # JMF:
 		}
 
 		available = {
@@ -5056,6 +5064,10 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 1
+			modifier = { # JMF: 日英同盟の発効後、欧州への介入は wiki の米国（欧州の戦争に関わらない）と逆
+				factor = 0.1
+				has_global_flag = JMF_AJ_alliance_in_force # JMF:
+			} # JMF:
 		}
 
 		available = {
@@ -5393,6 +5405,10 @@ focus_tree = {
 
 		ai_will_do = {
 			factor = 1
+			modifier = { # JMF: 日英同盟の発効後、米国の主敵は日英同盟（wiki/diplomacy/us-politics-1937-1940.md）
+				factor = 5
+				has_global_flag = JMF_AJ_alliance_in_force # JMF:
+			} # JMF:
 		}
 
 		available = {

@@ -56,6 +56,18 @@ ideas = {
 			}
 		}
 
+		# 中華民国: 1939年秋の限定攻勢（湖南北部から湖北・江西方面の省境）。各派の合意による一時の協力で、補給と装備は足りない
+		# 典拠: wiki/diplomacy/china-1937-1940.md（判定B 出目94 成立、判定C 出目70 局地的な前進）。数値と期間は［MOD独自］
+		JMF_ROC_limited_offensive = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			modifier = {
+				army_attack_factor = 0.10
+				army_org_regain = 0.10
+			}
+		}
+
 		### 大韓帝国 KOR ###
 
 		# 成文の国制・責任内閣・議会・言論の自由。日本の一方的な独立保障（軍事義務なし）

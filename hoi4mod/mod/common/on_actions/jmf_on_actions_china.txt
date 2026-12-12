@@ -1,0 +1,17 @@
+# JMF: 中国。1936年開始のときだけ、日付の決まったイベントを予約する
+# 日数 = (年 - 1936) * 365 + 年初からの日数（HoI4 の暦は閏日がない）
+#   1939-09-20 = 1357 中華民国の限定攻勢（日付は［MOD独自］）  wiki/diplomacy/china-1937-1940.md
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					date < 1936.1.2
+					country_exists = ROC
+				}
+				ROC = { country_event = { id = jmf_china.1 days = 1357 } }
+			}
+		}
+	}
+}

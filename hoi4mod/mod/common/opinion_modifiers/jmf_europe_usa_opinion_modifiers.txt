@@ -6,6 +6,10 @@ opinion_modifiers = {
 	JMF_anglo_japanese_alliance = {
 		value = 50
 	}
+	# 英仏の参謀協議（フランスの国家方針「イギリス協調」。陣営は組まない）［値は MOD 独自］
+	JMF_anglo_french_staff_talks = {
+		value = 20
+	}
 	# 米国と日英の海軍競争・相互の仮想敵視（オレンジ・レッド計画）
 	JMF_naval_rivalry = {
 		value = -30

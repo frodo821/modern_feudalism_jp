@@ -227,7 +227,26 @@ on_actions = {
 						NOT = { tag = ENG }
 						NOT = { has_country_flag = JMF_AJ_treaty_party }
 					}
+					log = "JMF: 日英同盟の陣営から [This.GetTag] を外す"
 					ENG = { remove_from_faction = PREV }
+					# 観戦試験4回目: 外すたびに英国がその国への「陣営の裏切り者」（−75、期限なし）を持ち、
+					# 米国などが加盟と除名を繰り返して英国の評価が底をついた。外した国には数日の印を付け、下で打ち消す
+					set_country_flag = { flag = JMF_AJ_removed_from_faction value = 1 days = 3 }
+				}
+			}
+			# 除名で付いた「陣営の裏切り者」の評価を打ち消す（除名はこの MOD の都合で、相手の裏切りではない）
+			if = {
+				limit = {
+					any_country = { has_country_flag = JMF_AJ_removed_from_faction }
+				}
+				every_country = {
+					limit = { has_country_flag = JMF_AJ_removed_from_faction }
+					ENG = {
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor }
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor_trade }
+					}
+					remove_opinion_modifier = { target = ENG modifier = faction_traitor }
+					remove_opinion_modifier = { target = ENG modifier = faction_traitor_trade }
 				}
 			}
 		}
@@ -255,6 +274,13 @@ on_actions = {
 						}
 					}
 					GER = { remove_from_faction = PREV }
+					# 観戦試験5回目: 除名で付く「陣営の裏切り者」（ドイツ→イタリア −75、期限なし）を打ち消す
+					GER = {
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor }
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor_trade }
+					}
+					remove_opinion_modifier = { target = GER modifier = faction_traitor }
+					remove_opinion_modifier = { target = GER modifier = faction_traitor_trade }
 				}
 			}
 		}

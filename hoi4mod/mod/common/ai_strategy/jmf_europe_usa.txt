@@ -105,6 +105,13 @@ JMF_ENG_treaty_parties_only = {
 	ai_strategy = { type = alliance id = SAF value = -1000 }
 	ai_strategy = { type = alliance id = POL value = -1000 }
 	ai_strategy = { type = alliance id = TUR value = -1000 }
+	ai_strategy = { type = alliance id = USA value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = FRA value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = IRE value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = PHI value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = MEX value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = ARG value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
+	ai_strategy = { type = alliance id = INS value = -1000 } # 観戦試験4回目で加盟と除名を繰り返した
 }
 
 # 中立国は英仏の陣営に入らず、呼びかけにも応じない（1941-04-06まで）
@@ -571,4 +578,20 @@ JMF_USA_support_canton_roc = {
 
 	ai_strategy = { type = support id = ROC value = 100 }
 	ai_strategy = { type = befriend id = ROC value = 50 }
+}
+
+# 観戦試験4回目: 陣営テンプレートの加盟規則が 1.20 で効かないため、条約当事国でない国が日英同盟の陣営に加盟を求め、
+# on_daily_ENG の除名と加盟を繰り返した。条約当事国でない国は、日英同盟の陣営に加わろうとしない
+JMF_non_parties_stay_out_of_aj_alliance = {
+	allowed = { always = yes }
+	enable = {
+		has_global_flag = JMF_AJ_alliance_in_force
+		NOT = { has_country_flag = JMF_AJ_treaty_party }
+		NOT = { original_tag = ENG }
+		NOT = { original_tag = JAP }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = ENG value = -1000 }
+	ai_strategy = { type = alliance id = JAP value = -1000 }
 }

@@ -128,6 +128,32 @@ ideas = {
 			}
 		}
 
+		# 亡命学者の受け入れ：1933〜35年に帝国大学・領国大学が招いたドイツの学者（16人が来日、7人が定住）、
+		# 帝国大学数学研究所（1934）と帝国原子核研究所（1935）。数値は［MOD独自］
+		# 典拠：wiki/events/german-refugees-1933-1937.md, wiki/editorial/dice-rolls-thirties.md #11〜44
+		JMF_JAP_refugee_scholars = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_research_bonus
+			modifier = {
+				research_speed_factor = 0.03
+			}
+		}
+
+		# 同（1938年以降）：亡命した技術者と振替協定で輸入した工作機械・化学設備の効果が産業に表れる
+		# 典拠：wiki/events/german-refugees-1933-1937.md「学術と産業」（効果は1938年以降）
+		JMF_JAP_refugee_scholars_2 = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_research_bonus
+			modifier = {
+				research_speed_factor = 0.03
+				production_factory_max_efficiency_factor = 0.02
+			}
+		}
+
 		# 昭和天皇（立憲君主）：形式は欽定・実態は協約の憲法。統帥大権は無い
 		# 典拠：wiki/institutions/imperial-house-law.md, wiki/institutions/imperial-constitution.md
 		JMF_JAP_showa_emperor = {

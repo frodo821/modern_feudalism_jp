@@ -87,6 +87,16 @@ JMF_form_anglo_japanese_alliance = {
 				ENG = { add_to_faction = PREV }
 			}
 		}
+		# 観戦試験5回目: 1936年からの陣営を解消すると、英国が旧加盟国（エチオピアなど）と自国に「陣営の裏切り者」
+		# （−75、期限なし）を持つ。陣営の作り直しはこの MOD の都合なので打ち消す
+		every_country = {
+			ENG = {
+				remove_opinion_modifier = { target = PREV modifier = faction_traitor }
+				remove_opinion_modifier = { target = PREV modifier = faction_traitor_trade }
+			}
+			remove_opinion_modifier = { target = ENG modifier = faction_traitor }
+			remove_opinion_modifier = { target = ENG modifier = faction_traitor_trade }
+		}
 		if = {
 			limit = {
 				ENG = { NOT = { has_opinion_modifier = JMF_anglo_japanese_alliance } }
@@ -171,6 +181,26 @@ JMF_UK_war_entry_followup = {
 					FRA = { has_war_with = GER has_capitulated = no }
 				}
 				add_to_war = { targeted_alliance = FRA enemy = GER hostility_reason = ally }
+			}
+			# 観戦試験5回目: 英仏は陣営を組まないため、軍事通行権があっても互いの航空基地・港を使えず、
+			# 英国の航空機がフランス上空に出られずに制空権を失い続けた。共同交戦国として基地と港を相互に開く
+			# （diplomatic_relation はスコープの国が country の国の基地を使えるようにする。バニラ PHI の例に倣う）
+			if = {
+				limit = {
+					country_exists = FRA
+					FRA = { has_war_with = GER has_capitulated = no }
+				}
+				diplomatic_relation = { country = FRA relation = air_base_access active = yes }
+				diplomatic_relation = { country = FRA relation = docking_rights active = yes }
+				FRA = {
+					diplomatic_relation = { country = ENG relation = air_base_access active = yes }
+					diplomatic_relation = { country = ENG relation = docking_rights active = yes }
+				}
+			}
+			if = {
+				limit = { country_exists = BEL BEL = { has_war_with = GER } }
+				diplomatic_relation = { country = BEL relation = air_base_access active = yes }
+				BEL = { diplomatic_relation = { country = ENG relation = air_base_access active = yes } }
 			}
 			# 自治領はそれぞれの手続きで参戦（AST +1日, CAN +7日, SAF +9日）。NZは非交戦
 			if = {

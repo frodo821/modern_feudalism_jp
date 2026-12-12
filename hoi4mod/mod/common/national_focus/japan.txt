@@ -1157,6 +1157,53 @@ focus_tree = {
 		}
 	}
 
+	# 応用数学と空気力学：尾張徳川家の大学のフォン・ミーゼスとガイリンガーの研究部門（風洞・計算室）。
+	# 尾張家は航空機・航空発動機の家。研究部門は1933〜34年に設置済み。国家方針は航空機の設計への応用［MOD独自］
+	# 典拠：wiki/events/german-refugees-1933-1937.md, wiki/people/house-tokugawa.md
+	focus = {
+		id = JMF_JAP_applied_mathematics_aerodynamics
+		icon = GFX_focus_generic_air_research_boost
+		prerequisite = { focus = JMF_JAP_research_council }
+		x = 24
+		y = 4
+		cost = 10
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = JMF_JAP_applied_mathematics_aerodynamics
+				bonus = 0.5
+				uses = 2
+				category = air_equipment
+			}
+		}
+	}
+
+	# 帝国原子核研究所の拡充：シラード（実験）とテラー（理論）の研究所（1935年設置）。
+	# 1939年の核分裂の発見を受けて連鎖反応の研究に移る。wiki は1938年以降の研究の帰結を決めていない
+	# （editorial/handoff-refugee-scientists.md の判定候補）。この国家方針は［MOD独自・仮定］
+	focus = {
+		id = JMF_JAP_imperial_nuclear_institute
+		icon = GFX_focus_generic_nuclear_development
+		prerequisite = { focus = JMF_JAP_research_council }
+		x = 25
+		y = 4
+		cost = 10
+		available = { date > 1939.1.1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			set_country_flag = JMF_JAP_nuclear_institute_expanded
+			add_tech_bonus = {
+				name = JMF_JAP_imperial_nuclear_institute
+				bonus = 0.5
+				ahead_reduction = 1
+				uses = 2
+				category = nuclear
+			}
+		}
+	}
+
 	focus = {
 		id = JMF_JAP_nanbu_integrated_steel
 		icon = GFX_focus_generic_steel_mill

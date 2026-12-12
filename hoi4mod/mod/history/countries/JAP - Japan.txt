@@ -43,6 +43,7 @@ add_ideas = {
 	JMF_JAP_social_concertation
 	JMF_JAP_maritime_trade_defence_agreement
 	JMF_JAP_strategic_stockpile
+	JMF_JAP_refugee_scholars # 亡命学者の受け入れ（events/german-refugees-1933-1937.md）
 
 	# バニラの隠し精神：独立空軍が無く航空が陸海軍に分属（研究の重複）
 	JAP_separate_air_services

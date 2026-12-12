@@ -1,4 +1,4 @@
-# JMF: 欧州の分岐イベント（担当 C: europe-usa、名前空間 jmf_europe）
+﻿# JMF: 欧州の分岐イベント（担当 C: europe-usa、名前空間 jmf_europe）
 # 典拠: wiki/history/1938-1940-european-war.md, wiki/events/europe-1937-1939.md,
 #       wiki/events/franco-german-war-1939.md, wiki/events/western-campaign-1940.md, wiki/events/winter-war.md,
 #       wiki/diplomacy/anglo-japanese-alliance-1937.md, wiki/events/second-italo-ethiopian-war.md
@@ -604,6 +604,9 @@ country_event = {
 		name = jmf_europe.19.a
 		add_to_war = { targeted_alliance = BEL enemy = GER hostility_reason = guarantee }
 		BEL = { give_military_access = FRA }
+		# 観戦試験5回目: 陣営を組まないので航空基地の利用も明示する（スコープの国が country の国の基地を使う）
+		diplomatic_relation = { country = BEL relation = air_base_access active = yes }
+		BEL = { diplomatic_relation = { country = FRA relation = air_base_access active = yes } }
 	}
 }
 

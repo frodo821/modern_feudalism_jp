@@ -4,6 +4,10 @@
 #   1936-03-16 =   74 領主権奉還（安藤家・稲葉家）             wiki/editorial/dice-rolls-surrenders.md
 #   1936-06-30 =  180 両院同時改選（日付は［MOD独自］）         wiki/politics/cabinet-1936.md
 #   1937-06-15 =  530 領主権奉還（府内松平家・佐土原島津家）   wiki/editorial/dice-rolls-surrenders.md
+#   1936-03-25 =   83 帝国避難者保護例（月日は［MOD独自］）     wiki/events/german-refugees-1933-1937.md
+#   1936-08-01 =  212 日独移住者資産振替協定（同）
+#   1936-10-01 =  273 鷲別新町（同）
+#   1938-01-01 =  730 亡命者の技術と輸入設備の効果（同）
 #   1940-06-30 = 1640 第17回総選挙                              wiki/editorial/simulation-checkpoints/1940-12-31-backfill-election
 
 on_actions = {
@@ -25,6 +29,10 @@ on_actions = {
 					country_event = { id = jmf_japan.1 days = 180 }
 					country_event = { id = jmf_japan.5 days = 530 }
 					country_event = { id = jmf_japan.20 days = 1640 }
+					country_event = { id = jmf_japan.70 days = 83 }
+					country_event = { id = jmf_japan.71 days = 212 }
+					country_event = { id = jmf_japan.72 days = 273 }
+					country_event = { id = jmf_japan.73 days = 730 }
 				}
 			}
 		}

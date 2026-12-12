@@ -489,3 +489,79 @@ country_event = {
 		}
 	}
 }
+
+############################################################
+# 亡命者の受け入れ（番号 70〜79）
+# 典拠：events/german-refugees-1933-1937.md, editorial/dice-rolls-thirties.md #11〜44
+# wiki は年だけを決めている。月日は［MOD独自］（common/on_actions/jmf_on_actions_japan_domestic.txt）
+############################################################
+
+# 帝国避難者保護例（1936年。判定12クリティカル：在留・帰化の道と、生活・職業の援助を帝国の予算で）
+country_event = {
+	id = jmf_japan.70
+	title = jmf_japan.70.t
+	desc = jmf_japan.70.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = JAP }
+
+	option = {
+		name = jmf_japan.70.a
+		add_stability = 0.01
+		set_country_flag = JMF_JAP_refugee_protection_ordinance
+	}
+}
+
+# 日独移住者資産振替協定（1936年。判定13クリティカル：ハーヴァラ協定より有利な条件。日独の競争関係は変わらない）
+country_event = {
+	id = jmf_japan.71
+	title = jmf_japan.71.t
+	desc = jmf_japan.71.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = JAP }
+
+	option = {
+		name = jmf_japan.71.a
+		# 効果は1938年以降（jmf_japan.73）
+		set_country_flag = JMF_JAP_emigrant_asset_transfer_agreement
+	}
+}
+
+# 鷲別新町（1936年。判定14成功：福井松平家が室蘭の東に開いた工業・研究の町）
+country_event = {
+	id = jmf_japan.72
+	title = jmf_japan.72.t
+	desc = jmf_japan.72.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { original_tag = JAP }
+
+	option = {
+		name = jmf_japan.72.a
+		set_country_flag = JMF_JAP_washibetsu_shinmachi
+	}
+}
+
+# 1938年：亡命した技術者と振替協定の輸入設備の効果が産業に表れる（wiki：効果は1938年以降）
+country_event = {
+	id = jmf_japan.73
+	title = jmf_japan.73.t
+	desc = jmf_japan.73.d
+	picture = GFX_report_event_generic_research_lab
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		original_tag = JAP
+		has_idea = JMF_JAP_refugee_scholars
+		has_country_flag = JMF_JAP_emigrant_asset_transfer_agreement
+	}
+
+	option = {
+		name = jmf_japan.73.a
+		swap_ideas = { remove_idea = JMF_JAP_refugee_scholars add_idea = JMF_JAP_refugee_scholars_2 }
+	}
+}
